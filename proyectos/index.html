@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demo · Proyectos · SocialFECEM | Universidad de Zaragoza</title>
+<meta name="description" content="SocialFECEM conecta al alumnado de Economía y Empresa de la Universidad de Zaragoza con entidades sociales a través de prácticas, TFG y proyectos de aula.">
+<link rel="icon" href="../media/247008ea4dc8.webp">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/nunito.woff2">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body data-static="true">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="chat" viewBox="0 0 32 32"><path d="M16 4C8 4 3 9 3 15c0 3.2 1.4 6 4 8l-1.6 5 6-2.8c1.4.5 3 .8 4.6.8 7.5 0 13-4.8 13-11S23.5 4 16 4Z"/><path stroke-width="3" d="M10.5 15h.1m5.4 0h.1m5.4 0h.1"/></symbol>
+</svg>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><div class="wrap row mast">
+<a href="../" class="brand"><img src="../media/247008ea4dc8.webp" alt="SocialFECEM · Universidad de Zaragoza"></a>
+<button id="navToggle" aria-label="Menú principal" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+<nav id="nav" aria-label="Principal">
+<a href="../">Inicio</a>
+<a href="../actualidad/">Actualidad</a>
+<div class="dropdown">
+<a href="../conocenos/">Conócenos</a><button aria-label="Ampliar Conócenos" aria-expanded="false" aria-controls="about"></button>
+<div id="about"><a href="../conocenos/">Presentación</a><a href="../profesorado/">Integrantes</a><a href="../reglamento/">Reglamento</a></div>
+</div>
+<a href="../experiencias-y-recursos/">Experiencias y recursos</a>
+<a href="../proyectos/">Proyectos</a>
+<div class="dropdown">
+<button aria-expanded="false" aria-controls="join">Participa</button>
+<div id="join"><a href="../participa/">Soy estudiante</a><a href="../colabora/">Represento a una entidad</a><a href="../colabora/#formulario">Soy profesor</a></div>
+</div>
+</nav></div></header>
+<main class="wrap proyectos" id="contenido"><a class="back" href="../">← Volver a SocialFECEM</a><h1>Ideas de proyectos SocialFECEM</h1>
+<p>Estas ideas sirven para explorar posibles temas. Para convertir una en un TFG, identifica una necesidad real con una entidad social, acuerda el enfoque con tu tutor o tutora y comunica la propuesta al equipo de SocialFECEM. Consulta la oferta vigente para conocer las plazas disponibles.</p>
+<div class="ideas">
+<article id="marketing"><h2>Marketing social</h2><p>¿A quién llega la comunicación de una asociación? Analiza sus públicos y propone una campaña de sensibilización con objetivos medibles.</p></article>
+<article id="financiera"><h2>Educación financiera</h2><p>¿Cómo explicar el uso de los fondos de una entidad? Trabaja con datos agregados de ingresos y gastos para presentar su presupuesto de forma comprensible.</p></article>
+<article id="emprendimiento"><h2>Emprendimiento social</h2><p>¿Es viable una nueva iniciativa social? Estudia qué recursos requiere, qué costes tendría y cómo podría financiarse.</p></article>
+<article><h2>Consumo sostenible</h2><p>Estudia los hábitos de reciclaje o de consumo de agua y energía y plantea medidas para favorecer el uso responsable de los recursos.</p></article>
+<article><h2>Captación de fondos</h2><p>Compara distintas fuentes de financiación de una entidad sin ánimo de lucro y propón una estrategia para diversificarlas.</p></article>
+<article><h2>Bienestar animal</h2><p>Analiza las necesidades de una protectora y diseña una estrategia para dar visibilidad a su programa de adopción.</p></article>
+</div>
+<a class="more" href="../premios/">Ver TFG premiados <svg><use href="#arrow"/></svg></a>
+
+</main>
+<footer><div class="wrap">© 2026 SocialFECEM · Universidad de Zaragoza<br><small>Demostración no oficial · <a href="https://socialfecem.unizar.es/">Visitar el sitio original ↗</a></small></div></footer>
+<dialog id="video" aria-label="Vídeo de SocialFECEM">
+<div class="row"><a target="_blank" rel="noopener" id="watch">Ver en YouTube ↗</a><button aria-label="Cerrar vídeo"><svg><use href="#close"/></svg></button></div>
+<div id="player"></div>
+</dialog>
+<button id="launch" aria-label="Abrir chat de SocialFECEM" aria-expanded="false" aria-controls="assistant"><svg><use href="#chat"/></svg></button>
+<section id="assistant" role="dialog" aria-label="Asistente SocialFECEM" hidden>
+<div class="chatHead row"><svg><use href="#chat"/></svg><div><b>SocialFECEM</b><small>Asistente virtual</small></div>
+<button title="Nueva conversación" aria-label="Nueva conversación" id="clear"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg></button>
+<button aria-label="Cerrar chat" id="hide"><svg><use href="#close"/></svg></button></div>
+<div id="messages" role="log" aria-live="polite"></div>
+<form id="ask">
+<div class="row"><textarea rows="1" aria-label="Pregunta" placeholder="Escribe tu pregunta…" maxlength="900" required></textarea><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
+<small>Guía local · Las consultas se quedan en tu navegador.</small></form>
+</section>
+</body>
+</html>
