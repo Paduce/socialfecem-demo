@@ -33,10 +33,96 @@ export const sources = {
     'Normativa de prácticas · Facultad',
     'https://fecem.unizar.es/sites/fecem/files/users/academico/practicas/nueva_normativa_practicas%20-%20dic-2024%20definitiva.pdf',
   ],
+  proceso: [
+    'Prácticas curriculares · Resumen para estudiantes',
+    'https://fecem.unizar.es/sites/fecem/files/users/academico/practicas/infografia_estudiantes_proceso_practicas_curriculares.pdf',
+  ],
+  tutores: [
+    'Prácticas curriculares · Resumen para tutores',
+    'https://fecem.unizar.es/sites/fecem/files/users/academico/practicas/Proceso%20PR%C3%81CTICAS%20CURRICULARES%20-%20Tutores.pdf',
+  ],
+  tfepe: [
+    'Guía de la aplicación TFEPE · Facultad',
+    'https://fecem.unizar.es/sites/fecem/files/users/academico/practicas/Gu%C3%ADa%20TFEPE.pdf',
+  ],
+  set: [
+    'Suplemento Europeo al Título · UNIVERSA',
+    'https://universa.unizar.es/informacion-sobre-creditos',
+  ],
+  cuestionario: [
+    'Manual del cuestionario de estudiante · UNIVERSA',
+    'https://universa.unizar.es/sites/universa/files/archivos/practicasestudiantes/Manual%20de%20cuestionario%20de%20estudiantes%20SIGMA%2013%20sep%2022.pdf',
+  ],
 }
 
 // De consultas específicas a generales. La primera coincidencia orienta a la guía local.
 export const topics = [
+  [
+    'calendarioOfertas',
+    /(?:plazo|fecha|cuando|que dias|fuera de).*(?:ofertas? de practicas|sigma)|(?:oferta|sigma).*(?:cuando|fecha|plazo|que dias)/,
+    ['estudiantes'],
+    'Puedes consultar las ofertas de prácticas de estudiantes en SIGMA en cualquier momento. Según el apartado Inscripción de UNIVERSA, puedes apuntarte del 15 al 20 y del 30 al 5 de cada mes. Comprueba los plazos vigentes en «Prácticas de estudiante». Estos periodos son para inscribirte en ofertas, no para matricularte en la asignatura ni para solicitar un TFG.',
+  ],
+  [
+    'calendarioEntidad',
+    /(?:ver|consultar|acceder|descargar|revisar).*(?:\bcvs?\b|curriculums?|curriculos?|candidaturas)|antelacion|antes.*comunicar.*datos|cuando.*(?:enviar|comunicar).*datos/,
+    ['entidades'],
+    'Según la sección Solicitud de UNIVERSA para entidades, se pueden consultar los CV a partir de los días 21 y 6 de cada mes. Tras acordar la práctica con el estudiante, la entidad debe comunicar a UNIVERSA los datos de la práctica al menos una semana antes de la incorporación para tramitar el Anexo I. Confirmad el calendario vigente en UNIVERSA.',
+  ],
+  [
+    'redaccionOferta',
+    /caracteres|titulo.*oferta|cuantas tareas|tareas.*(?:oferta|describ|incluir)|(?:quien|quienes|que estudiantes).*(?:ver|visualizar).*oferta|redactar.*oferta|visibilidad.*oferta/,
+    ['entidades', 'contacto'],
+    'Para redactar la oferta, SocialFECEM recomienda un título claro de hasta 70 caracteres que incluya SocialFECEM y de 3 a 6 tareas concretas y formativas. Explicad la actividad de la entidad y qué aprenderá el estudiante. La oferta la ve el alumnado matriculado en las titulaciones seleccionadas. Revisad esos campos al publicarla mediante UNIVERSA. Son pautas de redacción, no límites normativos.',
+  ],
+  [
+    'aprendizajePracticas',
+    /competencias transversales|(?:competencias|habilidades).*(?:aprend|desarroll|adquir)|diferencia.*(?:practicas.*socialfecem|socialfecem.*practicas)|(?:que aporta|que distingue).*socialfecem/,
+    ['reglamento', 'estudiantes'],
+    'Las prácticas SocialFECEM aplican el Aprendizaje-Servicio a una necesidad real de una entidad con fines sociales. Además de los conocimientos del grado se trabajan la responsabilidad social, la comunicación profesional, el trabajo en equipo y la autonomía. Se tramitan a través de UNIVERSA y se identifican ante el equipo de SocialFECEM para su seguimiento.',
+  ],
+  [
+    'matriculaCurriculares',
+    /(?:creditos|ects|matricul|requisitos).*\bcurriculares?\b|\bcurriculares?\b.*(?:creditos|ects|matricul|requisitos)/,
+    ['proceso', 'estudiantes'],
+    'Para la matrícula de prácticas curriculares de grado, el resumen de la Facultad de Economía y Empresa indica 120 ECTS superados. Comprueba los requisitos de tu titulación y curso con la Facultad y UNIVERSA antes de matricularte. El artículo 7 de la normativa de prácticas de la Facultad remite al mínimo que apruebe la Junta de Facultad. El requisito de 90 créditos de UNIVERSA se refiere a las extracurriculares de grado.',
+  ],
+  [
+    'asignacionTutor',
+    /(?:asign|eleg|esco|quien elige).*(?:tutor|tutora).*practica|practica.*(?:asign|eleg|escog).*tutor/,
+    ['normativa', 'facultad'],
+    'Para las prácticas curriculares, la Facultad y UNIVERSA asignan el tutor académico tras la matrícula, según el artículo 10 de la normativa de prácticas de grado de la Facultad de Economía y Empresa. En las extracurriculares, consulta el listado de tutores disponible para el curso en la web de la Facultad y confirma la elección con UNIVERSA.',
+  ],
+  [
+    'suplemento',
+    /suplemento europeo|\bset\b|extracurricul.*expediente|expediente.*extracurricul/,
+    ['set', 'facultad'],
+    'Puedes solicitar que las prácticas extracurriculares realizadas a través de UNIVERSA se incorporen al Suplemento Europeo al Título (SET). La Facultad de Economía y Empresa indica que estas prácticas no dan créditos. Confirma el procedimiento con la secretaría del centro.',
+  ],
+  [
+    'documentacionTutor',
+    /tfepe|cuestionario del tutor externo|informe del tutor de empresa|consultar?.*memoria.*(?:tutor|empresa|estudiante)/,
+    ['tfepe', 'facultad'],
+    'El tutor académico puede consultar en SIGMA la aplicación TFEPE, en «Trab. Fin estudios y Pr. Empresa». Seleccione el curso y la práctica. La memoria está disponible cuando la sube el estudiante, y el cuestionario del tutor externo cuando este lo cumplimenta. La guía TFEPE de la Facultad distingue la consulta de documentos de la calificación definitiva.',
+  ],
+  [
+    'notas',
+    /(?:introdu|pon|sub|registr|volc|public|anot|grab|carg|meter).*(?:notas?|calificaci)|(?:notas?|calificaci).*(?:sigma|practicas)/,
+    ['tutores', 'facultad'],
+    'El resumen para tutores de la Facultad de Economía y Empresa indica que el profesorado introduce las notas de prácticas curriculares en SIGMA durante los periodos oficiales de evaluación y remite el informe final a Secretaría. La web de la Facultad incluye un vídeo explicativo. TFEPE permite consultar la documentación de la práctica.',
+  ],
+  [
+    'cuestionarioEntidad',
+    /(?:entidad|empresa|tutor externo).*(?:cuestionario|encuesta final)|cuestionario.*(?:empresa|entidad)/,
+    ['entidades'],
+    'Al finalizar la práctica, la entidad debe cumplimentar el cuestionario de evaluación. En la página de UNIVERSA para entidades, entrad desde «Acceso empresa» al portal de empleabilidad y consultad el manual de cuestionarios. Revisadlo antes de enviarlo porque después no se puede modificar.',
+  ],
+  [
+    'cuestionarioEstudiante',
+    /cuestionario.*(?:final|estudiante|practica|evaluacion)|(?:donde|como).*(?:rellen|complet|cumpliment).*cuestionario/,
+    ['estudiantes', 'cuestionario'],
+    'Para el cuestionario final de estudiante de prácticas, consulta en «Prácticas de estudiante» de UNIVERSA la sección Documentos y abre el manual de evaluación final del estudiante. En SIGMA, entra en el espacio del alumno, busca tu práctica asignada y completa el informe. Revísalo antes de finalizar el envío. Si eres tutor de la entidad, utiliza el acceso de empresa de UNIVERSA.',
+  ],
   [
     'experiencias',
     /ejemplo.*(real|anterior|realizado|pasado)|experiencias? (reales?|anteriores?|pasadas?)|proyectos? (realizados?|anteriores?|reales?)/,
@@ -94,9 +180,9 @@ export const topics = [
   ],
   [
     'evaluacion',
-    /evalu.*practic|memoria final|informe intermedio|practic.*evalu/,
-    ['facultad', 'estudiantes'],
-    'En las prácticas curriculares, acuerda el seguimiento con tu tutor académico. La Facultad contempla una reunión inicial, un informe intermedio y la memoria final. Consulta el procedimiento de prácticas y el guion de la memoria en la web de la Facultad. Confirma los plazos de tu periodo.',
+    /evalu.*practic|memoria (?:final|de practicas)|informe intermedio|practic.*evalu|exposicion.*memoria|reunion.*(?:tutor|practica)|(?:tutor|practica).*reunion/,
+    ['normativa', 'facultad'],
+    'El artículo 12 de la normativa de prácticas de grado de la Facultad de Economía y Empresa prevé al menos tres reuniones con el tutor en las prácticas curriculares. Hay una inicial, una intermedia para entregar el informe a mitad de las prácticas y una final para entregar y exponer la memoria. La memoria debe tener entre 10 y 15 folios y su exposición dura como máximo 15 minutos. También se tiene en cuenta el informe de la entidad. Consulta el guion en la web de la Facultad.',
   ],
   [
     'inscripcion',
@@ -235,7 +321,7 @@ export const topics = [
     'combinacion',
     /tfg.*practic|practic.*tfg|combinar.*ambos/,
     ['estudiantes', 'equipo'],
-    'Sí, puedes combinar un TFG con prácticas curriculares o extracurriculares. Consulta primero con UNIVERSA cómo formalizar la modalidad y el convenio. Acuerda con el tutor y la entidad la relación entre las tareas y el TFG. Comunícalo a SocialFECEM para formalizar la vinculación. Los límites de una estancia específica de TFG dependen de sus créditos.',
+    'Puedes combinar un TFG con prácticas curriculares o extracurriculares. SocialFECEM puede orientarte y sugerirte posibles entidades, sin garantizar plazas. La gestión formal de las prácticas y del convenio corresponde a UNIVERSA. Acuerda con el tutor y la entidad la relación entre las tareas y el TFG. Comunícalo a SocialFECEM para formalizar la vinculación. Los límites de una estancia específica de TFG dependen de sus créditos.',
   ],
   [
     'pago',

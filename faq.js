@@ -72,6 +72,20 @@ export function selectTopic(question, history = []) {
   const entity = /soy entidad|represento a/.test(role)
   const id = (key) => byId.get(key)
   if (/cuestionario|preguntas/.test(q) && /latido verde/.test(last)) return id('latido')
+  if (/cuestionario/.test(q) && !/latido verde|indicador|compromiso/.test(q)) {
+    if (/tfepe|cuestionario del tutor externo/.test(q) && !/rellen|cumpliment/.test(q))
+      return id('documentacionTutor')
+    if (entity || /somos.*(?:entidad|empresa)|como (?:entidad|empresa)|soy tutor externo/.test(q))
+      return id('cuestionarioEntidad')
+  }
+  if (
+    /(?:cuando|dias|fecha|plazo).*(?:inscri|apunt)|fuera del plazo/.test(q) &&
+    /practic|ofertas?|sigma/.test(q + ' ' + last) &&
+    !/titulad|tfg|asignatura/.test(q + ' ' + role)
+  )
+    return id('calendarioOfertas')
+  if (/certificado.*participacion|certificado.*socialfecem/.test(q)) return id('certificado')
+  if (entity && id('redaccionOferta')[1].test(q)) return id('redaccionOferta')
   if (
     /^¿?y (si )?.*(csic|ects|creditos|meses)/.test(q) &&
     /estancia especifica/.test(normalize(history.at(-1)?.answer || '')) &&
