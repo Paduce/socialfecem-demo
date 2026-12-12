@@ -5,12 +5,27 @@ export const normalize = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowe
 
 // Solo declaraciones expresas. Mencionar a un profesor o a una empresa no cambia el perfil.
 export function declaredProfile(text) {
+  // Una comparación entre perfiles y una negación no declaran un perfil nuevo.
   const q = normalize(text)
-  if (/\b(?:soy|somos) (?:una? )?(?:estudiante|alumn[oa])s?\b/.test(q)) return 'Soy estudiante'
-  if (/\b(?:soy|somos) (?:una? )?(?:persona )?(?:titulad|egresad|graduad)[oa]s?\b/.test(q))
+    .replace(/\bno (?:soy|somos|represento|representamos)\b/g, 'no')
+    .replace(
+      /\bcomo (?:un[ao]? )?(?:estudiante|alumn[ao]|docente|titulad[oa]|entidad) (?:o|y) (?:como )?(?:un[ao]? )?(?:estudiante|alumn[ao]|docente|titulad[oa]|entidad)\b/g,
+      '',
+    )
+  if (/\b(?:soy|somos|como) (?:una? )?(?:estudiante|alumn[oa])s?\b/.test(q)) return 'Soy estudiante'
+  if (/\b(?:soy|somos|como) (?:una? )?(?:persona )?(?:titulad|egresad|graduad)[oa]s?\b/.test(q))
     return 'Soy una persona titulada'
-  if (/\b(?:soy|somos) (?:una? )?(?:docentes?|profesor(?:a|es|as)?|pdi)\b/.test(q)) return 'Soy docente'
-  if (/\b(?:soy|somos|represento|representamos) (?:a )?(?:una? |la )?(?:entidad|empresa|asociacion|fundacion|ong|cooperativa)\b/.test(q))
+  if (
+    /\b(?:soy|somos|como) (?:una? |el |la )?(?:docentes?|profes?|profesor(?:a|es|as)?|pdi|tutora? academic[oa])\b/.test(
+      q,
+    )
+  )
+    return 'Soy docente'
+  if (
+    /\b(?:soy|somos|represento|representamos|como) (?:a |de )?(?:una? |la |el )?(?:entidad|empresa|asociacion|fundacion|ong|cooperativa|tutora? (?:extern[oa]|de (?:la )?(?:entidad|empresa)))\b/.test(
+      q,
+    )
+  )
     return 'Soy entidad'
 }
 

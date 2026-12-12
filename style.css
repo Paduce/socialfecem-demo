@@ -1096,3 +1096,147 @@ dialog:not(.short) {
     padding: 7px 12px;
   }
 }
+
+/* Guía pública, búsqueda y preguntas sugeridas */
+[data-static] #assistant {
+  width: min(440px, 94vw);
+  height: min(700px, 92dvh);
+}
+[data-static] .chatHead {
+  gap: 8px;
+}
+[data-static] .chatHead small {
+  font-size: 12px;
+}
+[data-static] #clear {
+  margin-left: 0;
+}
+#explore {
+  margin-left: auto;
+  min-height: 34px;
+  width: auto;
+  border: 1px solid #fff9;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+#explore[aria-expanded='true'],
+#explore:hover {
+  background: white;
+  color: var(--blue);
+}
+#guideTopics {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  background: #f4f7fc;
+}
+.guideSearch {
+  padding: 16px 18px 0;
+}
+.guideSearch label {
+  display: block;
+  font-weight: 800;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+#questionFilter {
+  width: 100%;
+  background: white;
+  border: 1px solid #a3b8d1;
+  padding: 9px 13px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+#guideTopics .guideHint {
+  margin: 8px 18px;
+  font-size: 13px;
+  color: #465e7d;
+}
+#guideGroups {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px 12px;
+}
+#guideGroups details {
+  background: white;
+  border: 1px solid #d2deec;
+  margin: 0 0 7px;
+  padding: 0;
+}
+#guideGroups summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 11px 14px;
+  list-style: none;
+}
+#guideGroups summary::-webkit-details-marker {
+  display: none;
+}
+#guideGroups summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  flex-shrink: 0;
+  transform: translate(-3px, -2px) rotate(45deg);
+}
+#guideGroups details[open] summary::after {
+  transform: translate(-3px, 1px) rotate(225deg);
+}
+#guideGroups button {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  border-top: 1px solid #e1e8f0;
+  line-height: 1.4;
+}
+#guideGroups button:hover,
+#guideGroups summary:hover {
+  background: #eaf3fe;
+  color: var(--blue);
+}
+#assistant :is(button, input, summary):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -3px;
+}
+#assistant .chatHead button:focus-visible {
+  outline-color: white;
+}
+@media (max-width: 410px) {
+  [data-static] .chatHead {
+    padding: 10px 12px;
+    gap: 5px;
+  }
+  [data-static] .chatHead > svg {
+    display: none;
+  }
+  #explore {
+    padding: 4px 9px;
+  }
+  #assistant .msg {
+    max-width: 100%;
+  }
+  #assistant #messages {
+    padding: 14px;
+  }
+}
+@media (max-width: 350px) {
+  [data-static] .chatHead {
+    padding: 9px 7px;
+    gap: 3px;
+  }
+  [data-static] .chatHead small {
+    font-size: 11px;
+  }
+  #explore {
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+}

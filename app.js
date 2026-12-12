@@ -78,8 +78,7 @@ function highlight(time) {
   }
 }
 window.addEventListener('message', (event) => {
-  if (event.origin !== videoOrigin || event.source !== player.querySelector('iframe')?.contentWindow)
-    return
+  if (event.origin !== videoOrigin || event.source !== player.querySelector('iframe')?.contentWindow) return
   try {
     const info = JSON.parse(event.data).info
     if (Number.isFinite(info?.currentTime)) highlight(info.currentTime)
@@ -153,7 +152,10 @@ const messages = $('#messages')
 let history = []
 let pending
 let opener
-function toggleChat(show) {
+let guidePanel
+let localGuide
+const explore = $('#explore')
+function toggleChat(show, focusInput = true) {
   if (show) {
     closeMenus()
     opener = document.activeElement
@@ -161,8 +163,12 @@ function toggleChat(show) {
   assistant.hidden = !show
   launch.hidden = show
   launch.setAttribute('aria-expanded', String(show))
-  if (show) input.focus({ preventScroll: true })
-  else (opener && opener !== document.body ? opener : launch).focus({ preventScroll: true })
+  if (show) (focusInput ? input : $('#hide')).focus({ preventScroll: true })
+  else {
+    guidePanel?.reset()
+    const backTo = opener && opener !== document.body ? opener : launch
+    backTo.focus({ preventScroll: true })
+  }
 }
 launch.onclick = () => toggleChat(true)
 if ($('#askLink')) $('#askLink').onclick = () => toggleChat(true)
@@ -170,7 +176,7 @@ $('#hide').onclick = () => toggleChat(false)
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || dialog.open) return
   closeMenus()
-  if (!assistant.hidden) toggleChat(false)
+  if (!assistant.hidden && !guidePanel?.back()) toggleChat(false)
 })
 function bubble(text, user = false) {
   const div = document.createElement('div')
@@ -191,7 +197,9 @@ function suggestions(items) {
   messages.append(div)
 }
 function reset() {
+  guidePanel?.reset()
   pending?.abort()
+  if (guidePanel) explore.disabled = false
   pending = null
   form.querySelector('button').disabled = false
   history = []
@@ -206,6 +214,26 @@ $('#clear').onclick = () => {
   input.focus()
 }
 reset()
+if (document.body.dataset.static) {
+  // La primera consulta también funciona si se pierde la conexión tras cargar la guía.
+  localGuide = import('./faq.js').catch(() => null)
+  if (explore) {
+    explore.disabled = true
+    import('./guia/panel.js')
+      .then(({ prepararPanel }) => {
+        guidePanel = prepararPanel((text) => send(text, true))
+        explore.disabled = Boolean(pending)
+      })
+      .catch(() => {
+        explore.hidden = true
+      })
+  }
+  const openGuide = () => {
+    if (location.hash === '#guia' && assistant.hidden) toggleChat(true, false)
+  }
+  window.addEventListener('hashchange', openGuide)
+  openGuide()
+}
 input.oninput = () => {
   input.style.height = 'auto'
   input.style.height = input.scrollHeight + 'px'
@@ -220,14 +248,17 @@ form.onsubmit = (e) => {
   e.preventDefault()
   send(input.value.trim())
 }
-async function send(question) {
+async function send(question, newTopic = false) {
   if (!question || pending) return
   $('.suggestions')?.remove()
   const controller = new AbortController()
   pending = controller
+  if (explore) explore.disabled = true
   form.querySelector('button').disabled = true
-  input.value = ''
-  input.style.height = ''
+  if (!newTopic) {
+    input.value = ''
+    input.style.height = ''
+  }
   const user = bubble(question, true)
   const answer = bubble('Consultando…')
   messages.scrollTop = messages.scrollHeight
@@ -242,12 +273,15 @@ async function send(question) {
         })
     const data = response
       ? await response.json()
-      : (await import('./faq.js')).localChat({ question, history })
+      : ((await localGuide) ?? (await import('./faq.js'))).localChat({
+          question,
+          history: newTopic ? [] : history,
+        })
     if (controller.signal.aborted) return
     const body = document.createTextNode(data.answer)
     answer.replaceChildren(body)
     if (data.private) user.textContent = 'Mensaje omitido por privacidad'
-    if (data.local) {
+    if (data.local && response) {
       const note = document.createElement('small')
       note.textContent = 'Respuesta de la guía local'
       answer.prepend(note)
@@ -269,16 +303,20 @@ async function send(question) {
     }
     // Convierte solo los datos institucionales autorizados en enlaces dentro del texto.
     const contacts = new Map((data.links || []).map((l) => [l.url.replace(/^mailto:/, ''), l]))
-    const parts = data.answer.split(/(https:\/\/socialfecem\.unizar\.es\/|(?:socialfecem|universa)@unizar\.es)/g)
-    body.replaceWith(...parts.map((part) => {
-      const link = contacts.get(part)
-      if (!link) return part
-      rendered.add(link.url)
-      const a = linkNode(link)
-      a.textContent = part
-      a.className = 'contact-inline'
-      return a
-    }))
+    const parts = data.answer.split(
+      /(https:\/\/socialfecem\.unizar\.es\/|(?:socialfecem|universa)@unizar\.es)/g,
+    )
+    body.replaceWith(
+      ...parts.map((part) => {
+        const link = contacts.get(part)
+        if (!link) return part
+        rendered.add(link.url)
+        const a = linkNode(link)
+        a.textContent = part
+        a.className = 'contact-inline'
+        return a
+      }),
+    )
     for (const link of data.links || []) {
       if (rendered.has(link.url)) continue
       const a = linkNode(link)
@@ -286,17 +324,20 @@ async function send(question) {
       answer.append(a)
     }
     if ((!response || response.ok) && !data.private)
-      history = addTurn(history, { question, answer: data.answer })
+      history = addTurn(newTopic ? [] : history, { question, answer: data.answer })
     if (data.suggestions?.length) suggestions(data.suggestions)
   } catch {
     if (!controller.signal.aborted)
-      answer.textContent =
-        'No se ha podido conectar con el asistente. Vuelve a intentarlo en unos instantes.'
+      answer.textContent = document.body.dataset.static
+        ? 'No se pudo cargar la guía local. Revisa la conexión y vuelve a cargar la página.'
+        : 'No se ha podido conectar con el asistente. Vuelve a intentarlo en unos instantes.'
   } finally {
     if (!controller.signal.aborted) {
       pending = null
+      if (guidePanel) explore.disabled = false
       form.querySelector('button').disabled = false
-      messages.scrollTop = Math.min(messages.scrollHeight, answer.offsetTop - messages.offsetTop - 10)
+      const target = answer.getBoundingClientRect().top - messages.getBoundingClientRect().top
+      messages.scrollTop = messages.scrollTop + target - 10
     }
   }
 }

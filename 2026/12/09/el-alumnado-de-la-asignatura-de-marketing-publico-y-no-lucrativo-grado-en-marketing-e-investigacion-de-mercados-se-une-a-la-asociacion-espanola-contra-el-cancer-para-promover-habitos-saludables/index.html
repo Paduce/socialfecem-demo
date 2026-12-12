@@ -73,10 +73,19 @@
 </dialog>
 <button id="launch" aria-label="Abrir chat de SocialFECEM" aria-expanded="false" aria-controls="assistant"><svg><use href="#chat"/></svg></button>
 <section id="assistant" role="dialog" aria-label="Asistente SocialFECEM" hidden>
-<div class="chatHead row"><svg><use href="#chat"/></svg><div><b>SocialFECEM</b><small>Asistente virtual</small></div>
+<div class="chatHead row"><svg><use href="#chat"/></svg><div><b>SocialFECEM</b><small>Guía local · 12 dic 2026</small></div>
+<button id="explore" type="button" aria-controls="guideTopics" aria-expanded="false">Preguntas</button>
 <button title="Nueva conversación" aria-label="Nueva conversación" id="clear"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg></button>
 <button aria-label="Cerrar chat" id="hide"><svg><use href="#close"/></svg></button></div>
 <div id="messages" role="log" aria-live="polite"></div>
+<section id="guideTopics" aria-label="Preguntas por tema" hidden>
+<div class="guideSearch">
+<label for="questionFilter">Preguntas por tema</label>
+<input id="questionFilter" type="search" placeholder="Buscar por tema o palabra…" autocomplete="off" maxlength="100">
+</div>
+<p class="guideHint" role="status" aria-live="polite">Elige una pregunta para empezar un tema nuevo.</p>
+<div id="guideGroups"></div>
+</section>
 <form id="ask">
 <div class="row"><textarea rows="1" aria-label="Pregunta" placeholder="Escribe tu pregunta…" maxlength="900" required></textarea><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
 <small>Guía local · Las consultas se quedan en tu navegador.</small></form>

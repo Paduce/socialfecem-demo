@@ -1,5 +1,120 @@
 // Síntesis pública. Revisión de fuentes institucionales del 12 de diciembre de 2026.
+const guiaDocente = (codigo, grado) => [
+  'Guía docente 2026-27 · ' + grado + ' (' + codigo + ')',
+  'https://sia.unizar.es/doa/consultaPublica/look%5Bconpub%5DMostrarPubGuiaDocAs?_anoAcademico=2026&_codAsignatura=' +
+    codigo +
+    '&entradaPublica=true&idiomaPais=es.ES',
+]
 export const sources = {
+  biblioteca: [
+    'Modelos de portada y ayuda para Deposita · Biblioteca',
+    'https://biblioteca.unizar.es/servicios/deposito-tfgtfm',
+  ],
+  cein: ['Trabajos académicos · Comisión de Ética en la Investigación', 'https://cein.unizar.es/'],
+  guiaADE: guiaDocente(27331, 'TFG de ADE'),
+  guiaECO: guiaDocente(27431, 'TFG de Economía'),
+  guiaFICO: guiaDocente(27531, 'TFG de FICO'),
+  guiaMIM: guiaDocente(27632, 'TFG de MIM'),
+  guiaDADE: guiaDocente(30650, 'TFG de ADE en DADE'),
+  guiaDer: guiaDocente(30526, 'TFG de Derecho en DADE'),
+  planADE: ['ADE · Planes 448 y 696', 'https://fecem.unizar.es/titulaciones/gade'],
+  planFICO: ['FICO · Planes 449 y 678', 'https://fecem.unizar.es/titulaciones/gfico'],
+  planMIM: ['MIM · Planes 450 y 679', 'https://fecem.unizar.es/titulaciones/gmim'],
+  planECO: ['Economía · Planes 417 y 692', 'https://fecem.unizar.es/titulaciones/geco'],
+  planIB: [
+    'International Business · Plan 697',
+    'https://fecem.unizar.es/bachelor-degree-international-business',
+  ],
+  planDADE: ['DADE · Facultad de Economía y Empresa', 'https://fecem.unizar.es/titulaciones/gdade'],
+  curso710: [
+    'DADE · Asignaturas del plan 710 en 2026-27',
+    'https://estudios.unizar.es/estudio/asignaturas?anyo_academico=2026&centro_id=102&estudio_id=20260172&plan_id_nk=710&sort=curso',
+  ],
+  curso432: [
+    'DADE · Asignaturas del plan 432 en 2026-27',
+    'https://estudios.unizar.es/estudio/asignaturas?anyo_academico=2026&estudio_id=20260154&centro_id=109&plan_id_nk=432&sort=curso',
+  ],
+  reconocimientos: [
+    'Reconocimiento de créditos · Facultad',
+    'https://fecem.unizar.es/informacion-academica/reconocimientos',
+  ],
+  evaluarTutor: [
+    'Impreso de evaluación de prácticas curriculares · Facultad (PDF)',
+    'https://fecem.unizar.es/sites/fecem/files/users/academico/practicas/evaluacion.pdf',
+  ],
+  altaEntidad: [
+    'Alta y perfiles de empresa · UNIVERSA (PDF)',
+    'https://universa.unizar.es/sites/universa/files/archivos/practicasestudiantes/manual_portal_practicas_y_ofertas_empresas_acceso.pdf',
+  ],
+  nuss: [
+    'Comunicar el NUSS · Universidad de Zaragoza',
+    'https://academico.unizar.es/grado-y-master/matricula/nuss',
+  ],
+  estudianteCV: [
+    'Cómo solicitar prácticas en SIGMA · Curso 2026-27 (PDF)',
+    'https://universa.unizar.es/sites/universa/files/archivos/practicasestudiantes/26-27manual_inscripcion_practicas_estudiantes.pdf',
+  ],
+  empresaEval: [
+    'Cuestionario del tutor de la entidad · UNIVERSA (PDF)',
+    'https://universa.unizar.es/sites/universa/files/archivos/practicasestudiantes/manual_portal_zaragoza_cuestionarios.pdf',
+  ],
+  ofertaCV: [
+    'Publicar ofertas y ver candidaturas · UNIVERSA (PDF)',
+    'https://universa.unizar.es/sites/universa/files/archivos/practicasestudiantes/manual_portal_introducir_ofertas_y_ver_cvs_20_sept_24.pdf',
+  ],
+  anexo: [
+    'Registro del Anexo I en SOLICIT@ · UNIVERSA (PDF)',
+    'https://universa.unizar.es/sites/universa/files/archivos/NEW%20DESIGN%202024/solicit.pdf',
+  ],
+  modelos: ['Normativa y modelos de convenio · UNIVERSA', 'https://universa.unizar.es/normativa'],
+  documento: [
+    'Solicitud de documento acreditativo · UNIVERSA',
+    'https://universa.unizar.es/solicitud-documento-acreditativo-practicas',
+  ],
+  guion: [
+    'Guion de la memoria de prácticas · Facultad (PDF)',
+    'https://fecem.unizar.es/sites/fecem/files/users/clabel/normativa/guion_memoria_practicas.pdf',
+  ],
+  unidad: [
+    'Solicitud de prácticas en dependencias de UNIZAR',
+    'https://universa.unizar.es/solicitud-de-estudiantes-para-la-realizacion-de-practicas-en-la-universidad-de-zaragoza',
+  ],
+  tfgCentro: [
+    'TFG y TFM · Normativa, formato y cursos de la Facultad',
+    'https://fecem.unizar.es/informacion-academica/trabajo-fin-de-grado-y-master',
+  ],
+  tfgCurso: [
+    'Grado · Elección, depósito y defensa 2026-27',
+    'https://fecem.unizar.es/informacion-academica/trabajo-fin-de-grado-2026-2027',
+  ],
+  tfgNorma: [
+    'Normativa de TFG y TFM · Facultad, diciembre de 2026 (PDF)',
+    'https://fecem.unizar.es/sites/fecem/files/users/normativa/normativa_fin_grado_master_revisada_4_12_2026.pdf',
+  ],
+  tfgFormato: [
+    'Directrices de estructura y formato · Facultad',
+    'https://fecem.unizar.es/informacion-academica/trabajo-fin-de-grado-y-master#contenido',
+  ],
+  tfgA: [
+    'TFG aplicados · Anuncio anticipado de mayo de 2026',
+    'https://fecem.unizar.es/tfgs-aplicados-2026-2027',
+  ],
+  calificar: [
+    'Guía de calificación en SIGMA · Recurso de EINA (PDF)',
+    'https://fecem.unizar.es/sites/fecem/files/users/academico/practicas/Gu%C3%ADa%20introducci%C3%B3n%20calificaciones.pdf',
+  ],
+  renuncia: [
+    'Impreso de baja de prácticas · UNIVERSA (PDF)',
+    'https://universa.unizar.es/sites/universa/files/archivos/practicasestudiantes/Documentos/renuncia-baja_de_practica.pdf',
+  ],
+  cce1: [
+    'Convenio · Modelo 1 de UNIVERSA (PDF)',
+    'https://universa.unizar.es/sites/universa/files/archivos/Normativa/modelo_1_cce_entidad_asume_la_ss_gestion_convenios.pdf',
+  ],
+  cce2: [
+    'Convenio · Modelo 2 de UNIVERSA (PDF)',
+    'https://universa.unizar.es/sites/universa/files/archivos/Normativa/modelo_2_cce_unizar_asume_pago_no_remuneradas_gestion_convenios.pdf',
+  ],
   oficial: ['https://socialfecem.unizar.es/', 'https://socialfecem.unizar.es/'],
   equipo: ['socialfecem@unizar.es', 'mailto:socialfecem@unizar.es'],
   universa: ['UNIVERSA · Orientación y Empleo', 'https://universa.unizar.es/'],
@@ -42,10 +157,7 @@ export const sources = {
   aula: ['Asignaturas y actividades', '/asignaturas/'],
   tfg: ['Selección de TFG', '/tfg-2/'],
   noticias: ['Últimas actividades', '/actualidad/'],
-  facultad: [
-    'Prácticas en empresa · Facultad',
-    'https://fecem.unizar.es/informacion-academica/practicas-0',
-  ],
+  facultad: ['Prácticas en empresa · Facultad', 'https://fecem.unizar.es/informacion-academica/practicas-0'],
   normativa: [
     'Normativa de prácticas · Facultad',
     'https://fecem.unizar.es/sites/fecem/files/users/academico/practicas/nueva_normativa_practicas%20-%20dic-2024%20definitiva.pdf',
@@ -62,10 +174,7 @@ export const sources = {
     'Guía de la aplicación TFEPE · Facultad',
     'https://fecem.unizar.es/sites/fecem/files/users/academico/practicas/Gu%C3%ADa%20TFEPE.pdf',
   ],
-  set: [
-    'Suplemento Europeo al Título · UNIVERSA',
-    'https://universa.unizar.es/informacion-sobre-creditos',
-  ],
+  set: ['Suplemento Europeo al Título · UNIVERSA', 'https://universa.unizar.es/informacion-sobre-creditos'],
   cuestionario: [
     'Manual del cuestionario de estudiante · UNIVERSA',
     'https://universa.unizar.es/sites/universa/files/archivos/practicasestudiantes/Manual%20de%20cuestionario%20de%20estudiantes%20SIGMA%2013%20sep%2022.pdf',
@@ -83,7 +192,7 @@ export const topics = [
   [
     'evaluacionTfg',
     /(?:nota|calificaci|evaluaci|evalua|aproba|matricula de honor).*tfg|tfg.*(?:nota|calificaci|evaluaci|evalua|aprobado|matricula de honor)/,
-    ['docentes', 'equipo'],
+    ['tfgNorma', 'docentes'],
     'Un TFG SocialFECEM tiene el mismo valor académico que los demás. Se evalúa con la normativa y los criterios académicos de tu titulación. SocialFECEM no garantiza notas, aprobados ni reconocimientos. Consulta los criterios de la asignatura y coméntalos con tu tutor académico.',
   ],
   [
@@ -149,7 +258,7 @@ export const topics = [
   [
     'matriculaCurriculares',
     /(?:creditos|ects|matricul|requisitos).*\bcurriculares?\b|\bcurriculares?\b.*(?:creditos|ects|matricul|requisitos)/,
-    ['proceso', 'estudiantes'],
+    ['proceso', 'normativa', 'estudiantes'],
     'Para la matrícula de prácticas curriculares de grado, el resumen de la Facultad de Economía y Empresa indica 120 ECTS superados. Comprueba los requisitos de tu titulación y curso con la Facultad y UNIVERSA antes de matricularte. El artículo 7 de la normativa de prácticas de la Facultad remite al mínimo que apruebe la Junta de Facultad. El requisito de 90 créditos de UNIVERSA se refiere a las extracurriculares de grado.',
   ],
   [
@@ -192,25 +301,25 @@ export const topics = [
     'experiencias',
     /ejemplo.*(real|anterior|realizado|pasado)|experiencias? (reales?|anteriores?|pasadas?)|proyectos? (realizados?|anteriores?|reales?)/,
     ['aula', 'tfg'],
-    'Tres experiencias realizadas con entidades de finalidad social son el estudio de clientes de Latido Verde en el curso 2018/19 para diseñar un plan de fidelización, una campaña para fomentar el voluntariado con Universitarios con la Infancia y una encuesta para Fundación DFA sobre el coste familiar de los cuidados. Son antecedentes, no ofertas vigentes. Consulta también la selección de actividades y TFG.',
+    'Tres experiencias realizadas con entidades de finalidad social son el estudio de clientes de Latido Verde para diseñar un plan de fidelización, una campaña para fomentar el voluntariado con Universitarios con la Infancia y una encuesta para Fundación DFA sobre el coste familiar de los cuidados. Son antecedentes, no ofertas vigentes. Consulta también la selección de actividades y TFG.',
   ],
   [
     'dfa',
     /\bdfa\b|coste.*(cuidados|familias|cuidadores)/,
     ['equipo', 'aula'],
-    'En una experiencia con Fundación DFA, entidad social sin ánimo de lucro, se estudió el coste para familias aragonesas con hijos con discapacidad. Una encuesta permitió analizar gastos directos y el coste de oportunidad de las personas cuidadoras. Se elaboraron informes para orientar decisiones de la fundación. Es una experiencia pasada, no una oferta actual.',
+    'Entre enero de 2019 y octubre de 2021, en una experiencia con Fundación DFA, entidad social sin ánimo de lucro, se estudió el coste para familias aragonesas con hijos con discapacidad. Una encuesta permitió analizar gastos directos y el coste de oportunidad de las personas cuidadoras. Se elaboraron informes para orientar decisiones de la fundación. Es una experiencia pasada, no una oferta actual.',
   ],
   [
     'infancia',
     /universitarios con la infancia|campana.*voluntariado/,
     ['equipo', 'tfg'],
-    'En un TFG con Universitarios con la Infancia, asociación sin ánimo de lucro, se diseñó una campaña para fomentar el voluntariado universitario. Tras acordar las necesidades con la asociación, se prepararon carteles, folletos y contenidos para redes sociales. Se evaluó la colaboración al terminar. Es un ejemplo realizado, no una convocatoria.',
+    'En la colaboración con Universitarios con la Infancia (septiembre de 2018 a junio de 2019) se diseñó una campaña para fomentar el voluntariado universitario. Tras acordar las necesidades con la asociación, se prepararon carteles, folletos y contenidos para redes sociales. La ficha indica TFM en un campo y TFG en la descripción. Ante esa discrepancia, confirma la modalidad con el equipo. Es un antecedente, no una convocatoria.',
   ],
   [
     'latido',
     /latido verde|fidelizacion|tienda de segunda mano/,
     ['equipo', 'aula'],
-    'En el curso 2018/19, el alumnado de Marketing Público y No Lucrativo estudió la clientela de Latido Verde, tienda de segunda mano de un proyecto de inserción social de Cáritas Zaragoza. El objetivo era fundamentar un plan de fidelización. El cuestionario incluía 17 preguntas sobre el estudio y 6 de clasificación. Es una experiencia pasada del tercer sector.',
+    'El alumnado de Marketing Público y No Lucrativo estudió la clientela de Latido Verde, tienda de segunda mano de un proyecto de inserción social de Cáritas Zaragoza. El objetivo era fundamentar un plan de fidelización. De las 23 preguntas del cuestionario, 17 eran sobre el estudio y 6 de clasificación. Hubo 91 encuestas válidas. La ficha sitúa el trabajo de campo en noviembre de 2017 y también menciona el curso 2018/19. Esas fechas no coinciden, así que conviene confirmar el curso con el equipo.',
   ],
   [
     'trabajos',
@@ -223,7 +332,7 @@ export const topics = [
     'compromisoEntidad',
     /compromis.*(entidad|organizacion)|obligaciones.*entidad|entidad.*(obligaciones|compromisos)/,
     ['reglamento', 'entidades'],
-    'El apartado 5 del Reglamento SocialFECEM de la Universidad de Zaragoza recoge los compromisos de la entidad. Debe firmar un convenio de colaboración, asignar un tutor, facilitar la información necesaria y evaluar la actividad cuando proceda. Para el convenio de prácticas consultad primero con UNIVERSA.',
+    'El apartado 5 del Reglamento SocialFECEM de la Universidad de Zaragoza recoge los compromisos de la entidad. Contempla un convenio de colaboración, asignar un tutor, facilitar la información necesaria y evaluar la actividad cuando proceda. Confirmad el instrumento aplicable con el equipo. El convenio de prácticas se tramita con UNIVERSA y es distinto del específico de TFG.',
   ],
   [
     'compromisoEstudiante',
@@ -253,7 +362,7 @@ export const topics = [
     'inscripcion',
     /inscribirme en socialfecem|apuntarme a socialfecem|quiero participar|opciones de participacion|como (puedo )?participar/,
     ['participar', 'equipo'],
-    'Como estudiante, puedes participar en un TFG, prácticas, la combinación de ambos o una actividad de aula. Para manifestar tu interés, abre la sección de participación y sigue el enlace al formulario oficial. Para trámites de prácticas, consulta primero a UNIVERSA y busca las ofertas de estudiantes en SIGMA.',
+    'Como estudiante, puedes participar en un TFG, prácticas, la combinación de ambos o una actividad de aula. Para manifestar tu interés, consulta la sección de participación. Si el formulario oficial no está habilitado, escribe a socialfecem@unizar.es. Esta demo no registra solicitudes. Para trámites de prácticas, consulta primero a UNIVERSA y busca las ofertas de estudiantes en SIGMA.',
   ],
 
   [
@@ -296,7 +405,7 @@ export const topics = [
     'miembros',
     /compuesto|profesores.*integran|quien(es)?.*(forma[n]? parte|compon|integra)|listado de profesores|miembros del proyecto|equipo docente/,
     ['docentes', 'reglamento'],
-    'SocialFECEM reúne a profesorado de la Facultad de Economía y Empresa o vinculado a ella que participa en Aprendizaje-Servicio. El directorio permite buscar por nombre o área. El apartado 5 del Reglamento SocialFECEM de la Universidad de Zaragoza describe la coordinación y los comités académico y organizador.',
+    'SocialFECEM reúne a profesorado de la Facultad de Economía y Empresa o vinculado a ella que participa en Aprendizaje-Servicio. El directorio permite localizar profesorado por nombre o área. El apartado 5 del Reglamento SocialFECEM de la Universidad de Zaragoza describe la coordinación y los comités académico y organizador.',
   ],
   [
     'adhesion',
@@ -308,7 +417,7 @@ export const topics = [
     'colaboracionDocente',
     /sin (ser|pertenecer|formar parte)|es (necesario|obligatorio).*grupo|no (pertenezco|soy miembro|formo parte)/,
     ['contacto', 'equipo'],
-    'No es necesario pertenecer al grupo estable para tutelar un TFG, supervisar prácticas o colaborar puntualmente en una asignatura. Comunique la vinculación al equipo de SocialFECEM. En prácticas, la formalización corresponde a UNIVERSA.',
+    'No es necesario pertenecer al grupo estable para tutelar un TFG, supervisar prácticas o colaborar puntualmente en una asignatura. Acuerde con la entidad una necesidad real y comunique la vinculación al equipo de SocialFECEM. En prácticas, la formalización corresponde a UNIVERSA.',
   ],
   [
     'ofertarLinea',
@@ -386,19 +495,19 @@ export const topics = [
     'combinacion',
     /tfg.*practic|practic.*tfg|combinar.*ambos/,
     ['estudiantes', 'equipo'],
-    'Puedes combinar un TFG con prácticas curriculares o extracurriculares. Debes cumplir por separado los requisitos del TFG y los de la modalidad de prácticas. SocialFECEM puede orientarte y sugerirte entidades sin garantizar plazas. Consulta primero con UNIVERSA el convenio de prácticas. Un posible convenio específico de TFG no lo sustituye. Acuerda con el tutor y la entidad la necesidad real y la relación entre las tareas y el TFG. Comunícalo al equipo de SocialFECEM para formalizar la vinculación.',
+    'Puedes combinar un TFG con prácticas curriculares o extracurriculares. Debes cumplir los requisitos de ambas modalidades, los del TFG y los del tipo de prácticas elegido. SocialFECEM puede orientarte y sugerirte entidades sin garantizar plazas. Consulta primero con UNIVERSA el convenio de prácticas. Un posible convenio específico de TFG no lo sustituye. Acuerda con el tutor y la entidad la necesidad real y la relación entre las tareas y el TFG. Comunícalo al equipo de SocialFECEM para formalizar la vinculación.',
   ],
   [
     'pago',
     /remuner|pagan|pagar|pagad|cobr|sueldo|salario|ayuda al estudio/,
     ['estudiantes', 'entidades'],
-    'Muchas prácticas con entidades sin ánimo de lucro no son remuneradas. Puede haber excepciones. Comprueba las condiciones económicas de cada oferta en UNIVERSA antes de inscribirte.',
+    'Según la guía de estudiantes del proyecto, muchas prácticas con entidades sin ánimo de lucro no son remuneradas. En las prácticas de estudiante, tanto curriculares como extracurriculares, la entidad puede ofrecer una bolsa o ayuda. Revisa la oferta en UNIVERSA y confirma la cantidad y las condiciones con la entidad antes de aceptar. Las ayudas de programas para titulados se consultan por separado.',
   ],
   [
     'seguro',
     /\bseguro\b|cobertura|accidente/,
     ['estudiantes', 'reglamento'],
-    'El apartado 5 del Reglamento SocialFECEM de la Universidad de Zaragoza contempla los riesgos de accidente y responsabilidad derivados de la actividad. Confirma con UNIVERSA la cobertura de tu modalidad y comprueba que la actividad esté formalizada antes de incorporarte a la entidad. El asistente no puede confirmar una cobertura individual.',
+    'El apartado 5 del Reglamento SocialFECEM de la Universidad de Zaragoza contempla los riesgos de accidente y responsabilidad derivados de la actividad. Confirma con UNIVERSA la cobertura de tu modalidad y comprueba que la actividad esté formalizada antes de incorporarte a la entidad. El asistente no puede confirmar una cobertura individual. La entidad puede pedirte que acredites el seguro aplicable.',
   ],
   [
     'plazas',
@@ -410,13 +519,13 @@ export const topics = [
     'extra',
     /extracurricul|practicas voluntarias/,
     ['estudiantes', 'facultad'],
-    'Las prácticas extracurriculares son voluntarias y no dan créditos. En grado, UNIVERSA pide 90 créditos superados, matrícula vigente y no haber solicitado el título. Duran entre 100 y 500 horas por curso académico. Consulta las ofertas e inscríbete en SIGMA desde UNIVERSA. Confirma la tutoría y tramita el Anexo I antes de empezar.',
+    'Las prácticas extracurriculares son voluntarias y no dan créditos. En grado, UNIVERSA pide 90 créditos superados, matrícula vigente y no haber solicitado el título. Duran entre 100 y 500 horas por curso académico. UNIVERSA indica también un máximo de 500 en la misma entidad. Consulta las ofertas e inscríbete en SIGMA desde UNIVERSA. Confirma la tutoría y tramita el Anexo I antes de empezar.',
   ],
   [
     'horas',
     /horas|duracion|cuanto dura|verano|agosto/,
     ['normativa', 'estudiantes'],
-    'Puedes hacer prácticas en verano si lo permite tu modalidad. Como orientación para las curriculares, 10 ECTS en MIM equivalen a 200 horas presenciales y 12 ECTS en ADE a 240. La Facultad establece 20 horas presenciales y 5 de trabajo autónomo por crédito. Hay asignaturas más cortas. Confirma los créditos y el calendario con tu plan y UNIVERSA. Las extracurriculares duran de 100 a 500 horas por curso.',
+    'Puedes hacer prácticas en verano si lo permite tu modalidad, dentro del curso de matrícula. Como orientación para las curriculares, 10 ECTS en MIM equivalen a 200 horas presenciales y 12 ECTS en ADE a 240. La Facultad establece 20 horas presenciales y 5 de trabajo autónomo por crédito. Hay asignaturas más cortas. Confirma los créditos y el calendario con tu plan y UNIVERSA. Las extracurriculares duran de 100 a 500 horas por curso.',
   ],
   [
     'acceso',
@@ -494,7 +603,7 @@ export const topics = [
     'entidades',
     /entidad|entidades|asociacion|ong|fundacion|empresa|colabor/,
     ['contacto', 'equipo'],
-    'SocialFECEM colabora prioritariamente con entidades del tercer sector, sin ánimo de lucro o con una finalidad social clara. Pueden plantear una necesidad para un TFG, una actividad de aula o prácticas. Para TFG y aula, envía al equipo el objetivo y el resultado esperado. Para prácticas, contacta primero con UNIVERSA. No dispongo de un catálogo actualizado de entidades.',
+    'SocialFECEM colabora prioritariamente con entidades del tercer sector, sin ánimo de lucro o con una finalidad social clara. Pueden plantear una necesidad para un TFG, una actividad de aula o prácticas. Para TFG y aula, envía al equipo el objetivo y el resultado esperado. Para prácticas, contacta primero con UNIVERSA. El equipo valora la necesidad social y el aprendizaje previsto. No dispongo de un catálogo actualizado de entidades con plazas.',
   ],
   [
     'contacto',
