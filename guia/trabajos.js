@@ -10,6 +10,11 @@ export const trabajos = {
     'normativa tfgNorma estudiantes',
     'No tengo confirmación de que deba ser la misma persona. La dirección académica del TFG y la asignación de tutor de prácticas siguen trámites distintos. Si quieres proponer a la misma persona, consulta su disponibilidad, la coordinación del TFG y la asignación de prácticas con la Facultad y UNIVERSA. Además, en la entidad hay un tutor de prácticas.',
   ],
+  aclararHonor: [
+    '',
+    '¿Te refieres a la matrícula de honor de un TFG, de un TFM o de otra asignatura? Los requisitos y plazos pueden ser distintos.',
+    ['Matrícula de honor en TFG', 'Evaluación del TFM'],
+  ],
   sinMargen: [
     'tfgCentro tfgCurso',
     'No tengo verificado un periodo de gracia una vez cerrado el plazo. Consulta de inmediato a tu dirección y a Secretaría antes de dar por válida una entrega tardía. Si te indican otra convocatoria, comprueba el calendario del centro. El depósito y la defensa del TFG corresponden a la misma convocatoria.',
@@ -108,7 +113,7 @@ export const trabajos = {
   ],
   ingles: [
     'tfgCurso tfgCentro',
-    'Para 2026-27, la página de la Facultad reserva la defensa del TFG en inglés al alumnado matriculado en el grupo de Administración y Dirección de Empresas (ADE) en inglés. Confirma tu caso con Secretaría si tu titulación tiene un régimen específico. El idioma del resumen se regula aparte.',
+    'Para 2026-27, la página de la Facultad reserva la defensa del TFG en inglés al alumnado matriculado en el grupo de Administración y Dirección de Empresas (ADE) en inglés. Confirma tu caso con Secretaría si tu titulación tiene un régimen específico. La lengua de la memoria escrita y la del resumen son cuestiones distintas. Revisa la guía de tu asignatura antes de redactar.',
   ],
   movilidad: [
     'tfgCurso tfgCentro',

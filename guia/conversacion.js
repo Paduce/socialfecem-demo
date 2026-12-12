@@ -1,5 +1,94 @@
 // Las cifras son las reglas de las fuentes. Se aplican solo si la pregunta identifica
 // expresamente la magnitud. Un curso, una edad o un código nunca se tratan como créditos.
+// Sumar solo cantidades adicionales y explícitas. «Hasta 500», «150 de las
+// 400» o una jornada semanal describen magnitudes distintas.
+export function periodosExtra(c) {
+  if (!c.extra || c.curr || c.tfg || c.grad || c.entidad) return
+  let { q, last } = c
+  const nuevoCurso =
+    c.follow &&
+    /^(?:y )?(?:que (?:pasa|ocurre) )?si (?:cambio de curso|es (?:en )?otro curso|son (?:en |de )?cursos distintos|es el curso que viene)$/.test(
+      q,
+    )
+  if (nuevoCurso) {
+    q = last
+    last = c.prior[1] || ''
+  }
+  const dosTurnos =
+    c.follow &&
+    !/\b(?:he hecho|llevo|hice|realice|complete|he realizado|he completado)\b/.test(q) &&
+    /^(?:y )?(?:ahora )?(?:(?:podria|puedo) )?(?:(?:hacer|sumar|ampliar|anadir|seguir) )?(?:otras? \d{1,3}\b|\d{1,3} *(?:h\b|horas\b|mas\b))/.test(
+      q,
+    ) &&
+    /extracurr|\bextra\b/.test(last) &&
+    !/\bcurricul|tf[gm]/.test(last)
+  const texto = dosTurnos ? last + ' ' + q : q
+  if (/\b(?:curricular(?:es)?|tf[gm]|inaem|arraigo|enlazar)\b/.test(texto)) return
+  if (
+    /\d+[.,]\d+|al dia|diarias?|al mes|mensual|por mes|por dia|semana|restantes|faltan|quedan|de las que|incluid|hasta |en total|(?:menos|mas) de|aproximad|como (?:maximo|minimo)|(?:entre|de) \d+ (?:y|a) \d+/.test(
+      texto,
+    )
+  )
+    return
+  const hechas = texto.match(
+    /\b(?:he hecho|llevo|hice|realice|complete|he realizado|he completado|termine) (?:ya )?(\d{1,3}) *(?:h|horas)\b/,
+  )
+  if (!hechas || (texto.match(/\b\d+\s*(?:h|horas)\b/g) || []).length > 2) return
+  const despues = texto.slice(hechas.index + hechas[0].length)
+  const otras = despues.match(
+    /\b(?:otras |(?:hacer|sumar|anadir|ampliar|seguir|realizar) (?:otras )?)(\d{1,3}) *(?:horas\b|h\b|mas\b)|\b(\d{1,3}) *(?:horas |h )?mas\b|\botras (\d{1,3})(?= en (?:la misma|otra|el mismo)| este curso|$)/,
+  )
+  if (!otras || /\b(?:ects|euros?|dias|meses|creditos|alumnos?)\b/.test(despues.slice(otras.index))) return
+  const a = Number(hechas[1]),
+    b = Number(otras[1] || otras[2] || otras[3])
+  if (
+    !a ||
+    !b ||
+    /\b(?:minutos|semanas|cursos|veces|practicas|clases|asignaturas|personas|anos) mas\b/.test(despues)
+  )
+    return
+  return {
+    a,
+    b,
+    cambioCurso:
+      nuevoCurso ||
+      /(?:curso|ano) (?:pasado|anterior|siguiente|proximo|que viene)|otro curso|cursos? (?:diferentes|distintos)|(?:siguiente|proximo) curso/.test(
+        texto,
+      ),
+  }
+}
+function saldoHoras({ a, b, cambioCurso }) {
+  const total = a + b
+  const cuenta = a + ' + ' + b + ' suman ' + total + ' horas. '
+  if (cambioCurso) {
+    return (
+      cuenta +
+      'Si corresponden a cursos académicos distintos, el límite por curso se calcula por separado. ' +
+      (total > 500
+        ? 'En una misma entidad superarías el tope de 500 horas. '
+        : 'Comprueba también el acumulado en la misma entidad. ')
+    )
+  }
+  if (total > 500)
+    return (
+      cuenta +
+      'Si ambas son extracurriculares del mismo curso, superarías el máximo en ' +
+      (total - 500) +
+      ' horas aunque cambies de entidad. '
+    )
+  const cautela =
+    b < 100
+      ? ' Si las horas adicionales son una práctica independiente, consulta el mínimo de 100 horas con UNIVERSA.'
+      : ''
+  return (
+    cuenta +
+    'Si ambas son extracurriculares del mismo curso, ' +
+    (total === 500 ? 'alcanzarías el máximo' : 'quedarías por debajo del máximo') +
+    '. Eso no garantiza que se autorice la segunda práctica.' +
+    cautela +
+    ' '
+  )
+}
 export function concretar(c, main) {
   const { q } = c
   if (
@@ -9,7 +98,11 @@ export function concretar(c, main) {
     )
   ) {
     const input =
-      q.match(/\b(\d{1,3}) ects\b/) ||
+      q.match(/\b(?:tengo|llevo|he aprobado|he superado|con) (?:ya )?(\d{1,3}) ects\b/) ||
+      ((q.match(/\b\d{1,3} ects\b/g) || []).length === 1 && q.match(/\b(\d{1,3}) ects\b/)) ||
+      (c.prac &&
+        !/\b(?:horas|dias|anos|examenes|alumnos|personas|ects|asignaturas aprobadas)\b/.test(q) &&
+        q.match(/\b(?:llevo|tengo|con) (\d{2,3}) (?:aprobados|superados)\b/)) ||
       (c.follow &&
         c.prior.some((s) => /creditos|ects/.test(s)) &&
         q.match(/^(?:ahora |y )?(?:si tengo |tengo |con )(\d{2,3})$/))
@@ -45,10 +138,16 @@ export function concretar(c, main) {
       if (conclusion) main.answer = conclusion + main.answer
     }
   }
-  if (['extra', 'sumaHoras'].includes(main.key)) {
+  if (['extra', 'sumaHoras'].includes(main.key) && !c.curr && !c.tfg) {
+    const periodos = periodosExtra(c)
+    if (periodos) {
+      main.answer = saldoHoras(periodos) + main.answer
+      return main
+    }
     const horas = q.match(/\b(\d{1,4}) *(?:h|horas)\b/)
     if (
       horas &&
+      (q.match(/\b\d+ *(?:h|horas)\b/g) || []).length === 1 &&
       !/(\d+)(?: horas)? (?:a|y|o|mas) \d+|dos (?:cursos|anos|sitios)|suma|ya (?:he|llevo)|\d+[.,]\d+|menos de|mas de|al dia|diarias?|al mes|mensual|por mes|por dia|semana|restantes|faltan|quedan|acumul|de las que|ya he hecho/.test(
         q,
       )
@@ -136,7 +235,13 @@ const compatibles = new Set([
 ])
 export function combinar(c, main, resolver) {
   const { q } = c
-  if (c.grad || aisladas.test(q) || !/[?¿]|\by\b/.test(c.original)) return main
+  if (
+    c.grad ||
+    (main.key === 'sumaHoras' && periodosExtra(c)) ||
+    aisladas.test(q) ||
+    !/[?¿]|\by\b/.test(c.original)
+  )
+    return main
   if (main.key === 'pago' && accion.test(q) && !c.entidad) {
     main.refs.push('estudiantes', 'estudianteCV')
     main.answer +=

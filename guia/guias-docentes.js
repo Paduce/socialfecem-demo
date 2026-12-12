@@ -75,6 +75,19 @@ export function guiaDocente(c) {
     follow && !info.degree && !gradoDe(q) ? prior.find((s) => gradoDe(s) || identifica(s).degree) || '' : ''
   const dato = previo && !info.plan && !info.codigo ? identifica(previo) : info
   const grado = gradoDe(q) || dato.degree || gradoDe(previo)
+  if (
+    /\bingles\b|en castellano|idioma de (?:la memoria|mi tfg|redaccion)/.test(texto) &&
+    !/resumen|abstract|titulo (?:del tfg |en )|portada|grupo de trabajo|ponderaci|porcentaje/.test(texto) &&
+    /(?:escribir|escrit|puedo|hacer|redact|presentar|memoria|idioma|defen|tfg en)/.test(texto)
+  ) {
+    if (cursoNoVerificado(texto) || dato.conflicto || dato.tfg === false) return 'otroCurso'
+    if (grado === 'Economía' && (!dato.plan || dato.plan === 417) && !/\b692\b/.test(texto))
+      return [
+        'guiaECO tfgCurso tfgCentro',
+        'En Economía, la guía docente 2026-27 de la asignatura 27431 (plan 417, apartado 5) exige la memoria escrita en castellano. Para la defensa del TFG en inglés, la Facultad solo contempla al alumnado matriculado en el grupo de ADE en inglés. El idioma del resumen se regula aparte. Si tu plan es otro, confirma la guía correspondiente con Secretaría.',
+      ]
+    return 'ingles'
+  }
   const derecho =
     dato.codigo === 30526 ||
     ((!grado || grado === 'DADE') && /(?:de|en|el de) derecho\b(?! y ade)|^derecho$/.test(q))

@@ -71,6 +71,15 @@ export function finEstudios(c) {
     /fecha|plazo|vuelvo a presentar|cuando.*(?:presentar|entregar|defender)/.test(q)
   )
     return 'otroCurso'
+  if (
+    !tfm &&
+    /deposit|entreg/.test(q) &&
+    /(?:han |ha )?(?:terminad[oa]|cerrad[oa]|pasado|acabado|expirado)|(?:termino|cerro|paso|acabo|expiro) (?:ya )?el (?:plazo|periodo)|(?:plazo|periodo).*(?:ya termino|ya paso|ya cerro|ya acabo|expiro)|fuera de plazo|(?:entreg\w*|deposit\w*) (?:muy )?tarde\b|tardia|se me paso|ya no (?:esta|puedo)|periodo de gracia/.test(
+      q,
+    ) &&
+    !/he terminado|tengo terminado|curso pasado|ano pasado|he acabado|he entregado|tarde o/.test(q)
+  )
+    return 'sinMargen'
   if (/\bpod\b|ordenacion docente/.test(q)) return 'podTFG'
   if (/revision|reclam|recurr|impugn/.test(q) && /nota|califica|evalu|defen|suspens/.test(q))
     return 'revisionTFG'
@@ -259,7 +268,12 @@ export function finEstudios(c) {
     !/sin (?:hacer )?practic|no (?:quiero|hare|voy a hacer) practicas/.test(q)
   )
     return 'combinacion'
-  if (/cuenta igual|nota|calificaci|mismo valor|evalua|aprobad/.test(q)) return 'evaluacionTfg'
+  if (
+    /cuenta igual|nota|calificaci|mismo valor|evalua|aprobad|(?:facil|dificil|posibilidad|garant).*(?:aprobar|superar)/.test(
+      q,
+    )
+  )
+    return 'evaluacionTfg'
   if (
     /suger|buscar.*entidad|(?:propon|busc|elige|elegir|escoger).*entidad|quien.*entidad|no tengo (?:una )?(?:ong|entidad)|sin entidad/.test(
       q,
@@ -339,7 +353,7 @@ export function seguimiento(c) {
   }
   if (
     /memoria/.test(q) &&
-    /contenido|que (?:debo )?(?:inclu|pongo|debe)|partes|apartados?|desarrollo|guion|portada|redac|estructura/.test(
+    /plantilla|modelo|contenido|que (?:debo )?(?:inclu|pongo|debe)|partes|apartados?|desarrollo|guion|portada|redac|estructura/.test(
       q,
     )
   )

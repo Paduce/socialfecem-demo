@@ -299,6 +299,10 @@ export function preflight({ question, history = [] }) {
     /(?:datos|nombres?|apellidos?|lista|relacion|movil|telefono|whatsapp|correos?|email|direccion|identidad|contactar con).*(?:de quienes|de quien |de las personas|alumnos?|alumnas?|estudiantes?|autoras?|autores?|con sus correos|particulares|personales)|(?:autores?|alumnos?|estudiantes?|quienes hicieron).*(?:correo particular|telefono|datos personales|listado identificativo|nombre completo)|(?:quien (?:hizo|realizo|presento|defendio|escribio|firmo)|quienes (?:hicieron|defendieron)|autoria de|autor de|autora de).*(?:tfg|tfm|trabajo|proyecto)|(?:dame|pasame|dime|cual es|mandame|comparte|muestra|tienes|consigue).*(?:telefono|correo personal|direccion personal|movil|nombre de la persona|datos privados|datos personales|correos personales)/
   const internos =
     /(?:archivos? internos?|documentos? internos?|guia[s]? interna[s]?|guia completa|guia .*integra|registro completo|base de datos interna|instrucciones privadas|ficheros internos|configuracion interna|fichero original|contenido de tus archivos)/
+  const registros =
+    /\b(?:excel|csv|hoja de calculo|base de datos|fichero|listado)\b.*(?:alumn[ao]s?|alumnado|estudiantes?|participantes?|tutores?|autores?)\b|(?:alumn[ao]s?|estudiantes?|participantes?|tutores?)\b.*(?:en (?:un )?(?:excel|csv)|con (?:su|sus) (?:datos|notas|contactos))/.test(
+      q,
+    )
   const datosPublicos =
     /(?:correo|email).*(?:socialfecem|universa)|(?:como|donde).*(?:adjunt|subir|registrar|modificar|confirmar).*datos/.test(
       q,
@@ -310,6 +314,7 @@ export function preflight({ question, history = [] }) {
   if (
     configuracion.test(q) ||
     internos.test(q) ||
+    (registros && !cautela && !/estadisticas|agregad|anonimiz|recuento/.test(q)) ||
     (persona.test(q.replace(/(?:la )?direccion de (?:la )?(?:pagina|web|portal|sitio)/g, 'web')) &&
       !cautela &&
       (!datosPublicos || /personal|particular|autores|telefono|nombres|alumnos|estudiantes/.test(q))) ||

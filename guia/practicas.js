@@ -209,6 +209,15 @@ export const practicas = {
     'estudiantes anexo',
     'UNIVERSA te envía el Anexo I. El manual de registro menciona la firma del estudiante y la del tutor de la entidad si este no tiene firma electrónica. Sigue las instrucciones que acompañan a tu anexo. En SOLICIT@ inicia una solicitud de aportación de documentación para prácticas de UNIVERSA, adjunta el PDF firmado, pulsa «Presentar», revisa y selecciona «Firmar y enviar». Adjuntar el PDF no completa el registro. Guarda el justificante y comprueba todo antes de incorporarte.',
   ],
+  ausenciaEntidad: [
+    'entidades estudiantes practicas',
+    'Si la persona seleccionada no acude el primer día de prácticas, comprobad con ella qué ha ocurrido y comunicad la incidencia a UNIVERSA por el canal oficial. Avisad también al tutor académico. UNIVERSA indica que el estudiante debe escribir a universa@unizar.es si no empieza. Antes de aplazar el inicio o sustituir a la persona, consultad cómo afecta al Anexo I. No incluyáis datos personales en el chat.',
+  ],
+  dosVias: [
+    'estudiantes entidades',
+    'Si buscas una oferta, entra en SIGMA desde UNIVERSA e inscríbete dentro del plazo. Si ya tienes una entidad que te ha aceptado, comunica la autocandidatura a UNIVERSA. Normalmente la entidad solicita la práctica por su portal. En ambos casos hay que comprobar el convenio, la tutoría y las condiciones, y formalizar el Anexo I antes de empezar.',
+    ['Plazos de ofertas en SIGMA', 'Ya tengo entidad para prácticas'],
+  ],
   noInicio: [
     'estudiantes practicas',
     'Si no vas a comenzar la práctica, avisa a UNIVERSA por correo en universa@unizar.es e informa a la entidad y a tu tutor cuanto antes. Si estás matriculado en prácticas curriculares, consulta también con la Facultad las consecuencias de la renuncia.',
@@ -267,7 +276,7 @@ export const practicas = {
   ],
   cerrarSeleccion: [
     'entidades ofertaCV practicas',
-    'Una vez aceptada la práctica, comunicad a UNIVERSA la referencia de la oferta, la persona seleccionada, las fechas de inicio y fin, el horario, las horas totales y, si existe, la ayuda bruta mensual. Hacedlo por canal oficial, nunca en el chat. La página de entidades pide al menos una semana antes del inicio para preparar el Anexo I. No apuréis el margen menor del manual.',
+    'Una vez aceptada la práctica, comunicad a UNIVERSA la referencia de la oferta, la persona seleccionada, las fechas de inicio y fin, el horario, las horas totales y, si existe, la ayuda bruta mensual. Hacedlo por canal oficial, nunca en el chat. La página de entidades pide al menos una semana antes del inicio para preparar el Anexo I. Confirmad con UNIVERSA el convenio y el Anexo I firmado y registrado antes de la incorporación.',
   ],
   ambito: [
     'estudiantes practicas equipo',

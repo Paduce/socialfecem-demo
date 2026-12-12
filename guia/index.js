@@ -8,7 +8,7 @@ import { evaluacion } from './evaluacion.js'
 import { ejemplos, ejemplosAula, refinarEjemplos } from './ejemplos.js'
 import { idea, propuestas, borrador } from './propuestas.js'
 import { continuar } from './continuaciones.js'
-import { concretar, combinar } from './conversacion.js'
+import { concretar, combinar, periodosExtra } from './conversacion.js'
 import { gradoDe, consultaPlan, datosTfg, horasCurriculares, cursoNoVerificado } from './planes.js'
 import { finEstudios, seguimiento } from './rutas-academicas.js'
 import { ofrecer, titulados, tramites } from './rutas-practicas.js'
@@ -166,6 +166,16 @@ function proyectoYDocencia(c) {
     return 'modalidadesEntidad'
   if (
     entidad &&
+    /(?:queremos|necesitamos|nos gustaria|buscamos) (?:que )?(?:un[ao]? |el |la )?(?:estudiante|alumn[oa])\b/.test(
+      q,
+    ) &&
+    !c.prac &&
+    !c.tfg &&
+    !/conveni|oferta|candidat|acoger|incorporar|contratar/.test(q)
+  )
+    return 'propuesta'
+  if (
+    entidad &&
     /(?:primer|primeros) (?:pasos|mensaje|correo)|contacto|proponer.*colabor|formulario|queremos colaborar|proponer un caso|proponer un tfg/.test(
       q,
     ) &&
@@ -285,6 +295,103 @@ function proyectoYDocencia(c) {
 function decidir(c, seleccionar) {
   const { q, last, prev, area, tfg, tfm, prac, grad, extra, curr, entidad, docente, follow } = c
   const textoPrevio = prev.join(' ')
+  if (periodosExtra(c)) return 'sumaHoras'
+  if (
+    curr &&
+    extra &&
+    !tfg &&
+    !grad &&
+    !entidad &&
+    /\d+ *(?:h|horas)\b/.test(q) &&
+    /(?:luego|despues|ademas|combinar|sumar|cuentan|computan|consumen|reducen|limite|acumula|otras \d+|en total)/.test(
+      q,
+    ) &&
+    !/reconoc|convalid/.test(q)
+  )
+    return 'sumaHoras'
+  if (
+    prac &&
+    !tfg &&
+    !grad &&
+    /\b90\b/.test(q) &&
+    /\b120\b/.test(q) &&
+    !/\b(?:horas?|h|dias?|euros?)\b/.test(q) &&
+    /creditos|ects|minimo|requisito|aprobados|superados|me piden|hacen falta|necesito/.test(q)
+  )
+    return 'modalidades'
+  if (
+    !tfg &&
+    !prac &&
+    !docente &&
+    !entidad &&
+    !grad &&
+    gradoDe(q) &&
+    /(?:puedo|podria|quiero|opciones? de|como) (?:participar|colaborar)|se admite.*(?:grado|carrera)/.test(
+      q,
+    ) &&
+    !/asignatur|aula|clase|segundo|primero|[12]º/.test(q)
+  )
+    return 'grados'
+  if (
+    grad &&
+    /\bvoluntari(?:ado|[oa])\b/.test(q) &&
+    /no (?:quiero|busco|me interesan) (?:hacer )?practicas|(?:trabajar|unirme|colaborar|participar) como voluntari/.test(
+      q,
+    )
+  )
+    return 'voluntarioTitulado'
+  if (
+    !tfg &&
+    /(?:el |un |la |una )?(?:estudiante|alumn[oa]|persona seleccionada) no (?:se (?:ha )?present|ha (?:venido|acudido)|se (?:ha )?incorpor)/.test(
+      q,
+    ) &&
+    /primer dia|practica|inicio|incorporacion/.test(q) &&
+    !/examen|clase|asignatura/.test(q)
+  )
+    return 'ausenciaEntidad'
+  if (
+    docente &&
+    !tfg &&
+    /(?:entrar|acceder|ver |consultar|localizar)/.test(q) &&
+    /(?:encuestas?|cuestionarios?|informes?)\b/.test(q) &&
+    /empresa|extern[oa]|entidad|ong|practica|tfepe/.test(q)
+  )
+    return 'documentacionTutor'
+  if (!tfg && !prac && /memoria/.test(q) && /plantilla|modelo|formato|idioma|ingles|castellano/.test(q))
+    return 'aclararMemoria'
+  if (
+    follow &&
+    /memoria/.test(last) &&
+    /^(?:la |el )?(?:de |del )?(?:tf[gme]|practicas)(?: (?:de |en )?(?:ade|mim|economia|fico|dade))?$/.test(q)
+  ) {
+    if (/plantilla|modelo|formato/.test(last)) {
+      if (prac) return 'guionMemoria'
+      if (tfg) return guiaDocente({ ...c, q: q + ' portada' })
+    }
+    if (/ingles|idioma|castellano/.test(last) && tfm)
+      return [
+        'tfgCentro',
+        'No tengo verificado el idioma de la memoria de tu TFM. Confirma la guía de la asignatura con la dirección y la coordinación de tu máster antes de redactarla.',
+      ]
+    if (/ingles|idioma|castellano/.test(last) && tfg && !tfm)
+      return guiaDocente({ ...c, q: q + ' idioma de la memoria' }) || 'ingles'
+    if (/subir|subo|cargar|enviar|entregar/.test(last))
+      return tfg ? (tfm ? 'depositoTFM' : 'deposito') : 'subirMemoria'
+  }
+  if (
+    prac &&
+    !tfg &&
+    ((/memoria/.test(q) && /idioma|ingles|castellano/.test(q)) ||
+      (follow &&
+        /memoria/.test(last) &&
+        /idioma|ingles|castellano/.test(last) &&
+        /^(?:la )?(?:de )?practicas$/.test(q)))
+  )
+    return [
+      'guion normativa',
+      'No tengo verificado un permiso general para redactar en inglés la memoria de prácticas. Acuerda el idioma con el tutor académico y comprueba la guía de la asignatura antes de empezar. No apliques las reglas de defensa del TFG a la memoria de prácticas.',
+    ]
+  if (!tfg && !prac && /matricula de honor/.test(q)) return 'aclararHonor'
   if (
     /lista de (?:pasos|comprobacion)|checklist|que (?:revisar|comprobar|tener en cuenta|debo hacer).*?(?:antes durante|al (?:terminar|acabar) la actividad)|antes durante y despues/.test(
       q,
@@ -405,6 +512,17 @@ function decidir(c, seleccionar) {
   )
     return 'portal'
   if (
+    !grad &&
+    !tfm &&
+    !/defen|erasmus|movilidad|exposicion|desafio|arraigo/.test(q) &&
+    (tfg || !prac) &&
+    /empresa|entidad|asociacion|fundacion|ong/.test(q) &&
+    /fuera de (?:zaragoza|aragon)|otra (?:provincia|ciudad|comunidad autonoma)|otro municipio|solo (?:es )?para .*de (?:zaragoza|aragon)/.test(
+      q,
+    )
+  )
+    return 'territorioEntidad'
+  if (
     prac &&
     !tfg &&
     !grad &&
@@ -422,6 +540,14 @@ function decidir(c, seleccionar) {
     )
   )
     return 'compatibilidadTrabajo'
+  if (
+    !tfg &&
+    /(?:adelantar|anticipar) (?:el |mi |un )?(?:trabajo|tareas)|(?:antes|ya|ahora).*(?:luego|despues).*(?:contar|poner|registrar|reconocer).*practic/.test(
+      q,
+    ) &&
+    prac
+  )
+    return 'pendiente'
   if (
     !tfg &&
     /(?:vaya|empiece|incorpor|comien|empie|ir desde).*(?:sin papeles|no (?:hay|tengo) (?:papeles|el anexo)|sin firmar)|(?:esperar.*firma|firma.*esperar).*(?:practica|empresa)|(?:practica|empresa).*(?:esperar.*firma|firma.*esperar)|empresa.*(?:vaya|empiece).*(?:no tengo|sin firmar)/.test(
@@ -528,6 +654,13 @@ function decidir(c, seleccionar) {
     )
   )
     return guiaDocente(c)
+  if (
+    tfg &&
+    !tfm &&
+    /(?:no (?:se )?publi(?:c|qu)|publicacion|acceso abierto|repositorio|hacerlo publico)/.test(q) &&
+    !/datos|cifras|encuest|nombres|resultados|publicidad|nota|calificacion|linea/.test(q)
+  )
+    return 'abierto'
   if (
     /confidencial|secreto profesional|(?:publicar|incluir|poner|usar).*(?:datos|nombres).*(?:usuarios|estudiantes|socios|memoria|trabajo)|publicar datos|datos (?:personales|sensibles|de usuarios)|anonimiz/.test(
       q,

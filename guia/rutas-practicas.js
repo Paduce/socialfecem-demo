@@ -40,6 +40,22 @@ export function titulados(c) {
 export function ofrecer(c) {
   const { q, entidad } = c
   if (
+    !c.tfg &&
+    (c.prac || entidad) &&
+    /(?:pagar|paga|abon|cuesta|cobra).*(?:a la universidad|a unizar|a universa|universa a la|la universidad a la)|(?:universa|universidad).*(?:nos cobra|cobra a la|gastos de gestion)/.test(
+      q,
+    ) &&
+    !/seguridad social|beca|bolsa|sueldo/.test(q)
+  )
+    return 'gastos'
+  if (
+    !c.tfg &&
+    /hemos (?:elegido|seleccionado)|(?:alumn[oa]|estudiante|candidat[ao]|persona) seleccionad[oa]/.test(q) &&
+    /cuando|antes|antelacion|manana/.test(q) &&
+    /empezar|incorporar|comenzar|empezaria|empieza|inicia|comienza/.test(q)
+  )
+    return 'cerrarSeleccion'
+  if (
     /(?:abrir|abro|creo|creamos|abrimos).*cuenta.*(?:empresa|entidad|portal)|registrar (?:a )?(?:la |mi |una |nuestra )?(?:empresa|entidad)|(?:darnos|darme|dar|damos|doy) de alta.*(?:portal|empresa|entidad|universa)|(?:cif|empresa|entidad).*(?:ya|aparece).*(?:alta|registrad)|crear nueva cuenta|(?:registramos|registrarnos).*portal|perfil.*(?:usuario|empresa).*portal/.test(
       q,
     ) &&
@@ -254,7 +270,7 @@ export function tramites(c) {
   )
     return 'pendiente'
   if (
-    /(?:cambi|modific|movido|retras|adelant).*(?:horario|turno|anexo|fecha|tutor|condicion|practica)|(?:horario|anexo|tutor|fecha).*(?:cambi|modific)/.test(
+    /(?:(?<!\ben )cambi|modific|movido|retras|adelant).*(?:horario|turno|anexo|fecha|tutor|condicion|practica)|(?:horario|anexo|tutor|fecha).*(?:cambi|modific)/.test(
       q,
     ) &&
     p &&
@@ -383,7 +399,7 @@ export function tramites(c) {
     return 'matricula'
   if (
     p &&
-    /(?:cuando|fecha|plazo|que dias|entre que dias).*(?:inscri|solicitud|apunt|echar|oferta|sigma)|(?:oferta|inscri|apunt|sigma).*(?:fecha|cuando|plazo|que dias)|fuera de plazo|antes de que se abra|no (?:esta|veo|aparece|sale|encuentro).*(?:cruz|\+)|signo \+/.test(
+    /(?:cuando|fecha|plazo|que dias|entre que dias).*(?:inscri|solicitud|apunt|echar|oferta|sigma|(?:pedir|solicitar) (?:una |las |unas )?practica)|(?:oferta|inscri|apunt|sigma).*(?:fecha|cuando|plazo|que dias)|fuera de plazo|antes de que se abra|no (?:esta|veo|aparece|sale|encuentro).*(?:cruz|\+)|signo \+/.test(
       q,
     )
   )
@@ -398,6 +414,13 @@ export function tramites(c) {
     )
   )
     return 'practicas'
+  if (
+    p &&
+    /(?:empresa|asociacion|entidad|ong).*(?:me ha aceptado|me (?:ha )?elegido|me (?:ha )?aceptad|me (?:ha )?seleccionad|me quiere coger)/.test(
+      q,
+    )
+  )
+    return /ofertas|buscar|es lo mismo|diferencia/.test(q) ? 'dosVias' : 'autocandidatura'
   if (
     p &&
     /apalabr|acuerdo|ya (?:he )?(?:hablado|contactado|pactado|conseguido).*(?:empresa|entidad|asociacion|ong|practica)|ya .*?(?:me (?:ha|han) (?:elegido|seleccionado|cogido)|teng[oa]|acordad|conozco)|me ha dicho que si|auto.?candidat|encontre|he encontrado|proponer (?:yo )?(?:una )?(?:entidad|empresa)/.test(

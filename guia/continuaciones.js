@@ -98,6 +98,13 @@ export function continuar(c) {
       return 'sinMargen'
   }
   if (!prac || tfg) return
+  if (
+    /^(?:y )?si (?:las (?:otras|primeras|segundas) )?(?:son|eran|fueran) curriculares$/.test(q) &&
+    /extracurr|\bextra\b/.test(area) &&
+    /\d+ *(?:h\b|horas\b)/.test(area) &&
+    /otras \d+|\d+ (?:horas )?mas/.test(last)
+  )
+    return 'sumaHoras'
   if (entidad) {
     if (momento) {
       if (/elegido|acordado|aceptado|tenemos (?:a |una? )|seleccionamos|ya tenemos|elegimos/.test(last))

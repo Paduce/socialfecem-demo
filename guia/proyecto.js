@@ -75,6 +75,14 @@ export const proyecto = {
     'contacto equipo',
     'Antes del primer contacto, consulte con el equipo de coordinación de SocialFECEM si ya hay una relación con la entidad. Si no existe, preséntese, explique la propuesta, contraste la necesidad real y acuerde una persona de referencia. Para una práctica, el trámite formal corresponde a UNIVERSA.',
   ],
+  voluntarioTitulado: [
+    'oficial equipo aula',
+    'No tengo verificada una bolsa de voluntariado para personas tituladas en SocialFECEM. El Aprendizaje-Servicio vincula una necesidad social con objetivos de aprendizaje y reflexión. Para proponer una colaboración concreta, escribe a socialfecem@unizar.es indicando qué podrías aportar y si ya conoces a una entidad interesada. También puedes consultar directamente a la entidad sus opciones de voluntariado.',
+  ],
+  territorioEntidad: [
+    'participar docentes equipo',
+    'No tengo verificada una restricción general a entidades de Zaragoza ni una autorización automática para colaborar desde otra localidad. Explicad al equipo de SocialFECEM la ubicación, la necesidad social y cómo se haría el seguimiento. Para un TFG acordad el proyecto con la entidad y la dirección académica y tramitad su vinculación con SocialFECEM. Si hay estancia en la entidad, consultad con UNIVERSA qué formalización corresponde.',
+  ],
   apSVsVoluntariado: [
     'aula reglamento',
     'El Aprendizaje-Servicio (ApS) vincula un servicio que responde a una necesidad real de la comunidad con objetivos explícitos de aprendizaje, participación del alumnado y reflexión sobre lo conseguido. Una actividad de voluntariado puede ser el punto de partida. Para integrarla en una asignatura hay que planificar y evaluar también el aprendizaje.',
@@ -171,8 +179,8 @@ export const proyecto = {
   ],
   aclararMemoria: [
     '',
-    '¿Es la memoria de prácticas o el depósito de un TFG? Se entregan por canales distintos.',
-    ['Subir memoria de prácticas', 'Depósito del TFG'],
+    '¿Te refieres a la memoria de prácticas, a la de un TFG o a la de un TFM? El formato y la entrega dependen del tipo de trabajo.',
+    ['La de prácticas', 'Del TFG', 'Del TFM'],
   ],
   aclararEncuesta: [
     '',
