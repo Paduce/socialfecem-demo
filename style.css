@@ -810,6 +810,13 @@ iframe {
   font-weight: 700;
   margin-top: 10px;
 }
+.msg .contact-inline {
+  display: inline;
+  font-size: inherit;
+}
+.msg small:not(:first-child) {
+  margin: 10px 0 0;
+}
 .suggestions {
   display: flex;
   flex-wrap: wrap;

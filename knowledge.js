@@ -1,6 +1,7 @@
-// Solo contenido público revisado. No se leen documentos en tiempo de ejecución.
+// Síntesis pública. Revisión de fuentes institucionales del 12 de diciembre de 2026.
 export const sources = {
-  equipo: ['Escribir a SocialFECEM', 'mailto:socialfecem@unizar.es'],
+  oficial: ['https://socialfecem.unizar.es/', 'https://socialfecem.unizar.es/'],
+  equipo: ['socialfecem@unizar.es', 'mailto:socialfecem@unizar.es'],
   universa: ['UNIVERSA · Orientación y Empleo', 'https://universa.unizar.es/'],
   estudiantes: [
     'Prácticas de estudiantes · UNIVERSA',
@@ -13,6 +14,22 @@ export const sources = {
   titulados: [
     'Prácticas para titulados · UNIVERSA',
     'https://universa.unizar.es/titulados/practicas-nacionales-para-titulados',
+  ],
+  inaem: [
+    'Plan de Formación para el Empleo del INAEM · UNIVERSA',
+    'https://universa.unizar.es/titulados/practicas-del-plan-de-formacion-para-el-empleo-del-inaem',
+  ],
+  enlazar: [
+    'Plan Enlazar para titulados · UNIVERSA',
+    'https://universa.unizar.es/titulados/practicas-del-plan-enlazar',
+  ],
+  jovenes: [
+    'Prácticas para jóvenes titulados · INAEM',
+    'https://inaem.aragon.es/en/para-jovenes-titulados-sin-experiencia',
+  ],
+  arraigo: [
+    'Arraigo y Desafío · Ejemplo de convocatoria de 2026 ya cerrada',
+    'https://universa.unizar.es/noticia/practica-comunicacion-dentro-de-las-practicas-rurales-en-zaragoza-2026',
   ],
   practicas: ['Escribir a UNIVERSA', 'mailto:universa@unizar.es'],
   reglamento: ['Reglamento de SocialFECEM', '/reglamento/'],
@@ -58,6 +75,54 @@ export const sources = {
 // De consultas específicas a generales. La primera coincidencia orienta a la guía local.
 export const topics = [
   [
+    'convenioTfg',
+    /(?:tfg|trabajo fin de grado).*(?:convenio|visita|acudir|presencial)|(?:convenio|visita|acudir|presencial).*(?:tfg|trabajo fin de grado)/,
+    ['estudiantes', 'practicas'],
+    'Según la guía docente interna, para un TFG sin prácticas por norma general no se necesita un convenio específico de TFG. Si vas a acudir a la entidad para reuniones o trabajo presencial, se recomienda valorar ese convenio con UNIVERSA. La guía estudiantil describe la estancia de forma más amplia. La referencia interna de hasta 4 meses, hasta la defensa y sin horas prefijadas, no es universal. En «Tipos de práctica», UNIVERSA publica límites según los ECTS y una excepción para el CSIC. Confirma tu caso con UNIVERSA. Si haces prácticas además del TFG, se necesita el convenio de prácticas y debes cumplir los requisitos de ambas modalidades.',
+  ],
+  [
+    'evaluacionTfg',
+    /(?:nota|calificaci|evaluaci|evalua|aproba|matricula de honor).*tfg|tfg.*(?:nota|calificaci|evaluaci|evalua|aprobado|matricula de honor)/,
+    ['docentes', 'equipo'],
+    'Un TFG SocialFECEM tiene el mismo valor académico que los demás. Se evalúa con la normativa y los criterios académicos de tu titulación. SocialFECEM no garantiza notas, aprobados ni reconocimientos. Consulta los criterios de la asignatura y coméntalos con tu tutor académico.',
+  ],
+  [
+    'borrador',
+    /borrador|(?:redacta|escribe|elabora|prepara|genera|crea|hazme|modelo de|plantilla de|ejemplo de) (?:nos |me )?(?:una? |la |nuestra )?(?:propuesta|oferta) de practica/,
+    ['entidades', 'contacto'],
+    'Borrador orientativo de prácticas pendiente de aprobación.\nTítulo propuesto: SocialFECEM · Análisis de necesidades de una entidad social\nContexto y necesidad social: pendientes de concretar con la entidad.\nAprendizaje propuesto: analizar datos y comunicar recomendaciones.\nTareas propuestas:\n1. Identificar indicadores con la entidad.\n2. Analizar datos agregados de su actividad.\n3. Preparar un informe de mejoras y presentarlo al equipo.\nTitulaciones posibles: ADE, DADE, Economía, FICO o MIM, según el encaje.\nModalidad, fechas, horas diarias, semanales y totales, horario, lugar, remuneración y tutor de la entidad: pendientes.\nAntes de publicar, comprobad el convenio con UNIVERSA y enviad la oferta a validación. Tras la selección, formalizad las prácticas antes de empezar.',
+  ],
+  [
+    'finalidad',
+    /(?:fin|interes|necesidad|objetivo|empresa|actividad).*(?:lucrativ|comercial|animo de lucro|vender|ventas)|(?:vender mas|con animo de lucro|aumentar ventas|sin (?:fin|impacto) social)/,
+    ['contacto', 'equipo'],
+    'Una necesidad exclusivamente comercial no basta. SocialFECEM prioriza entidades del tercer sector, sin ánimo de lucro o cuya actividad contribuya claramente al bienestar social. Para que el equipo valore el encaje, indicad a quién beneficia la actividad, la necesidad social real y el aprendizaje previsto. El equipo debe confirmar la propuesta antes de seguir con los trámites. Si se plantean prácticas, consultad a UNIVERSA para formalizarlas.',
+  ],
+  [
+    'enlazar',
+    /\benlazar\b|garantia juvenil/,
+    ['enlazar', 'jovenes'],
+    'La ficha del Plan Enlazar de UNIVERSA (25/09/2024) indica grado o máster universitario oficial, edad máxima de 25 años, ampliable a 30 con Garantía Juvenil, desempleo e inscripción en INAEM y UNIVERSA. Pide un curso de UNIVERSA y no haber hecho en esa entidad las prácticas de 350 horas para titulados. Exige menos de tres meses de experiencia en la misma actividad, excluidas prácticas de estudiante. Si tienes exactamente tres meses, confirma el criterio con UNIVERSA porque la ficha general del INAEM excluye la experiencia superior a tres meses. Duración de 3 a 9 meses, hasta 40 horas semanales y beca mínima del 80 % del IPREM mensual. Consulta las condiciones vigentes con UNIVERSA. No puedo confirmar una convocatoria abierta ni la admisión.',
+  ],
+  [
+    'inaem',
+    /inaem|plan de formacion para el empleo/,
+    ['inaem', 'titulados'],
+    'La ficha de UNIVERSA del Plan de Formación para el Empleo del INAEM (03/02/2025) pide titulación universitaria oficial reciente, inscripción como demandante de empleo en el INAEM e inscripción en UNIVERSA. Por regla general hay que haber terminado un curso del plan en los 12 meses previos. UNIVERSA valora excepciones. El máximo es de 350 horas, 7 diarias y 35 semanales. La ayuda de la entidad es voluntaria. Esta ficha no concreta una edad o experiencia máximas. No apliques los límites de Enlazar. Confirma los requisitos y si hay convocatoria abierta con UNIVERSA.',
+  ],
+  [
+    'arraigo',
+    /arraigo|practicas (?:en (?:el )?(?:medio|entorno) )?rural/,
+    ['titulados', 'arraigo'],
+    'Arraigo es el programa de prácticas en el entorno rural para titulados. Es distinto del Plan Enlazar. Los requisitos de vinculación al territorio, titulación, inscripción, edad, experiencia, duración y ayudas deben comprobarse para cada provincia y convocatoria. Como antecedente, una oferta de comunicación de Desafío y Arraigo en Zaragoza cerró el 6 de julio de 2026. Sus condiciones no se pueden generalizar. No tengo confirmación de una convocatoria abierta. Indica a UNIVERSA qué provincia te interesa para consultar las bases vigentes.',
+  ],
+  [
+    'compararModalidades',
+    /(?:diferencia|compar|disting|elegir).*(?:\bcurricular.*extracurricular|extracurricular.*\bcurricular)|\bcurriculares? (?:o|y|frente a) extracurriculares?/,
+    ['estudiantes', 'facultad'],
+    'Las prácticas curriculares forman parte del plan de estudios y requieren la matrícula de la asignatura. Su duración y créditos dependen del grado. Las extracurriculares son voluntarias, duran entre 100 y 500 horas por curso y no dan créditos en esta Facultad. En grado, UNIVERSA exige 90 créditos superados, matrícula vigente y no haber solicitado el título para las extracurriculares. Ambas se tramitan con UNIVERSA. Si buscas ofertas, entra en SIGMA. Si se combinan con un TFG, deben cumplirse también los requisitos del TFG.',
+  ],
+  [
     'calendarioOfertas',
     /(?:plazo|fecha|cuando|que dias|fuera de).*(?:ofertas? de practicas|sigma)|(?:oferta|sigma).*(?:cuando|fecha|plazo|que dias)/,
     ['estudiantes'],
@@ -91,7 +156,7 @@ export const topics = [
     'asignacionTutor',
     /(?:asign|eleg|esco|quien elige).*(?:tutor|tutora).*practica|practica.*(?:asign|eleg|escog).*tutor/,
     ['normativa', 'facultad'],
-    'Para las prácticas curriculares, la Facultad y UNIVERSA asignan el tutor académico tras la matrícula, según el artículo 10 de la normativa de prácticas de grado de la Facultad de Economía y Empresa. En las extracurriculares, consulta el listado de tutores disponible para el curso en la web de la Facultad y confirma la elección con UNIVERSA.',
+    'En las prácticas curriculares, la guía docente remite a UNIVERSA. Según el artículo 10 de la normativa de grado de la Facultad de Economía y Empresa, la Facultad y UNIVERSA asignan conjuntamente el tutor académico tras la matrícula. En las extracurriculares, consulta el listado de tutores del curso. Si un docente acepta, puedes comunicar tu preferencia a UNIVERSA, que debe confirmarla. Pedir orientación no garantiza la asignación.',
   ],
   [
     'suplemento',
@@ -127,7 +192,7 @@ export const topics = [
     'experiencias',
     /ejemplo.*(real|anterior|realizado|pasado)|experiencias? (reales?|anteriores?|pasadas?)|proyectos? (realizados?|anteriores?|reales?)/,
     ['aula', 'tfg'],
-    'Tres experiencias realizadas con entidades sociales sin ánimo de lucro son el estudio de clientes de Latido Verde para diseñar un plan de fidelización, una campaña para fomentar el voluntariado con Universitarios con la Infancia y una encuesta para Fundación DFA sobre el coste familiar de los cuidados. Son antecedentes, no ofertas vigentes. Consulta también la selección de actividades y TFG.',
+    'Tres experiencias realizadas con entidades de finalidad social son el estudio de clientes de Latido Verde en el curso 2018/19 para diseñar un plan de fidelización, una campaña para fomentar el voluntariado con Universitarios con la Infancia y una encuesta para Fundación DFA sobre el coste familiar de los cuidados. Son antecedentes, no ofertas vigentes. Consulta también la selección de actividades y TFG.',
   ],
   [
     'dfa',
@@ -149,9 +214,9 @@ export const topics = [
   ],
   [
     'trabajos',
-    /sroi|cuadro de mando|tfg (defendidos|realizados|anteriores)|trabajos (defendidos|realizados)|sobrarbe|griebal/,
+    /sroi|tandem|empleate verde|cuadro de mando|tfg (defendidos|realizados|anteriores|en 20|del ano)|trabajos (defendidos|realizados)|sobrarbe|griebal/,
     ['tfg', 'premios'],
-    'La selección pública incluye un análisis del retorno social de la inversión (SROI) de TándEM EmpléaTe Verde, un cuadro de mando financiero para el Centro de Solidaridad de Zaragoza y un análisis PESTEL de la comarca de Sobrarbe como entorno del Centro Scout Griébal. Son TFG realizados, no temas con plazas abiertas.',
+    'La selección pública de TFG realizados con finalidad social incluye el análisis del retorno social de la inversión (SROI) de TándEM EmpléaTe Verde con ECODES en 2026, un cuadro de mando financiero para el Centro de Solidaridad de Zaragoza en 2025 y un análisis PESTEL de la comarca de Sobrarbe como entorno del Centro Scout Griébal en 2024. Son años naturales de la selección, no cursos académicos ni plazas abiertas. No dispongo del listado completo actualizado. Para conocer las líneas ofertadas consulta la oferta académica y al equipo.',
   ],
 
   [
@@ -237,7 +302,7 @@ export const topics = [
     'adhesion',
     /unirme al grupo|incorporarme al grupo|formar parte (del grupo|de socialfecem)|ser miembro|carga docente/,
     ['reglamento', 'contacto'],
-    'Para ser miembro del grupo, el profesorado de la Facultad o vinculado a ella debe participar en un proyecto de Aprendizaje-Servicio de la Facultad y expresar su interés por correo o solicitud formal a coordinación. Así lo recoge el apartado 5 del Reglamento SocialFECEM de la Universidad de Zaragoza. La implicación es voluntaria y progresiva, según disponibilidad. Se colabora en la coordinación y la relación con entidades.',
+    'Según el apartado 5 del Reglamento SocialFECEM de la Universidad de Zaragoza, el profesorado de la Facultad o vinculado a ella debe participar en un proyecto de Aprendizaje-Servicio de la Facultad y expresar su interés por correo o solicitud formal a coordinación para ser miembro. Según la guía docente interna, la implicación es voluntaria y progresiva, según disponibilidad y sin carga docente adicional obligatoria. Se colabora en la coordinación y en la relación con entidades. Es posible colaborar puntualmente sin incorporarse al grupo.',
   ],
   [
     'colaboracionDocente',
@@ -249,7 +314,7 @@ export const topics = [
     'ofertarLinea',
     /(ofertar|ofrecer|proponer|dar de alta|publicar).*linea|plantear.*actividad|proponer.*actividad/,
     ['contacto', 'equipo'],
-    'Como docente, concrete la necesidad de la entidad, los objetivos formativos y el resultado esperado de la actividad o línea de TFG. Identifique la propuesta como SocialFECEM y comuníquela al equipo de coordinación. La tutoría y la evaluación siguen correspondiendo al profesorado.',
+    'Como docente, contacte con la entidad social para concretar la necesidad real, los objetivos formativos y el resultado esperado. En una línea de TFG se recomienda incluir SocialFECEM en el título y en la descripción. Indique el tipo de trabajo y si la entidad la elige el docente o el estudiante. Si la propone el estudiante, compruebe con la entidad que el trabajo responde a una necesidad real. Identifique la propuesta y comuníquela al equipo de coordinación. La tutoría y la evaluación corresponden al profesorado.',
   ],
   [
     'tutoria',
@@ -303,13 +368,13 @@ export const topics = [
     'convenio',
     /convenio|acoger|publicar.*oferta|ofertar.*practic|ofrecer.*practic|nuestra oferta|datos.*oferta|solicitar.*estudiante/,
     ['entidades', 'universa'],
-    'Para ofrecer prácticas, consultad primero con UNIVERSA si hay convenio vigente. UNIVERSA tramita el convenio con la Universidad de Zaragoza. Registrad la entidad y la oferta desde la página de entidades. Indicad SocialFECEM en el título, titulaciones, objetivos, tareas, lugar, tutor, fechas, horas y horario. Tras la validación, la entidad selecciona las candidaturas. Para otros tipos de colaboración, consultad el convenio aplicable con el equipo. Si ya hay un estudiante acordado, la entidad debe solicitar la práctica como autocandidatura.',
+    'Para ofrecer prácticas, comprobad primero con UNIVERSA si hay un convenio vigente. UNIVERSA tramita el convenio con la Universidad de Zaragoza. En su página para entidades tenéis el registro y «Acceso empresa» del Portal de Prácticas y Empleo. Indicad SocialFECEM en el título, las titulaciones, objetivos, tareas, lugar, tutor, fechas, horas, horario y remuneración. Enviad la oferta a UNIVERSA para su validación. La entidad selecciona a los candidatos. Si ya hay un estudiante acordado, la entidad solicita la autocandidatura. Formalizad la práctica antes de la incorporación.',
   ],
   [
     'titulados',
     /titulad|egresad|graduad|terminado (la carrera|el grado)|acabado (la carrera|el grado)|inaem|arraigo|enlazar/,
     ['titulados', 'universa'],
-    'Si ya has terminado el grado, consulta las prácticas para titulados de UNIVERSA. También puedes explorar la formación para el empleo del INAEM y el Plan Enlazar en el entorno rural. Comprueba convocatorias y requisitos con el organismo gestor.',
+    'UNIVERSA distingue tres programas para titulados. Las prácticas del Plan de Formación para el Empleo del INAEM se vinculan a formación previa. El Plan Enlazar se dirige a jóvenes con poca experiencia. Arraigo se desarrolla en el entorno rural. Los requisitos de estudiantes no se trasladan a titulados. La existencia de un programa no confirma que haya convocatoria abierta ni que cumplas los requisitos. Consulta las condiciones vigentes con UNIVERSA.',
   ],
   [
     'estancia',
@@ -321,7 +386,7 @@ export const topics = [
     'combinacion',
     /tfg.*practic|practic.*tfg|combinar.*ambos/,
     ['estudiantes', 'equipo'],
-    'Puedes combinar un TFG con prácticas curriculares o extracurriculares. SocialFECEM puede orientarte y sugerirte posibles entidades, sin garantizar plazas. La gestión formal de las prácticas y del convenio corresponde a UNIVERSA. Acuerda con el tutor y la entidad la relación entre las tareas y el TFG. Comunícalo a SocialFECEM para formalizar la vinculación. Los límites de una estancia específica de TFG dependen de sus créditos.',
+    'Puedes combinar un TFG con prácticas curriculares o extracurriculares. Debes cumplir por separado los requisitos del TFG y los de la modalidad de prácticas. SocialFECEM puede orientarte y sugerirte entidades sin garantizar plazas. Consulta primero con UNIVERSA el convenio de prácticas. Un posible convenio específico de TFG no lo sustituye. Acuerda con el tutor y la entidad la necesidad real y la relación entre las tareas y el TFG. Comunícalo al equipo de SocialFECEM para formalizar la vinculación.',
   ],
   [
     'pago',
@@ -411,7 +476,7 @@ export const topics = [
     'tfg',
     /\btfg\b|trabajo.{0,8}fin de grado|linea/,
     ['docentes', 'equipo'],
-    'Elige una línea de TFG SocialFECEM o pregunta a tu tutor si puedes adaptar una línea aplicada de tu grado. Acordad una necesidad real con una entidad social e informad al equipo SocialFECEM para formalizar la vinculación. Un tema social por sí solo no basta. Tiene el mismo valor académico que cualquier otro TFG.',
+    'Elige una línea de TFG SocialFECEM o pregunta a tu tutor si puedes adaptar una línea aplicada de tu grado. Acordad con una entidad social una necesidad real y colaborad con ella. Se requiere validación académica, comunicar la propuesta al equipo de SocialFECEM y tramitar la vinculación formal dentro del proyecto. Un tema social por sí solo no basta. El trabajo tiene el mismo valor académico que cualquier otro TFG. La disponibilidad de líneas y tutores debe confirmarse.',
   ],
   [
     'practicas',
@@ -423,7 +488,7 @@ export const topics = [
     'docencia',
     /docente|impart|soy profesor|actividad socialfecem/,
     ['contacto', 'docentes'],
-    'El profesorado puede tutelar TFG o prácticas e incorporar proyectos de aula sin pertenecer al grupo estable. Para ofrecer una línea, concreta necesidad y objetivos, identifícala como SocialFECEM y comunícala al equipo. La tutoría y evaluación académicas corresponden al profesorado. Para incorporarte al grupo, escribe a coordinación.',
+    'Puede tutelar TFG o prácticas e incorporar proyectos de aula sin pertenecer al grupo estable. Contacte con la entidad para identificar una necesidad real y acordar los objetivos. Indique la vinculación a SocialFECEM y comuníquela al equipo. La tutoría y evaluación académicas corresponden al profesorado. Para incorporarse al grupo, escriba a coordinación.',
   ],
   [
     'entidades',
@@ -434,13 +499,13 @@ export const topics = [
   [
     'contacto',
     /contact|correo|escrib(?:o|ir|imos)\b|mail|dudas/,
-    ['equipo', 'universa'],
-    'Para orientación general escribe a socialfecem@unizar.es. Para prácticas, autocandidaturas o convenios, consulta primero con UNIVERSA en universa@unizar.es.',
+    ['oficial', 'equipo'],
+    'Para información general o consultas sobre el encaje de tu propuesta, utiliza la web oficial de SocialFECEM o escribe al equipo. Para prácticas, autocandidaturas y convenios, contacta primero con UNIVERSA en universa@unizar.es.',
   ],
   [
     'proyecto',
     /social ?fecem|particip|apuntarme|\binscribirme\b/,
-    ['reglamento', 'participar'],
+    ['oficial', 'equipo', 'reglamento'],
     'SocialFECEM es un proyecto de Aprendizaje-Servicio (ApS) de la Facultad de Economía y Empresa de la Universidad de Zaragoza. Puedes aplicar lo que estudias a una necesidad real de una entidad social a través de prácticas, TFG, la combinación de ambos o actividades de asignatura.',
   ],
 ]

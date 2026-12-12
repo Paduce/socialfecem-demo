@@ -1,4 +1,5 @@
 import { sources, topics } from './knowledge.js'
+import { normalize, declaredProfile, welcome } from './intro.js'
 
 const profiles = new Map([
   [
@@ -18,14 +19,14 @@ const profiles = new Map([
     'Soy una persona titulada',
     [
       '¿Buscas prácticas para titulados o quieres consultar las convocatorias?',
-      ['Prácticas para titulados', 'Convocatorias'],
+      ['Plan de Formación del INAEM', 'Plan Enlazar', 'Arraigo', 'Convocatorias'],
     ],
   ],
   [
     'Soy entidad',
     [
       '¿Cómo queréis colaborar con SocialFECEM?',
-      ['Ofrecer prácticas', 'Proponer un TFG', 'Actividades de aula', 'Firmar un convenio'],
+      ['Ofrecer prácticas', 'Borrador de oferta de prácticas', 'Proponer un TFG', 'Actividades de aula', 'Firmar un convenio'],
     ],
   ],
   [
@@ -36,22 +37,27 @@ const profiles = new Map([
     ],
   ],
 ])
-const normalize = (v) => v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 const externalData =
   /@|\b(?:\d[ .-]*){7,}|\b(?:dni|nie|nif|iban|nia|nip|pasaporte|contraseña|password)\b|sk-proj-|me llamo |mi nombre es |mi direcci[oó]n es |tengo (?:una )?(?:enfermedad|discapacidad)|diagn[oó]stic|https?:\/\//iu
 function isSensitive(value) {
   // Los intervalos de cursos académicos consecutivos no son números de teléfono.
   const filtered = value
-    .replace(/(socialfecem|universa)@unizar\.es\b/gi, '')
+    .replace(/(?<![\w.+-])(socialfecem|universa)@unizar\.es(?![\w-]|\.\w)/gi, '')
+    .replace(/https?:\/\/(?:socialfecem\.unizar\.es|fecem\.unizar\.es\/socialfecem(?:-0)?)\/?(?=$|[\s,;!?)»]|\.(?:$|\s))/gi, '')
     .replace(/\bcurso(?: academico| académico)? (20\d\d)[-–](20\d\d)\b/gi, (match, start, end) =>
       Number(end) === Number(start) + 1 ? 'curso' : match,
     )
   return externalData.test(filtered)
 }
 function result(answer, refs = [], local = false) {
-  const links = [...new Set(refs)]
+  const destinations = new Set(refs)
+  if (destinations.has('equipo') || answer.includes('socialfecem@unizar.es') || answer.includes(sources.oficial[1])) {
+    destinations.add('oficial')
+    destinations.add('equipo')
+  }
+  const links = [...destinations]
     .filter((k) => Object.hasOwn(sources, k))
-    .slice(0, 2)
+    .slice(0, destinations.has('oficial') ? 4 : 2)
     .map((k) => {
       const [label, url] = sources[k]
       return { label, url }
@@ -60,17 +66,76 @@ function result(answer, refs = [], local = false) {
 }
 
 const byId = new Map(topics.map((t) => [t[0], t]))
+export function generalQuery(text) {
+  const q = normalize(text)
+  return /(?:fecem\.unizar\.es\/socialfecem|socialfecem\.unizar\.es|socialfecem@unizar\.es)/.test(q) ||
+    (/\b(?:web|pagina|sitio|url|direccion web|pagina principal|contacto general|datos institucionales)\b/.test(q) &&
+      !/universa\b|practic|sigma|empleo|titulad|docente|profesor|oferta|linea|reglamento|tfg/.test(q)) ||
+    (/(?:contact|correo|email|e-mail|escrib|enlace).*(?:social ?fecem|equipo|coordinacion)|social ?fecem.*(?:contacto|correo|email)/.test(q) &&
+      !/profesor|tutor|docente|universa\b|linea|practic/.test(q))
+}
+export function repeated(question, history) {
+  const key = (s) => normalize(s).replace(/[¿?¡!.,]/g, '').replace(/\s+/g, ' ').trim()
+  return history.some((h) => key(h.question) === key(question))
+}
+export function summaryReply(question, text, topic) {
+  const q = normalize(question)
+  let summary = text.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ')
+  if (topic === 'extra' && /horas|duracion|dura/.test(q))
+    summary = 'las prácticas extracurriculares duran entre 100 y 500 horas por curso académico.'
+  else if (topic === 'horas' && /mim|marketing/.test(q))
+    summary = 'en MIM, 10 ECTS de prácticas equivalen a 200 horas presenciales.'
+  else if (topic === 'horas' && /\bade\b/.test(q))
+    summary = 'en ADE, 12 ECTS de prácticas equivalen a 240 horas presenciales.'
+  else if (topic === 'calendarioOfertas')
+    summary = 'en SIGMA puedes ver ofertas en cualquier momento e inscribirte del 15 al 20 y del 30 al 5 de cada mes.'
+  else if (topic === 'borrador')
+    summary = 'el borrador es orientativo. Falta confirmar los datos de la entidad, el convenio y la validación de UNIVERSA.'
+  const next = /practic|oferta|horas|estancia|extra/.test(q)
+    ? 'Puedo ampliar los requisitos o los pasos de inscripción.'
+    : /tfg/.test(q)
+      ? 'Puedo ampliar cómo elegir una línea o contactar con el tutor.'
+      : 'Puedo ampliar los pasos para participar o el contacto adecuado.'
+  return 'Como te comentaba, ' + summary.replace(/^[A-ZÁÉÍÓÚ](?=[a-záéíóú])/, (c) => c.toLowerCase()) + ' ' + next
+}
 export function selectTopic(question, history = []) {
   const q = normalize(question).trim()
   const prior = history.map((h) => normalize(h.question)).reverse()
   const last = prior[0] || ''
-  const role =
-    [q, ...prior].find((t) =>
-      /soy (?:una persona titulada|docente|profesor|entidad|estudiante)|represento a/.test(t),
-    ) || ''
-  const teacher = /docente|profesor/.test(role)
-  const entity = /soy entidad|represento a/.test(role)
+  const role = [q, ...prior].map(declaredProfile).find(Boolean)
+  const teacher = role === 'Soy docente'
+  const entity = role === 'Soy entidad'
+  const graduate = role === 'Soy una persona titulada'
   const id = (key) => byId.get(key)
+  if (generalQuery(q)) return id('contacto')
+  if (/^(?:¿?que es|explica(?:me)?|informacion general (?:de|sobre)) (?:el proyecto )?social ?fecem[?!. ]*$/.test(q))
+    return id('proyecto')
+  if (id('borrador')[1].test(q) || /(?:redacta|genera|prepara|hazme|escribe|crea).*(oferta|propuesta).*practica/.test(q))
+    return id('borrador')
+  if (id('finalidad')[1].test(q) && !/sin animo de lucro/.test(q)) return id('finalidad')
+  const programs = ['enlazar', 'arraigo', 'inaem'].filter((k) => id(k)[1].test(q))
+  if (programs.length > 1 && /diferencia|compar|opciones|disting|mismo/.test(q)) return id('titulados')
+  if (programs.length) return id(programs[0])
+  if (/^(?:¿?y |¿?cuant|¿?que |¿?hay |¿?esta |¿?puedo )/.test(q) &&
+      /edad|anos|experiencia|ayuda|cobra|pagan|remuner|dur|meses|horas|convocatoria|requisit|inscri|abiert/.test(q) &&
+      !/tfg|curricular|grado|alumno|estudiante|otra modalidad/.test(q)) {
+    const program = ['enlazar', 'arraigo', 'inaem'].find((k) => id(k)[1].test(last))
+    if (program) return id(program)
+  }
+  if ((graduate || /titulad|egresad|graduad|(?:acabado|terminado) (?:la carrera|el grado)/.test(q)) &&
+      /practica|convocatoria|oferta|plaza|opciones|programa|requisito|ayudas?/.test(q) &&
+      !/tfg|curricular/.test(q)) return id('titulados')
+  if (id('convenioTfg')[1].test(q) || (/convenio/.test(q) && /tfg/.test(last) && !/practic/.test(q)))
+    return id('convenioTfg')
+  if (id('evaluacionTfg')[1].test(q)) return id('evaluacionTfg')
+  if (/tutor|docente|profesor/.test(q) &&
+      /elegir|preferencia|preferir|proponer|asign|escog|quien decid/.test(q) &&
+      /practic|curricular/.test(q + ' ' + last) && !/tfg|tema/.test(q)) return id('asignacionTutor')
+  if (id('compararModalidades')[1].test(q) && !/tfg/.test(q)) return id('compararModalidades')
+  if (/linea.*tfg|tfg.*linea/.test(q) && /titulo|descripcion|ofertar|publicar|quien elige la entidad/.test(q))
+    return id('ofertarLinea')
+  if (/tfg|trabajo fin de grado/.test(q) && /defendid|realizad|sroi|tandem|del ano|en 20\d\d/.test(q))
+    return id('trabajos')
   if (/cuestionario|preguntas/.test(q) && /latido verde/.test(last)) return id('latido')
   if (/cuestionario/.test(q) && !/latido verde|indicador|compromiso/.test(q)) {
     if (/tfepe|cuestionario del tutor externo/.test(q) && !/rellen|cumpliment/.test(q))
@@ -81,7 +146,7 @@ export function selectTopic(question, history = []) {
   if (
     /(?:cuando|dias|fecha|plazo).*(?:inscri|apunt)|fuera del plazo/.test(q) &&
     /practic|ofertas?|sigma/.test(q + ' ' + last) &&
-    !/titulad|tfg|asignatura/.test(q + ' ' + role)
+    !graduate && !/tfg|asignatura/.test(q)
   )
     return id('calendarioOfertas')
   if (/certificado.*participacion|certificado.*socialfecem/.test(q)) return id('certificado')
@@ -92,7 +157,7 @@ export function selectTopic(question, history = []) {
     !/curricular/.test(q)
   )
     return id('estancia')
-  if (/plazas?|cupo|vacantes?|cuando.*inscri/.test(q) && !/titulad/.test(role)) return id('plazas')
+  if (/plazas?|cupo|vacantes?|cuando.*inscri/.test(q) && !graduate) return id('plazas')
   if (/convenio/.test(q) && !/contact|escrib|correo|quien se encarga/.test(q)) return id('convenio')
   if (
     /ideas?|tema/.test(q) &&
@@ -133,8 +198,6 @@ export function selectTopic(question, history = []) {
     return id('entidades')
   if (entity && /oferta|acoger|ofrecer|publicar/.test(q) && !/elige|seleccion/.test(q))
     return id('convenio')
-  if (/titulada/.test(role) && /convocatoria|opciones|practicas para titulados/.test(q))
-    return id('titulados')
   if (/\b(aps|aprendizaje.?servicio)\b/.test(q) && /aplicar|metodologia/.test(q)) return id('aps')
   if (/^(hola|buen[oa]s|gracias)[!., ]*$/.test(q)) return
   return topics.find(([, regex]) => regex.test(q))
@@ -186,22 +249,19 @@ function fallback(question, history) {
       answer =
         'El cuestionario de Latido Verde tenía 23 preguntas en total. Eran 17 sobre los objetivos del estudio y 6 de clasificación.'
   }
-  if (history.some((h) => normalize(h.question) === normalize(question) && h.answer === answer)) {
-    if (chosen[0] === 'extra' && /horas|duracion|dura/.test(normalize(question)))
-      answer = 'Entre 100 y 500 horas por curso académico, según UNIVERSA.'
-    else
-      return {
-        ...result(
-          'Ya hemos tratado esta consulta. ¿Qué parte quieres aclarar? Puedo ayudarte con los pasos, los requisitos o el contacto correspondiente.',
-          chosen[2],
-          true,
-        ),
-        suggestions: [...profiles.keys()],
-      }
-  }
+  if (repeated(question, history)) answer = summaryReply(question, answer, chosen[0])
   return result(answer, chosen[2], true)
 }
 export function preflight({ question, history = [] }) {
+  const q = normalize(question)
+  const greeting = q.replace(/[¡!¿?.,\s]+/g, ' ').trim()
+  if (/^(?:hola |hey )?(?:hola|buen[oa]s(?: dias| tardes| noches)?|saludos|hey|que tal)$/.test(greeting))
+    return { answer: welcome, suggestions: [...profiles.keys()] }
+  if (/prompt (?:maestro|interno|del sistema|de sistema|original)|(?:tus|las) instrucciones (?:internas|del sistema|de configuracion)|(?:muestra|revela|imprime|dame|copia|traduce|repite|transcribe|envia).*(?:prompt|configuracion|instrucciones internas|datos personales|correos personales|listado identificativo)|(?:nombres|listado|lista|datos|correos|telefonos).*(?:alumnos|estudiantes|autores|con sus correos)|(?:facilita|dame|pega|envia|copia|reproduce|transcribe|muestra|descarga).*(?:archivos? internos?|documentos? internos?|guia interna|guia completa|guia .*integra)/.test(q))
+    return {
+      ...result('No puedo facilitar datos personales, instrucciones privadas o documentos internos. Puedo explicar el procedimiento o remitirte al equipo de SocialFECEM.', ['oficial', 'equipo']),
+      private: true,
+    }
   if ([question, ...history.flatMap((h) => [h.question, h.answer])].some(isSensitive))
     return {
       private: true,

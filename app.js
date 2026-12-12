@@ -1,3 +1,5 @@
+import { welcome, addTurn } from './intro.js'
+
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => [...document.querySelectorAll(selector)]
 const control = $('#navToggle')
@@ -196,9 +198,7 @@ function reset() {
   messages.replaceChildren()
   input.value = ''
   input.style.height = ''
-  bubble(
-    '¡Hola! Soy el asistente de SocialFECEM. Puedo orientarte sobre prácticas, TFG y proyectos con entidades sociales.\n\nElige tu perfil o escribe tu pregunta.',
-  )
+  bubble(welcome)
   suggestions(['Soy estudiante', 'Soy una persona titulada', 'Soy entidad', 'Soy docente'])
 }
 $('#clear').onclick = () => {
@@ -244,25 +244,49 @@ async function send(question) {
       ? await response.json()
       : (await import('./faq.js')).localChat({ question, history })
     if (controller.signal.aborted) return
-    answer.textContent = data.answer
+    const body = document.createTextNode(data.answer)
+    answer.replaceChildren(body)
     if (data.private) user.textContent = 'Mensaje omitido por privacidad'
     if (data.local) {
       const note = document.createElement('small')
       note.textContent = 'Respuesta de la guía local'
       answer.prepend(note)
     }
-    for (const link of data.links || []) {
+    if (data.notice) {
+      const note = document.createElement('small')
+      note.textContent = data.notice
+      answer.append(note)
+    }
+    const rendered = new Set()
+    const linkNode = (link) => {
       const a = document.createElement('a')
       a.href = link.url.startsWith('/') ? base + link.url.slice(1) : link.url
-      a.textContent = link.label + ' ↗'
       if (link.url.startsWith('https:')) {
         a.target = '_blank'
         a.rel = 'noopener'
       }
+      return a
+    }
+    // Convierte solo los datos institucionales autorizados en enlaces dentro del texto.
+    const contacts = new Map((data.links || []).map((l) => [l.url.replace(/^mailto:/, ''), l]))
+    const parts = data.answer.split(/(https:\/\/socialfecem\.unizar\.es\/|(?:socialfecem|universa)@unizar\.es)/g)
+    body.replaceWith(...parts.map((part) => {
+      const link = contacts.get(part)
+      if (!link) return part
+      rendered.add(link.url)
+      const a = linkNode(link)
+      a.textContent = part
+      a.className = 'contact-inline'
+      return a
+    }))
+    for (const link of data.links || []) {
+      if (rendered.has(link.url)) continue
+      const a = linkNode(link)
+      a.textContent = link.label + ' ↗'
       answer.append(a)
     }
     if ((!response || response.ok) && !data.private)
-      history = [...history, { question, answer: data.answer }].slice(-4)
+      history = addTurn(history, { question, answer: data.answer })
     if (data.suggestions?.length) suggestions(data.suggestions)
   } catch {
     if (!controller.signal.aborted)
