@@ -1,4 +1,4 @@
-import { proyecto } from './guia/proyecto.js'
+import { fichas } from './guia/contenido.js'
 import { responder } from './guia/index.js'
 import { sources, topics } from './knowledge.js'
 import { normalize, declaredProfile, welcome } from './intro.js'
@@ -121,6 +121,19 @@ export function summaryReply(question, text, topic) {
     .split(/(?<=[.!?])\s+/)
     .slice(0, 2)
     .join(' ')
+  if (topic === 'gastos' || topic === 'ofertaConCoste') {
+    const condiciones = fichas.gastos.respuesta.split('\n\n')[0]
+    const definicion =
+      topic === 'ofertaConCoste'
+        ? 'definid la necesidad social, el aprendizaje, las tareas, la tutoría y las condiciones de la oferta. '
+        : ''
+    return (
+      'Como te comentaba, ' +
+      definicion +
+      (definicion ? condiciones : condiciones.replace(/^Los /, 'los ')) +
+      '\nConfirmad la tarifa y la exención de 2026-27 con universa@unizar.es antes de presupuestar.'
+    )
+  }
   if (topic === 'extra' && /horas|duracion|dura/.test(q))
     summary = 'las prácticas extracurriculares duran entre 100 y 500 horas por curso académico.'
   else if (topic === 'horas' && /mim|marketing/.test(q) && /10 ects/.test(q))
@@ -352,7 +365,7 @@ export function localChat({ question, history = [] }) {
   if (direct?.suggestions && history.length && declaredProfile(question)) {
     // Resuelve la aclaración de perfil de la última consulta, sin arrastrar el perfil anterior.
     const last = history.at(-1)
-    if (last.answer === proyecto.aclararEncuesta[1]) {
+    if (last.answer === fichas.aclararEncuesta.respuesta) {
       const perfil = declaredProfile(question)
       if (perfil !== 'Soy una persona titulada')
         return fallback(perfil + ', ¿dónde consulto el cuestionario de prácticas?', [])

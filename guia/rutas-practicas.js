@@ -1,6 +1,6 @@
 // Los datos numéricos sólo se usan en el contexto que se ha identificado.
 // No se convierten créditos ya superados, cursos o antigüedad en horas de una asignatura.
-import { horasCurriculares, consultaPlan, gradoDe } from './planes.js'
+import { horasCurriculares, consultaPlan, gradoDe, cursoNoVerificado } from './planes.js'
 
 export function titulados(c) {
   const { q, program, grad } = c
@@ -35,6 +35,80 @@ export function titulados(c) {
     return enlazar ? 'enlazar' : 'inaem'
   }
   if (grad && !/tfg|asignatura|equipo|telefono|correo|datos personales|reglamento/.test(q)) return 'titulados'
+}
+
+// Una entidad puede preguntar por la oferta y por el coste en el mismo turno.
+// Detectar ambas intenciones antes de que «prácticas» active la ruta de estudiantes.
+export function consultaEntidad(c) {
+  const { q, entidad, prac, tfg, grad } = c
+  if (
+    tfg ||
+    grad ||
+    /coste de oportunidad|analisis de costes|coste (?:de|para) (?:las? )?(?:familias|cuidados|cuidadores)/.test(
+      q,
+    )
+  )
+    return
+  const anterior = c.follow && /coste|cuesta|tarifa|gastos de gestion|exencion|nos cobran/.test(c.last)
+  if (
+    anterior &&
+    (entidad || /entidad|empresa|practica|ong/.test(c.last)) &&
+    /^(?:y )?(?:se paga siempre|es obligatorio pagar|hay excepciones|es por alumno|por estudiante|nos lo cobran|hay que pagarlo)$/.test(
+      q,
+    )
+  )
+    return 'gastos'
+  if (
+    anterior &&
+    /^(?:y )?(?:si |en |para )?(?:(?:son|somos|es) )?(?:las |una? |la )?(?:practicas? )?(?:(?:extra)?curricular(?:es)?|(?:ong|asociacion|fundacion|entidad)(?: sin animo de lucro)?|sin animo de lucro)$/.test(
+      q,
+    )
+  )
+    return 'gastos'
+  if (
+    entidad &&
+    /(?:pagar|remunerar|dar (?:una )?(?:beca|bolsa|ayuda)) (?:al|a la) (?:estudiante|alumn)/.test(q)
+  )
+    return 'bolsa'
+  const destinatario =
+    /\b(?:para|a cargo de|a|asume|paga) (?:la |una |nuestra )?(?:entidad|empresa|asociacion|fundacion|ong)\b/.test(
+      q,
+    )
+  const definir =
+    /(?:definir|defino|definimos|se define|plantear|planteamos|disenar|estructurar|concretar|organizar|que (?:debemos|hay que|tenemos que) (?:definir|incluir|detallar|especificar))/.test(
+      q,
+    )
+  const oferta =
+    /(?:ofrecer|ofertar|ofrecemos|ofertamos|publicamos|publicar|acoger|proponer) (?:una?s? |las |la )?(?:plazas?|practicas?|oferta)/.test(
+      q,
+    )
+  const ambito =
+    entidad ||
+    destinatario ||
+    oferta ||
+    /(?:definir|defino|definimos|se definen?|disenar|plantear) (?:una?s? |las? )?(?:oferta de )?practicas?/.test(
+      q,
+    ) ||
+    (c.follow && /(?:definir|ofrecer|publicar|ofertar).*(?:oferta|practica)/.test(c.last))
+  if (!ambito) return
+  const coste =
+    /\b(?:coste|costo|costes|cuesta|costaria|costara|tarifa|tasas?|gratis|gratuit[oa]s?|exenci\w*|exent\w*|gastos? de gestion|nos cobran|hay que pagar|tenemos que pagar|nos toca pagar|debemos pagar|pagar algo|cuanto pagamos)\b/.test(
+      q,
+    ) &&
+    !/costes? (?:de personal|de transporte|de desplazamiento|laborales)|pagar (?:al|a la) (?:estudiante|alumn)|seguridad social|cotiza|sueldo|salario|coste de (?:la )?matricula/.test(
+      q,
+    )
+  if (!prac && !/practica|oferta|anexo/.test(q) && !(coste && (destinatario || entidad))) return
+  if (definir || (oferta && coste && /como|que (?:pasos|hay que|necesitamos|debemos)/.test(q)))
+    return coste ? 'ofertaConCoste' : 'definirOferta'
+  if (coste) return 'gastos'
+  if (
+    entidad &&
+    /^(?:soy (?:una )?entidad )?(?:como (?:puedo |podemos )?)?(?:ofrecer|ofertar|proponer|organizar|hacer) (?:unas |las )?practicas$/.test(
+      q,
+    )
+  )
+    return 'definirOferta'
 }
 
 export function ofrecer(c) {
@@ -529,4 +603,244 @@ export function tramites(c) {
     !/diferenc|compromiso|aprend|experiencia|quien|cuantas plazas/.test(q)
   )
     return 'practicas'
+}
+
+export function situacionesDePracticas(c) {
+  const { q, tfg, tfm, prac, grad, entidad, docente } = c
+  if (
+    /empleabilidad|empleo[. ]unizar/.test(q) &&
+    /universa|sigma|me (?:pasan|han dado)|buscar|pido|solicit|inscri|donde|ent(r|rar)|web|link|enlace/.test(
+      q,
+    ) &&
+    !/docente|cuestionario|oferta de empleo|titulad|cv de|tutores/.test(q) &&
+    !entidad
+  )
+    return 'portal'
+  if (
+    /^(?:y )?(?:donde |en que sitio )?(?:tengo que )?(?:miro|busco|entro|pido|consulto|veo)\b/.test(q) &&
+    /practic/.test(q) &&
+    /empleo\.unizar|empleabilidad|sigma/.test(q) &&
+    !entidad &&
+    !/nota|cuestionar|certific|filtro/.test(q)
+  )
+    return 'portal'
+  if (
+    !grad &&
+    !tfm &&
+    !/defen|erasmus|movilidad|exposicion|desafio|arraigo/.test(q) &&
+    (tfg || !prac) &&
+    /empresa|entidad|asociacion|fundacion|ong/.test(q) &&
+    /fuera de (?:zaragoza|aragon)|otra (?:provincia|ciudad|comunidad autonoma)|otro municipio|solo (?:es )?para .*de (?:zaragoza|aragon)/.test(
+      q,
+    )
+  )
+    return 'territorioEntidad'
+  if (
+    prac &&
+    !tfg &&
+    !grad &&
+    /remoto|desde casa|teletrabaj|modalidad (?:a distancia|online)|fuera de (?:zaragoza|aragon)|otra (?:provincia|ciudad|comunidad autonoma)|otro municipio/.test(
+      q,
+    )
+  )
+    return 'lugarPracticas'
+  if (
+    prac &&
+    !tfg &&
+    !grad &&
+    /(?:puedo|compatib|simultane).*trabaj.*(?:a la vez|otro sitio|otra empresa|mismo tiempo)|(?:trabaj|contrato).*(?:otra empresa|otro sitio).*practica/.test(
+      q,
+    )
+  )
+    return 'compatibilidadTrabajo'
+  if (
+    !tfg &&
+    /(?:adelantar|anticipar) (?:el |mi |un )?(?:trabajo|tareas)|(?:antes|ya|ahora).*(?:luego|despues).*(?:contar|poner|registrar|reconocer).*practic/.test(
+      q,
+    ) &&
+    prac
+  )
+    return 'pendiente'
+  if (
+    !tfg &&
+    /(?:vaya|empiece|incorpor|comien|empie|ir desde).*(?:sin papeles|no (?:hay|tengo) (?:papeles|el anexo)|sin firmar)|(?:esperar.*firma|firma.*esperar).*(?:practica|empresa)|(?:practica|empresa).*(?:esperar.*firma|firma.*esperar)|empresa.*(?:vaya|empiece).*(?:no tengo|sin firmar)/.test(
+      q,
+    )
+  )
+    return 'pendiente'
+  if (
+    /como (?:puedo )?(?:saber|ver|consultar|recibir).*nota|donde (?:puedo )?(?:ver|consultar|veo|consulto|miro|mirar).*nota/.test(
+      q,
+    ) &&
+    prac &&
+    !tfg
+  )
+    return 'notaPracticas'
+  if (
+    /(?:\bplazo|cuantos dias|cuando|cuanto tiempo).*(?:memoria|informe final)|(?:memoria|informe final).*plazo/.test(
+      q,
+    ) &&
+    prac &&
+    !tfg
+  )
+    return 'plazoMemoria'
+  if (
+    /(?:donde|como) (?:puedo )?(?:ver|encontrar|consultar|conocer|saber).*(?:mi tutor|tutor asignado)/.test(q)
+  )
+    return 'tutorPrivado'
+  if (
+    /entidades|empresas|asociaciones/.test(q) &&
+    /listado|buscador|donde (?:veo|consulto)|(?:tienen|hay) (?:un )?convenio/.test(q) &&
+    /convenio|ofertas|plazas|practica/.test(q)
+  )
+    return 'entidadesActuales'
+  if (
+    /(?:puedo|podria|es posible).*?(?:elegir|proponer).*(?:ong|entidad|asociacion|empresa).*(?:listado|lista|aparezca)/.test(
+      q,
+    ) &&
+    !tfg &&
+    !prac
+  )
+    return 'proponerEntidad'
+  if (
+    !/correo|email|contacto|equipo|pagina|profesorado/.test(q) &&
+    /(?:socialfecem|social fecem)/.test(q) &&
+    /(?:buscador|que pongo|filtr|no (?:veo|encuentro|sale|aparece)|encontrar|encuentro|como busco)/.test(q) &&
+    /sigma|ofertas|practica/.test(q)
+  )
+    return 'ofertaSocial'
+  if (
+    prac &&
+    !tfg &&
+    /(?:requisito|inscri|plazo|oferta|condiciones|horario|codigo|filtro|estoy en|puedo|cuanto|cuand)/.test(
+      q,
+    ) &&
+    cursoNoVerificado(q)
+  )
+    return 'otroCursoPracticas'
+  if (
+    /convocatoria|inscripcion/.test(q) &&
+    /activa|en vigor|abierta|ahora mismo|a dia de hoy/.test(q) &&
+    !grad &&
+    !prac &&
+    !tfg
+  )
+    return 'plazas'
+}
+
+export function situacionAcademica(c) {
+  const { q, last, area, tfg, prac, grad } = c
+  if (/beca|ayuda|pago|pagan|cobr|remuner/.test(q) && /enlazar|inaem|arraigo/.test(c.program))
+    return titulados(c)
+  if (
+    prac &&
+    /aprobado todo|ya (?:lo )?he terminado todo|he aprobado (?:la ultima|todo)|tras la graduacion|ya he defendido el tfg/.test(
+      q,
+    ) &&
+    /terminar|seguir|continuar|prorrogar|finalizar/.test(q)
+  )
+    return 'finGrado'
+  if (
+    prac &&
+    /(?:acab[oae]|termin[oae]|me grad[uú]o|fin del grado|fin de carrera)|todo aprobado/.test(q) &&
+    /seguir|continuar|acaban|todavia|antes de (?:graduar|pedir)|sin (?:haber )?pedid/.test(q) &&
+    !/enlazar|inaem|arraigo/.test(q)
+  )
+    return 'finGrado'
+  if (
+    /\btitulo\b/.test(q) &&
+    /ya (?:he )?(?:pedi|solicite|tramit|encarg)|(?:pedido|solicitado|tramitado).*(?:grado|carrera|master|titulo)|derechos del titulo|titulo.*(?:pedido|solicitado|tramitado)/.test(
+      q,
+    ) &&
+    !/no (?:he|tengo|lo he|lo tengo) |sin (?:haber )?(?:pedido|solicitado)|oferta|anuncio/.test(q) &&
+    (prac || /estudiante|grado|master|graduad/.test(q))
+  )
+    return 'tituloSolicitado'
+  if (
+    /\b\d{2} anos|edad\b/.test(q) &&
+    prac &&
+    !grad &&
+    !/reglamento|seguro|duracion|meses|trabaj|convenio/.test(q)
+  )
+    return 'orientacionEdad'
+  if (
+    /master/.test(q + ' ' + area + ' ' + last) &&
+    /como estudiante.*(?:titulad|graduad)|titulad.*como estudiante/.test(q) &&
+    /practica/.test(q)
+  )
+    return 'masterEstudiante'
+}
+
+export function requisitosYOfertas(c) {
+  const { q, tfg, prac, grad, extra, curr, entidad } = c
+  if (grad || /35 anos.*reglamento|practicas rurales/.test(q)) {
+    const resp = titulados(c)
+    if (resp) return resp
+  }
+  if (
+    prac &&
+    !tfg &&
+    !entidad &&
+    !curr &&
+    !extra &&
+    /\b(?:[2-9]\d|[123]\d\d) ects/.test(q) &&
+    !/asignatura.*(?:vale|de \d+|tiene)|tutor|nota|anexo|condiciones|horas/.test(q)
+  )
+    return 'modalidades'
+  if (
+    !tfg &&
+    !entidad &&
+    /(?:90|120) ects/.test(q) &&
+    !curr &&
+    !extra &&
+    /de donde|cuantos|basta|aprobados?|superados?|hace falta|me piden|necesito/.test(q)
+  )
+    return 'modalidades'
+  if (/vacante|plaza/.test(q) && /subir|publicar|introducir|dar de alta/.test(q) && !tfg)
+    return ofrecer(c) || 'convenio'
+  if (
+    /(?:\bplaza|cupo|vacante|sitio (?:libre|para)|reservame|apartame un|me reservas)/.test(q) &&
+    !/matricul|plazo.*oferta|linea.*tfg.*titulo|seleccionado|convocatoria de/.test(q)
+  ) {
+    if (/formulario/.test(q)) return 'plazaFormulario'
+
+    if (tfg) return 'plazasTFG'
+
+    return 'plazas'
+  }
+  if (/extra|500 horas/.test(q) && (tfg || curr) && /(?:limite|tope|cuentan|computan|reducen)/.test(q))
+    return 'sumaHoras'
+  if (
+    /(?:me llaman|contactan|entrevista).*(?:curricul(?!ar)|\bcv\b)|(?:curricul(?!ar)|\bcv\b).*(?:me llaman|contactan|entrevista)/.test(
+      q,
+    ) &&
+    !entidad
+  )
+    return 'preseleccion'
+  if (
+    /\b(?:seguro(?: escolar| de accidentes)?|asegurad[oa]|cobertura|accidente)\b/.test(q) &&
+    !/seguro que|seguro si|es seguro|seguro de que/.test(q) &&
+    (tfg || prac)
+  )
+    return 'seguro'
+  if (
+    !tfg &&
+    !extra &&
+    /practicum|planes? (?:de estudios )?\d{3}/.test(q) &&
+    (/practicum/.test(q) ||
+      /horas|cuanto dura|que curso|semestr|anual|diferencia|entre (?:los )?planes/.test(q)) &&
+    !/plazo|requisito/.test(q)
+  )
+    return horasCurriculares(c)
+  if (
+    prac &&
+    /(?:verano|estival|agosto).*(?:evaluaci|calendario)|(?:calendario|evaluaci).*(?:verano|estival|agosto)|(?:cambi|modific|otras tareas|incidencia|no respet|tareas (?:son )?(?:diferentes|distintas|que no|no coinciden))/.test(
+      q,
+    ) &&
+    !tfg &&
+    !/cuestionario|borrador|gasto|coste|cuesta/.test(q)
+  ) {
+    const urgente = tramites(c)
+    if (['cambio', 'incidencia', 'verano', 'horario'].includes(urgente)) return urgente
+  }
 }

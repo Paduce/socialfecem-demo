@@ -1,5 +1,5 @@
 import { limpiar } from './contexto.js'
-import { preguntas } from './preguntas.js'
+import { preguntas } from './contenido.js'
 
 // Sinónimos frecuentes del trámite. Añadirlos a una pregunta evita ofrecer
 // todo un grupo al buscar, por ejemplo, «cobrar» o «SOLICIT@».

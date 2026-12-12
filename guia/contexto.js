@@ -1,4 +1,4 @@
-import { proyecto } from './proyecto.js'
+import { fichas } from './contenido.js'
 import { declaredProfile, normalize } from '../intro.js'
 
 // Se normaliza sólo para entender la consulta. El navegador nunca interpola palabras del
@@ -137,7 +137,7 @@ export function contexto(question, history) {
     }
     if (next && next !== role) {
       // Si el mensaje contesta a una aclaración, conserva solo la pregunta que la motivó.
-      const aclara = i > 0 && recientes[i - 1]?.answer === proyecto.aclararEncuesta[1]
+      const aclara = i > 0 && recientes[i - 1]?.answer === fichas.aclararEncuesta.respuesta
       start = aclara ? i - 1 : i
       role = next
     }
