@@ -170,6 +170,8 @@ export const sources = {
   participar: ['Participación del alumnado · Innovación docente', 'https://indo.unizar.es/proyecto/5538/ficha'],
   contacto: ['Colaboración con entidades · Innovación docente (2025)', 'https://indo.unizar.es/proyecto/5686/ficha'],
   aula: ['Aprendizaje-servicio · Memoria del proyecto en Zaguán', 'https://zaguan.unizar.es/record/153565'],
+  tfgAfda: ['Plan de fidelización para AFDA · Zaguán (2025)', 'https://zaguan.unizar.es/record/164616'],
+  tfgProtectora: ['Recursos y capacidades de una protectora · Zaguán (2022)', 'https://zaguan.unizar.es/record/120501'],
   tfg: ['Buscar TFG en Zaguán · Catálogo general', 'https://zaguan.unizar.es/collection/trabajos-fin-grado?as=1'],
   facultad: ['Prácticas en empresa · Facultad', 'https://fecem.unizar.es/informacion-academica/practicas-0'],
   normativa: [

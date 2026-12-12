@@ -3,7 +3,7 @@
 // La segunda resume el registro de TFG defendidos y se identifica como tal.
 import { normalize } from '../intro.js'
 
-const publicados = [
+export const publicados = [
   [
     2026,
     'DADE',
@@ -61,14 +61,14 @@ const publicados = [
     'relación entre consumo socialmente responsable y voluntariado',
   ],
 ]
-const registrados = [
+export const registrados = [
   [
     2025,
     'MIM',
     /mercado agroalimentario|campus san francisco/,
     'demanda universitaria del Mercado Agroalimentario del Campus San Francisco',
   ],
-  [2025, 'MIM', /afda|fidelizacion de socios/, 'plan de fidelización de socios de AFDA'],
+  [2025, 'MIM', /afda|fidelizacion de socios/, 'plan de fidelización de socios de AFDA', 'tfgAfda'],
   [2024, 'ADE', /oficina verde|reciclaje/, 'reciclaje y papel de la Oficina Verde en la Universidad'],
   [2024, 'MIM', /cada gota cuenta/, 'plan de comunicación para Cada Gota Cuenta'],
   [2024, 'MIM', /el remos|aicp/, 'viabilidad del modelo AICP en El Remos'],
@@ -88,12 +88,12 @@ const registrados = [
     'consumo y gasto eléctrico en edificios universitarios de Zaragoza',
   ],
   [2023, 'Economía', /\bdfa\b/, 'plan de marketing de Fundación DFA'],
-  [2022, 'FICO', /protectora|animal/, 'recursos y capacidades de una protectora de animales'],
+  [2022, 'FICO', /protectora|animal/, 'recursos y capacidades de una protectora de animales', 'tfgProtectora'],
   [2022, 'MIM', /patitas|adopcion|animal/, 'adopción animal con Asociación Adopciones Patitas'],
   [2021, 'MIM', /caritas huesca|captacion de fondos|fundraising/, 'captación de fondos para Cáritas Huesca'],
 ]
 const todos = [...publicados, ...registrados]
-const sinFechas = [
+export const sinFechas = [
   [
     /reas aragon|\breas\b/,
     'Con REAS Aragón constan prácticas de apoyo en comunicación, bases de datos y eventos. También se documenta un TFG con prácticas sobre comunicación en TikTok.',
@@ -159,7 +159,7 @@ const grados = [
   [/\beco\b|(?:^|grado en |de |en |solo |para )economia\b(?! social| y empresa)/, 'Economía'],
   [/periodismo/, 'Periodismo'],
 ]
-const asignaturas = [
+export const asignaturas = [
   [/investigacion de mercados (?:ii|2)\b/, 'MIM', 'Investigación de Mercados II', 2021],
   [/fundamentos de economia/, 'Periodismo', 'Fundamentos de Economía', 2022],
   [/macroeconomia/, 'Economía', 'Macroeconomía III', 2022],
@@ -408,8 +408,9 @@ export function ejemplos(q) {
     subset.length > labels.length
       ? ' Se muestran solo cinco ejemplos. Puedes acotar por año o titulación.'
       : ''
+  const fichasPublicas = subset.slice(0, labels.length).map(row => row[4]).filter(Boolean)
   return [
-    'tfg equipo',
+    [...fichasPublicas, 'tfg', 'equipo'].join(' '),
     source +
       '\n' +
       labels.join('\n') +
