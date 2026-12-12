@@ -7,6 +7,8 @@ const guiaDocente = (codigo, grado) => [
     codigo +
     '&entradaPublica=true&idiomaPais=es.ES',
 ]
+// Dirección que se facilita solo al solicitarla. Queda fuera del catálogo de evidencia.
+export const webProyecto = 'https://socialfecem.unizar.es/'
 export const sources = {
   gestionPracticas: [
     'Gastos de gestión y matrícula · UNIVERSA',
@@ -129,7 +131,6 @@ export const sources = {
     'Convenio · Modelo 2 de UNIVERSA (PDF)',
     'https://universa.unizar.es/sites/universa/files/archivos/Normativa/modelo_2_cce_unizar_asume_pago_no_remuneradas_gestion_convenios.pdf',
   ],
-  oficial: ['https://socialfecem.unizar.es/', 'https://socialfecem.unizar.es/'],
   equipo: ['socialfecem@unizar.es', 'mailto:socialfecem@unizar.es'],
   universa: ['UNIVERSA · Orientación y Empleo', 'https://universa.unizar.es/'],
   estudiantes: [
@@ -161,16 +162,15 @@ export const sources = {
     'https://universa.unizar.es/noticia/practica-comunicacion-dentro-de-las-practicas-rurales-en-zaragoza-2026',
   ],
   practicas: ['Escribir a UNIVERSA', 'mailto:universa@unizar.es'],
-  reglamento: ['Reglamento de SocialFECEM', '/reglamento/'],
-  docentes: ['Consultar el profesorado', '/profesorado/'],
-  ideas: ['Explorar ideas de proyectos', '/proyectos/'],
-  premios: ['TFG premiados', '/premios/'],
-  podcast: ['Escuchar testimonios', '/podcast/'],
-  participar: ['Participación de estudiantes', '/participa/'],
-  contacto: ['Contacto con entidades y docentes', '/colabora/'],
-  aula: ['Asignaturas y actividades', '/asignaturas/'],
-  tfg: ['Selección de TFG', '/tfg-2/'],
-  noticias: ['Últimas actividades', '/actualidad/'],
+  reglamento: ['Reglamento de SocialFECEM · Facultad (2022)', 'https://fecem.unizar.es/reglamento-socialfecem-0'],
+  docentes: ['Directorio institucional · Universidad de Zaragoza', 'https://directorio.unizar.es/'],
+  ideas: ['Ejemplos de proyectos · Facultad', 'https://fecem.unizar.es/blog/socialfecem-formacion-con-impacto-social-un-ano-mas'],
+  premios: ['TFG premiados · Facultad', 'https://fecem.unizar.es/tfg-socialfecem-premiados'],
+  podcast: ['Testimonios · Facultad', 'https://fecem.unizar.es/podcastsocialfecem'],
+  participar: ['Participación del alumnado · Innovación docente', 'https://indo.unizar.es/proyecto/5538/ficha'],
+  contacto: ['Colaboración con entidades · Innovación docente (2025)', 'https://indo.unizar.es/proyecto/5686/ficha'],
+  aula: ['Aprendizaje-servicio · Memoria del proyecto en Zaguán', 'https://zaguan.unizar.es/record/153565'],
+  tfg: ['Buscar TFG en Zaguán · Catálogo general', 'https://zaguan.unizar.es/collection/trabajos-fin-grado?as=1'],
   facultad: ['Prácticas en empresa · Facultad', 'https://fecem.unizar.es/informacion-academica/practicas-0'],
   normativa: [
     'Normativa de prácticas · Facultad',

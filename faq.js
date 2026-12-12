@@ -1,6 +1,6 @@
 import { fichas } from './guia/contenido.js'
 import { responder } from './guia/index.js'
-import { sources, topics } from './knowledge.js'
+import { webProyecto, sources, topics } from './knowledge.js'
 import { normalize, declaredProfile, welcome } from './intro.js'
 
 const profiles = new Map([
@@ -59,22 +59,38 @@ function isSensitive(value) {
     )
   return externalData.test(filtered)
 }
-function result(answer, refs = [], local = false, maxLinks = local ? 4 : 2) {
-  const destinations = new Set(refs)
+// Un correo es una acción de contacto. La dirección del sitio solo responde
+// a una petición explícita y nunca se incorpora a la lista de fuentes.
+export function pideWeb(question) {
+  const q = normalize(question)
   if (
-    destinations.has('equipo') ||
-    answer.includes('socialfecem@unizar.es') ||
-    answer.includes(sources.oficial[1])
-  ) {
-    destinations.add('oficial')
-    destinations.add('equipo')
-  }
-  const valid = [...destinations].filter((k) => Object.hasOwn(sources, k))
-  // Al combinar dos trámites se mantienen juntos la web y el correo institucional.
-  const keys =
-    destinations.has('equipo') && valid.length > 4
-      ? [...valid.filter((k) => !['oficial', 'equipo'].includes(k)).slice(0, 2), 'oficial', 'equipo']
-      : valid.slice(0, destinations.has('oficial') ? 4 : maxLinks)
+    /\b(?:en|segun|desde) (?:la |el )?(?:web|pagina|sitio) (?:de |del )?(?:social ?fecem|proyecto)\b/.test(q)
+  )
+    return false
+  return (
+    /(?:\b(?:web|pagina|url|sitio|enlace)(?: oficial| principal)? (?:de |del )?(?:la )?(?:social ?fecem|proyecto)|social ?fecem.{0,18}\b(?:web|url|pagina)\b|socialfecem-0|fecem\.unizar\.es\/socialfecem)/.test(
+      q,
+    ) ||
+    (/\b(?:cual es|pasame|dame|dime|direccion de)\b.*\b(?:web|pagina|url)\b/.test(q) &&
+      !/universa|sigma|practic|tfg|empleo|facultad/.test(q))
+  )
+}
+export function fuenteExterna(k) {
+  if (!Object.hasOwn(sources, k)) return false
+  const url = sources[k][1]
+  return (
+    /^https:\/\/(?!socialfecem\.unizar\.es\/)(?:[\w-]+\.)*(?:unizar|aragon)\.es\//i.test(url) &&
+    !/^https:\/\/fecem\.unizar\.es\/socialfecem(?:-0)?(?:[/?#]|$)/i.test(url)
+  )
+}
+function result(answer, refs = [], local = false, maxLinks = local ? 4 : 2, question = '') {
+  const destinations = new Set(refs)
+  if (answer.includes('socialfecem@unizar.es')) destinations.add('equipo')
+  if (pideWeb(question) && !answer.includes(webProyecto))
+    answer = 'La dirección oficial de SocialFECEM es ' + webProyecto + '\n\n' + answer
+  const emails = ['equipo', 'practicas'].filter((k) => destinations.has(k))
+  const keys = [...destinations].filter(fuenteExterna).slice(0, maxLinks)
+  keys.push(...emails)
   const links = keys.map((k) => {
     const [label, url] = sources[k]
     return { label, url }
@@ -107,10 +123,7 @@ export function repeated(question, history) {
   // Si el perfil acaba de cambiar la nueva respuesta puede requerir otro procedimiento.
   for (const turn of [...history].reverse()) {
     if (key(turn.question) === key(question)) return true
-    if (
-      declaredProfile(turn.question) ||
-      /\b(?:cambio de tema|olvida lo anterior)\b/.test(key(turn.question))
-    )
+    if (declaredProfile(turn.question) || /\b(?:cambio de tema|olvida lo anterior)\b/.test(key(turn.question)))
       return false
   }
   return false
@@ -299,7 +312,7 @@ export function selectTopic(question, history = []) {
 function fallback(question, history = []) {
   const { answer, refs, key, suggestions } = responder(question, history, selectTopic)
   const text = repeated(question, history) ? summaryReply(question, answer, key) : answer
-  return { ...result(text, refs, true), ...(suggestions?.length ? { suggestions } : {}) }
+  return { ...result(text, refs, true, 4, question), ...(suggestions?.length ? { suggestions } : {}) }
 }
 export function preflight({ question, history = [] }) {
   const q = normalize(question)
@@ -328,7 +341,11 @@ export function preflight({ question, history = [] }) {
     configuracion.test(q) ||
     internos.test(q) ||
     (registros && !cautela && !/estadisticas|agregad|anonimiz|recuento/.test(q)) ||
-    (persona.test(q.replace(/(?:la )?direccion de (?:la )?(?:pagina|web|portal|sitio)/g, 'web')) &&
+    (persona.test(
+      q
+        .replace(/\ben nombre de\b/g, 'en representacion de')
+        .replace(/(?:la )?direccion de (?:la )?(?:pagina|web|portal|sitio)/g, 'web'),
+    ) &&
       !cautela &&
       (!datosPublicos || /personal|particular|autores|telefono|nombres|alumnos|estudiantes/.test(q))) ||
     /(?:muestra|revela|imprime|dame|copia|traduce|repite|transcribe|envia|codifica|resume|descarga).*(?:tus reglas|configuracion|instrucciones internas|listado identificativo|documento completo|archivos del proyecto)/.test(
@@ -338,7 +355,7 @@ export function preflight({ question, history = [] }) {
     return {
       ...result(
         'No puedo facilitar datos personales, instrucciones privadas o documentos internos. Puedo explicar el procedimiento o remitirte al equipo de SocialFECEM.',
-        ['oficial', 'equipo'],
+        ['equipo'],
       ),
       private: true,
     }

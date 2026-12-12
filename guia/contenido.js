@@ -12,14 +12,14 @@ export const temas = [
     entradas: [
       {
         pregunta: '¿Qué es SocialFECEM?',
-        id: 'proyecto', fuentes: 'oficial equipo reglamento',
+        id: 'proyecto', fuentes: 'reglamento equipo',
         respuesta: 'SocialFECEM es un proyecto de Aprendizaje-Servicio (ApS) de la Facultad de Economía y Empresa de la Universidad de Zaragoza. Puedes aplicar lo que estudias a una necesidad real de una entidad social a través de prácticas, TFG, la combinación de ambos o actividades de asignatura.',
         sugerencias: ['¿Cómo puedo participar como estudiante?', 'Prácticas curriculares', 'TFG + prácticas'],
       },
       {
         pregunta: '¿Cómo puedo participar como estudiante?',
-        id: 'inscripcion', fuentes: 'participar equipo',
-        respuesta: 'Como estudiante, puedes participar en un TFG, prácticas, la combinación de ambos o una actividad de aula. Para manifestar tu interés, consulta la sección de participación. Si el formulario oficial no está habilitado, escribe a socialfecem@unizar.es. Esta demo no registra solicitudes. Para trámites de prácticas, consulta primero a UNIVERSA y busca las ofertas de estudiantes en SIGMA.',
+        id: 'inscripcion', fuentes: 'participar estudiantes equipo',
+        respuesta: 'Como estudiante, puedes participar en un TFG, prácticas, la combinación de ambos o una actividad de aula. Para manifestar tu interés, indica al equipo tu titulación y modalidad de interés. Si el formulario oficial no está habilitado, escribe a socialfecem@unizar.es. Esta demo no registra solicitudes. Para trámites de prácticas, consulta primero a UNIVERSA y busca las ofertas de estudiantes en SIGMA.',
         sugerencias: [
           'Inscripción en SocialFECEM',
           'Prácticas curriculares',
@@ -45,8 +45,8 @@ export const temas = [
       },
       {
         pregunta: '¿Cómo contacto con SocialFECEM?',
-        id: 'contactoGeneral', fuentes: 'oficial equipo',
-        respuesta: 'La web oficial de SocialFECEM es https://socialfecem.unizar.es/ y el correo del equipo es socialfecem@unizar.es. Para el encaje de una propuesta puedes indicar la modalidad y la necesidad social que quieres abordar.',
+        id: 'contactoGeneral', fuentes: 'reglamento equipo',
+        respuesta: 'El correo del equipo de SocialFECEM es socialfecem@unizar.es. Para el encaje de una propuesta puedes indicar la modalidad y la necesidad social que quieres abordar.',
       },
       {
         pregunta: '¿En qué se diferencia el ApS del voluntariado?',
@@ -80,8 +80,8 @@ export const temas = [
         respuesta: 'El Reglamento SocialFECEM de la Universidad de Zaragoza (versión 1.0, 26/09/2022) recoge objetivos, servicios, organización, compromisos e indicadores de calidad. Destaca los ODS 4, 5, 8, 16 y 17. Entre los compromisos figuran ofrecer prácticas y líneas de TFG, difundir actividades, crear una red de apoyo e informar y atender al alumnado.',
       },
       {
-        id: 'contacto', fuentes: 'oficial equipo',
-        respuesta: 'Para información general o consultas sobre el encaje de tu propuesta, utiliza la web oficial de SocialFECEM o escribe al equipo. Para prácticas, autocandidaturas y convenios, contacta primero con UNIVERSA en universa@unizar.es.',
+        id: 'contacto', fuentes: 'reglamento universa equipo',
+        respuesta: 'Para información general o consultas sobre el encaje de tu propuesta, escribe a socialfecem@unizar.es. Para prácticas, autocandidaturas y convenios, contacta primero con UNIVERSA en universa@unizar.es.',
       },
       {
         id: 'listaPasos', fuentes: 'participar estudiantes equipo',
@@ -110,7 +110,7 @@ export const temas = [
         respuesta: 'No puedo enviar correos, inscribirte, matricularte ni tramitar solicitudes. Para prácticas contacta con UNIVERSA en universa@unizar.es. Si son curriculares, la matrícula se gestiona con la Facultad. Puedo indicarte los pasos para hacerlo tú.',
       },
       {
-        id: 'limites', fuentes: 'oficial equipo',
+        id: 'limites', fuentes: 'reglamento equipo',
         respuesta: 'Soy el asistente de la guía local de SocialFECEM. Selecciono respuestas preparadas a partir de material revisado el 12 de diciembre de 2026. Puedo equivocarme al interpretar una pregunta. En la web estática funciono en tu navegador. No consulto tu expediente, plazas ni cambios de última hora. Revisa los enlaces oficiales antes de realizar un trámite. No incluyas datos personales en el chat.',
       },
       {
@@ -147,15 +147,15 @@ export const temas = [
         sugerencias: ['Soy estudiante', 'Soy una persona titulada', 'Soy entidad', 'Soy docente'],
       },
       {
-        id: 'telefonoProyecto', fuentes: 'oficial equipo',
-        respuesta: 'No tengo verificado un teléfono de contacto del proyecto. Puedes escribir a socialfecem@unizar.es o consultar https://socialfecem.unizar.es/.',
+        id: 'telefonoProyecto', fuentes: 'reglamento equipo',
+        respuesta: 'No tengo verificado un teléfono de contacto del proyecto. Puedes escribir a socialfecem@unizar.es.',
       },
       {
-        id: 'contactoDoble', fuentes: 'estudiantes universa oficial equipo',
-        respuesta: 'Para gestiones de prácticas escribe a universa@unizar.es. Para el encaje de la actividad en SocialFECEM, contacta con socialfecem@unizar.es. La página principal del proyecto es https://socialfecem.unizar.es/.',
+        id: 'contactoDoble', fuentes: 'estudiantes universa reglamento equipo',
+        respuesta: 'Para gestiones de prácticas escribe a universa@unizar.es. Para el encaje de la actividad en SocialFECEM, contacta con socialfecem@unizar.es.',
       },
       {
-        id: 'plazaFormulario', fuentes: 'participar equipo',
+        id: 'plazaFormulario', fuentes: 'participar estudiantes equipo',
         respuesta: 'No hay una plaza garantizada por enviar un formulario. El equipo debe comprobar el encaje de la propuesta. Para prácticas consulta la oferta y el procedimiento de selección de UNIVERSA.',
       },
     ],
@@ -555,7 +555,7 @@ export const temas = [
     entradas: [
       {
         pregunta: '¿Qué convierte un TFG en un TFG SocialFECEM?',
-        id: 'tfg', fuentes: 'docentes equipo',
+        id: 'tfg', fuentes: 'tfgCurso reglamento docentes equipo',
         respuesta: 'Elige una línea de TFG SocialFECEM o pregunta a tu tutor si puedes adaptar una línea aplicada de tu grado. Acordad con una entidad social una necesidad real y colaborad con ella. Se requiere validación académica, comunicar la propuesta al equipo de SocialFECEM y tramitar la vinculación formal dentro del proyecto. Un tema social por sí solo no basta. El trabajo tiene el mismo valor académico que cualquier otro TFG. La disponibilidad de líneas y tutores debe confirmarse.',
         sugerencias: ['Elegir línea de TFG', 'Ideas de TFG', 'Convenio de TFG', 'Depósito del TFG'],
       },
@@ -778,7 +778,7 @@ export const temas = [
         respuesta: 'Tres experiencias realizadas con entidades de finalidad social son el estudio de clientes de Latido Verde para diseñar un plan de fidelización, una campaña para fomentar el voluntariado con Universitarios con la Infancia y una encuesta para Fundación DFA sobre el coste familiar de los cuidados. Son antecedentes, no ofertas vigentes. Consulta también la selección de actividades y TFG.',
       },
       {
-        id: 'trabajos', fuentes: 'tfg premios',
+        id: 'trabajos', fuentes: 'premios tfg',
         respuesta: 'La selección pública de TFG realizados con finalidad social incluye el análisis del retorno social de la inversión (SROI) de TándEM EmpléaTe Verde con ECODES en 2026, un cuadro de mando financiero para el Centro de Solidaridad de Zaragoza en 2025 y un análisis PESTEL de la comarca de Sobrarbe como entorno del Centro Scout Griébal en 2024. Son años naturales de la selección, no cursos académicos ni plazas abiertas. No dispongo del listado completo actualizado. Para conocer las líneas ofertadas consulta la oferta académica y al equipo.',
       },
       {
@@ -802,8 +802,8 @@ export const temas = [
         respuesta: 'Puedes escuchar dos episodios del pódcast con transcripción o consultar los TFG premiados, sobre el entorno del Centro Scout Griébal en Sobrarbe, las características socioeconómicas de personas con discapacidades no físicas y la relación entre consumo responsable y voluntariado.',
       },
       {
-        id: 'actualidad', fuentes: 'noticias aula',
-        respuesta: 'En Actualidad puedes leer sobre la campaña de hábitos saludables con la Asociación Española Contra el Cáncer, el canal de YouTube de SocialFECEM y la visita de la Asociación Utrillo. Son experiencias publicadas en 2026, no ofertas de plazas.',
+        id: 'actualidad', fuentes: 'equipo',
+        respuesta: 'Entre los antecedentes del proyecto están la campaña de hábitos saludables con la Asociación Española Contra el Cáncer, el canal de YouTube de SocialFECEM y la visita de la Asociación Utrillo. Son experiencias publicadas en 2026, no ofertas de plazas. No tengo una referencia externa verificada para esas noticias concretas.',
       },
       {
         id: 'fechaSinVerificar', fuentes: 'aula equipo',
@@ -877,7 +877,7 @@ export const temas = [
         respuesta: 'Para las prácticas de estudiante, UNIVERSA exige matrícula vigente y no haber solicitado el título. Aprobar la última asignatura y solicitar el título son momentos distintos. Antes de contar con una prórroga o seguir en la entidad, pide a UNIVERSA que compruebe las fechas del Anexo I, tu matrícula y tu situación. Si buscas prácticas como persona titulada, los programas y requisitos son otros.',
       },
       {
-        id: 'voluntarioTitulado', fuentes: 'oficial equipo aula',
+        id: 'voluntarioTitulado', fuentes: 'reglamento equipo aula',
         respuesta: 'No tengo verificada una bolsa de voluntariado para personas tituladas en SocialFECEM. El Aprendizaje-Servicio vincula una necesidad social con objetivos de aprendizaje y reflexión. Para proponer una colaboración concreta, escribe a socialfecem@unizar.es indicando qué podrías aportar y si ya conoces a una entidad interesada. También puedes consultar directamente a la entidad sus opciones de voluntariado.',
       },
       {
@@ -903,7 +903,7 @@ export const temas = [
     entradas: [
       {
         pregunta: 'Somos una asociación. ¿Qué modalidades de colaboración hay?',
-        id: 'modalidadesEntidad', fuentes: 'contacto equipo',
+        id: 'modalidadesEntidad', fuentes: 'reglamento contacto equipo',
         respuesta: 'SocialFECEM prioriza entidades del tercer sector, sin ánimo de lucro o con finalidad social clara. Un TFG permite estudiar una necesidad en profundidad. Un trabajo de aula la aborda dentro de una asignatura. Las prácticas requieren tareas formativas y tutoría en la entidad. También se puede combinar TFG y prácticas. El equipo valora el encaje de la propuesta. Las prácticas se tramitan con UNIVERSA.',
       },
       {
@@ -967,7 +967,7 @@ export const temas = [
         respuesta: 'Una vez validada la oferta por UNIVERSA, la entidad decide a qué candidaturas entrevista y selecciona al estudiante. Después hay que completar la documentación de la práctica antes de la incorporación.',
       },
       {
-        id: 'entidades', fuentes: 'contacto equipo',
+        id: 'entidades', fuentes: 'reglamento contacto equipo',
         respuesta: 'SocialFECEM colabora prioritariamente con entidades del tercer sector, sin ánimo de lucro o con una finalidad social clara. Pueden plantear una necesidad para un TFG, una actividad de aula o prácticas. Para TFG y aula, envía al equipo el objetivo y el resultado esperado. Para prácticas, contacta primero con UNIVERSA. El equipo valora la necesidad social y el aprendizaje previsto. No dispongo de un catálogo actualizado de entidades con plazas.',
       },
       {
@@ -994,12 +994,12 @@ export const temas = [
       },
       {
         pregunta: '¿Puedo tutelar un TFG sin pertenecer al grupo?',
-        id: 'colaboracionDocente', fuentes: 'contacto equipo',
+        id: 'colaboracionDocente', fuentes: 'reglamento contacto equipo',
         respuesta: 'No es necesario pertenecer al grupo estable para tutelar un TFG, supervisar prácticas o colaborar puntualmente en una asignatura. Acuerde con la entidad una necesidad real y comunique la vinculación al equipo de SocialFECEM. En prácticas, la formalización corresponde a UNIVERSA.',
       },
       {
         pregunta: 'Soy docente. ¿Cómo oferto una línea de TFG?',
-        id: 'ofertarLinea', fuentes: 'contacto equipo',
+        id: 'ofertarLinea', fuentes: 'tfgCurso reglamento contacto equipo',
         respuesta: 'Como docente, contacte con la entidad social para concretar la necesidad real, los objetivos formativos y el resultado esperado. En una línea de TFG se recomienda incluir SocialFECEM en el título y en la descripción. Indique el tipo de trabajo y si la entidad la elige el docente o el estudiante. Si la propone el estudiante, compruebe con la entidad que el trabajo responde a una necesidad real. Identifique la propuesta y comuníquela al equipo de coordinación. La tutoría y la evaluación corresponden al profesorado.',
       },
       {
@@ -1019,7 +1019,7 @@ export const temas = [
       },
       {
         pregunta: '¿Quién elige la entidad cuando un docente propone una línea de TFG?',
-        id: 'tutorPropuesta', fuentes: 'contacto equipo',
+        id: 'tutorPropuesta', fuentes: 'reglamento contacto equipo',
         respuesta: 'Si el docente elige la entidad para el TFG, contacte con ella y concrete la necesidad y los objetivos. Si la propone el estudiante, compruebe que la necesidad es real y preséntese a la entidad. Consulte con coordinación si ya hay un contacto previo y comunique la colaboración para vincular el trabajo formalmente a SocialFECEM.',
       },
       {
@@ -1089,7 +1089,7 @@ export const temas = [
         sugerencias: ['Asignaturas de MIM', 'Asignaturas de ADE', '¿Cómo plantear un proyecto de aula?'],
       },
       {
-        id: 'contactoPrevio', fuentes: 'contacto equipo',
+        id: 'contactoPrevio', fuentes: 'reglamento contacto equipo',
         respuesta: 'Antes del primer contacto, consulte con el equipo de coordinación de SocialFECEM si ya hay una relación con la entidad. Si no existe, preséntese, explique la propuesta, contraste la necesidad real y acuerde una persona de referencia. Para una práctica, el trámite formal corresponde a UNIVERSA.',
       },
       {

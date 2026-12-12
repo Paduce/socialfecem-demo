@@ -588,7 +588,7 @@ function decidir(c, seleccionar) {
 }
 
 // Compone respuestas cuando se piden dos datos de áreas distintas. Preserva la fuente
-// y los dos enlaces institucionales cuando uno de los puntos es el contacto del proyecto.
+// y el contacto institucional cuando uno de los puntos es el contacto del proyecto.
 export function responder(question, history, seleccionar) {
   const c = contexto(question, history)
   const { q } = c
@@ -607,9 +607,9 @@ export function responder(question, history, seleccionar) {
     /practica|oferta|sigma|tfg|universa/.test(q) &&
     !/profesor|docente/.test(q)
   ) {
-    main.refs = [...main.refs.slice(0, 2), 'oficial', 'equipo']
+    main.refs = [...main.refs.slice(0, 2), 'reglamento', 'equipo']
     main.answer +=
-      '\n\nLa web de SocialFECEM es https://socialfecem.unizar.es/ y el correo es socialfecem@unizar.es.'
+      '\n\nEl correo de SocialFECEM es socialfecem@unizar.es.'
   }
   return main
 }
