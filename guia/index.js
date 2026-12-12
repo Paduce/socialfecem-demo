@@ -17,7 +17,7 @@ import {
   requisitosYOfertas,
 } from './rutas-practicas.js'
 
-function ficha(entry) {
+export function ficha(entry) {
   if (entry === 'ofertaConCoste') {
     const oferta = ficha('definirOferta')
     const coste = ficha('gastos')

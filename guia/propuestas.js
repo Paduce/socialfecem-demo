@@ -142,8 +142,8 @@ export const propuestas = [
   },
 ]
 
-export function borrador(q, contexto) {
-  const perfil = propuestas.find((p) => p.tema.test(q)) || propuestas.find((p) => p.tema.test(contexto))
+export function borrador(q, contexto, ejemplo) {
+  const perfil = ejemplo || propuestas.find((p) => p.tema.test(q)) || propuestas.find((p) => p.tema.test(contexto))
   if (!perfil)
     return [
       'entidades contacto',
@@ -178,8 +178,8 @@ export function borrador(q, contexto) {
   ]
 }
 
-export function idea(q) {
-  const p = propuestas.find((t) => t.tema.test(q))
+export function idea(q, ejemplo) {
+  const p = ejemplo || propuestas.find((t) => t.tema.test(q))
   if (!p)
     return [
       'ideas tfg equipo',

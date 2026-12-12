@@ -59,7 +59,7 @@ function isSensitive(value) {
     )
   return externalData.test(filtered)
 }
-function result(answer, refs = [], local = false) {
+function result(answer, refs = [], local = false, maxLinks = local ? 4 : 2) {
   const destinations = new Set(refs)
   if (
     destinations.has('equipo') ||
@@ -74,7 +74,7 @@ function result(answer, refs = [], local = false) {
   const keys =
     destinations.has('equipo') && valid.length > 4
       ? [...valid.filter((k) => !['oficial', 'equipo'].includes(k)).slice(0, 2), 'oficial', 'equipo']
-      : valid.slice(0, local || destinations.has('oficial') ? 4 : 2)
+      : valid.slice(0, destinations.has('oficial') ? 4 : maxLinks)
   const links = keys.map((k) => {
     const [label, url] = sources[k]
     return { label, url }

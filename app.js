@@ -185,12 +185,19 @@ function bubble(text, user = false) {
   messages.append(div)
   return div
 }
+const grados = {
+  MIM: 'Marketing e Investigación de Mercados',
+  FICO: 'Finanzas y Contabilidad',
+  ADE: 'Administración y Dirección de Empresas',
+  DADE: 'Derecho y ADE',
+}
 function suggestions(items) {
   const div = document.createElement('div')
   div.className = 'suggestions'
   for (const label of items) {
     const button = document.createElement('button')
-    button.textContent = label
+    button.textContent =
+      !document.body.dataset.static && Object.hasOwn(grados, label) ? label + ' · ' + grados[label] : label
     button.onclick = () => send(label)
     div.append(button)
   }
@@ -228,12 +235,12 @@ if (document.body.dataset.static) {
         explore.hidden = true
       })
   }
-  const openGuide = () => {
-    if (location.hash === '#guia' && assistant.hidden) toggleChat(true, false)
-  }
-  window.addEventListener('hashchange', openGuide)
-  openGuide()
 }
+const openGuide = () => {
+  if (location.hash === '#guia' && assistant.hidden) toggleChat(true, false)
+}
+window.addEventListener('hashchange', openGuide)
+openGuide()
 input.oninput = () => {
   input.style.height = 'auto'
   input.style.height = input.scrollHeight + 'px'
@@ -281,9 +288,9 @@ async function send(question, newTopic = false) {
     const body = document.createTextNode(data.answer)
     answer.replaceChildren(body)
     if (data.private) user.textContent = 'Mensaje omitido por privacidad'
-    if (data.local && response) {
+    if (response && typeof data.local === 'boolean') {
       const note = document.createElement('small')
-      note.textContent = 'Respuesta de la guía local'
+      note.textContent = data.local ? 'Respuesta de la guía local' : 'Luna · Guía de SocialFECEM'
       answer.prepend(note)
     }
     if (data.notice) {
@@ -320,7 +327,7 @@ async function send(question, newTopic = false) {
     for (const link of data.links || []) {
       if (rendered.has(link.url)) continue
       const a = linkNode(link)
-      a.textContent = link.label + ' ↗'
+      a.textContent = link.label + '\u00a0↗'
       answer.append(a)
     }
     if ((!response || response.ok) && !data.private)
