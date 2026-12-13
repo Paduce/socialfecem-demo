@@ -40,6 +40,8 @@ const periodo =
 const esPasado =
   /\b(?:hice|hizo|hicimos|fui|era|fue|fueron|fuiste|defendi|defendimos|defendio|entregue|deposite|presente|acab[eoa]|termine|empece|realice|realizamos|tuve|estuve|estaba|me matricule|se cerro|me inscribi|se hizo|me apunte|me quede|ya (?:he|ha|han)|he (?:terminado|hecho|realizado|defendido|acabado))\b/
 const relativo = /\b(?:proxim[oa]|siguiente|que viene|que entra)\b/
+const esPlan =
+  /\b(?:quiero|me gustaria|planeo|voy a|tengo previsto|podre|podria|puedo (?:hacer|empezar|seguir|continuar|defender|depositar|matricularme)|se (?:cierran|entregan|abren|celebran))\b/
 const atras = /\b(?:pasado|anterior|ultimo|que paso)\b/
 const estilo = (q) =>
   normalize(q).replaceAll('setiembre', 'septiembre').replace(/[–—]/g, '-').replace(/\s+/g, ' ')
@@ -101,9 +103,12 @@ function mesDeReferencia(q, coincidencia, hoy, marco, sentido) {
       (despues.match(/^ (?:pasado|que paso|que viene|siguiente|anterior|proximo)/)?.[0] || '')
     const anterior = atras.test(modificador)
     const futuro = relativo.test(modificador)
+    // La intención del intérprete solo desempata si la propia frase no deja
+    // claro el sentido. Una pregunta por actas futuras puede contener «este
+    // verano» en diciembre, igual que una consulta por prácticas ya realizadas.
+    const contexto = antes + ' ' + despues
     const pasado =
-      anterior ||
-      (!futuro && (sentido === 'pasado' || (sentido !== 'futuro' && esPasado.test(antes + ' ' + despues))))
+      anterior || (!futuro && (esPasado.test(contexto) || (!esPlan.test(contexto) && sentido === 'pasado')))
     // «En septiembre» durante septiembre alude al mes en curso, aunque un plazo haya cerrado.
     const primero = verano ? 6 : mes
     ano =
@@ -118,7 +123,7 @@ function mesDeReferencia(q, coincidencia, hoy, marco, sentido) {
   return desplazar(fecha).mes === mes ? fecha : { ...fecha, tipo: 'invalida' }
 }
 
-function diasRelativos(q, hoy) {
+export function diasRelativos(q, hoy) {
   const fechas = []
   const sinHoras = q.replace(
     /\b(?:por la|de la|a la|en la|turno de|horario de) manana\b|\bmanana y tarde\b/g,

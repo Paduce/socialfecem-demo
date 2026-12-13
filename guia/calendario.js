@@ -4,6 +4,7 @@ import {
   compararPeriodos,
   curso,
   desplazar,
+  diasRelativos,
   inicioCurso,
   meses,
   resolverFechas,
@@ -507,6 +508,9 @@ export function agendaConsulta(pregunta, hoy, previa, interpretacion) {
   )
   return {
     fechas: validas,
+    diasRelativos: diasRelativos(q, hoy)
+      .filter((f) => f.tipo === 'dia' && clave(f) !== clave(hoy))
+      .map(textoFecha),
     etiquetas,
     documentos: [contexto, ...docs],
     memoria,
