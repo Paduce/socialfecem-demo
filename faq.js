@@ -1,3 +1,5 @@
+import { fechaMadrid } from './guia/fechas.js'
+import { calendarioLocal } from './guia/calendario.js'
 import { fichas } from './guia/contenido.js'
 import { responder } from './guia/index.js'
 import { webProyecto, sources, topics } from './knowledge.js'
@@ -311,8 +313,10 @@ export function selectTopic(question, history = []) {
   return topics.find(([, regex]) => regex.test(q))
 }
 
-function fallback(question, history = []) {
+function fallback(question, history = [], hoy, agenda) {
   const { answer, refs, key, suggestions, origenes } = responder(question, history, selectTopic)
+  const calendario = hoy && calendarioLocal(key, question, history, hoy, agenda)
+  if (calendario) return result(calendario.answer, calendario.refs, true, 4, question)
   const text = repeated(question, history) ? summaryReply(question, answer, key) : answer
   return {
     ...result(text, refs, true, 4, question),
@@ -392,7 +396,7 @@ export function preflight({ question, history = [] }) {
     return { answer, suggestions }
   }
 }
-export function localChat({ question, history = [] }) {
+export function localChat({ question, history = [] }, hoy = fechaMadrid(), agenda) {
   const direct = preflight({ question, history })
   if (direct?.suggestions && history.length && declaredProfile(question)) {
     // Resuelve la aclaración de perfil de la última consulta, sin arrastrar el perfil anterior.
@@ -403,6 +407,7 @@ export function localChat({ question, history = [] }) {
         return fallback(perfil + ', ¿dónde consulto el cuestionario de prácticas?', [])
     }
   }
-  return direct ?? fallback(question, history)
+  if (direct) return direct
+  return fallback(question, history, hoy, agenda)
 }
 export { result, isSensitive, fallback }

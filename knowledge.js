@@ -10,6 +10,12 @@ const guiaDocente = (codigo, grado) => [
 // Dirección que se facilita solo al solicitarla. Queda fuera del catálogo de evidencia.
 export const webProyecto = 'https://socialfecem.unizar.es/'
 export const sources = {
+  calendarioUZ: ['Calendarios académicos por centro · UNIZAR', 'https://academico.unizar.es/calendario-academico/calendario'],
+  matriculaUZ: ['Fechas de matrícula de grado y máster · UNIZAR', 'https://academico.unizar.es/grado-y-master/matricula/fechas-de-matricula'],
+  acuerdo2627: ['Calendario académico 2026-27 · UNIZAR (PDF)', 'https://academico.unizar.es/sites/academico/files/archivos/ficheros/vgacad/acuerdo_calendario_26-27.pdf'],
+  centro2627: ['Economía y Empresa · Modelo sucesivo 2026-27 (PDF)', 'https://academico.unizar.es/sites/academico/files/archivos/ficheros/vgacad/fecem.pdf'],
+  acuerdo2526: ['Calendario académico 2025-26 · UNIZAR (PDF)', 'https://secregen.unizar.es/sites/secregen/files/2025-01/8.1%20Acuerdo%20calendario%20academico%202025_2026.pdf'],
+  tfg2526: ['Grado · Elección, depósito y defensa 2025-26', 'https://fecem.unizar.es/informacion-academica/trabajo-fin-de-grado-2025-2026'],
   gestionPracticas: [
     'Gastos de gestión y matrícula · UNIVERSA',
     'https://universa.unizar.es/estudiantes/tengo-candidato',
