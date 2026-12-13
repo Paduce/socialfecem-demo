@@ -50,7 +50,12 @@ const previas = (q, i, n = 48) =>
     .split(/[.,;?!]/)
     .at(-1)
 
-function periodosEscolares(q, hoy, previo) {
+function cursoAnteriormenteMencionado(previo, cierreTFG) {
+  if (previo.tipo === 'verano' || (cierreTFG && previo.mes === 9)) return previo.ano - 1
+  return previo.mes ? inicioCurso(previo) : previo.ano
+}
+
+function periodosEscolares(q, hoy, previo, cierreTFG) {
   const resultado = []
   for (const [, inicio, fin] of q.matchAll(/\b(20\d\d)\s*[-/]\s*((?:20)?\d\d)\b/g)) {
     if (Number(fin) === Number(inicio) + 1 || fin === String(Number(inicio) + 1).slice(2))
@@ -73,8 +78,8 @@ function periodosEscolares(q, hoy, previo) {
     const base = tipo === 'curso' ? inicioCurso(hoy) : hoy.ano
     const ano =
       palabra === 'ese'
-        ? tipo === 'curso' && previo.mes
-          ? inicioCurso(previo)
+        ? tipo === 'curso'
+          ? cursoAnteriormenteMencionado(previo, cierreTFG)
           : previo.ano
         : base + (relativo.test(palabra) ? 1 : atras.test(palabra) ? -1 : 0)
     resultado.push({ tipo, ano })
@@ -143,12 +148,12 @@ function diasRelativos(q, hoy) {
 
 // El modelo solo ayuda a distinguir intención retrospectiva, planificación y continuidad.
 // Ni sus reformulaciones ni las respuestas antiguas fijan números, años o plazos.
-export function resolverFechas(pregunta, hoy, { previo, sentido, continuar = false } = {}) {
+export function resolverFechas(pregunta, hoy, { previo, sentido, continuar = false, cierreTFG = false } = {}) {
   const q = estilo(pregunta).replace(
     new RegExp('\\b(\\d{1,2}) al (\\d{1,2}) de (' + meses.join('|') + ')(?: de (20\\d\\d))?\\b', 'g'),
     (_, a, b, m, y) => [a, b].map((d) => d + ' de ' + m + (y ? ' de ' + y : '')).join(' a '),
   )
-  const marcos = periodosEscolares(q, hoy, previo)
+  const marcos = periodosEscolares(q, hoy, previo, cierreTFG)
   const marcas = [...q.matchAll(mesOEstacion)]
   const fechas = marcas.map((m, i) => {
     // Un cambio de frase puede introducir un trámite con un periodo distinto.
@@ -157,7 +162,7 @@ export function resolverFechas(pregunta, hoy, { previo, sentido, continuar = fal
     // Separa preguntas coordinadas, manteniendo juntas las listas «julio y agosto».
     const conjuncion = new RegExp(' (?:y|o|pero) (?!(' + meses.join('|') + ')\\b)')
     const frase = antes.split(conjuncion).at(-1) + m[0] + despues.split(conjuncion)[0]
-    const locales = periodosEscolares(frase, hoy, previo)
+    const locales = periodosEscolares(frase, hoy, previo, cierreTFG)
     const marco = locales.length === 1 ? locales[0] : undefined
     const acotado = marco && !/(?:este|proximo|pasado|anterior) $/.test(antes)
     const comparte =
@@ -176,7 +181,8 @@ export function resolverFechas(pregunta, hoy, { previo, sentido, continuar = fal
       m[2] === 'septiembre' &&
       !m[3] &&
       /\b(?:defen\w+|defiendo|convocatoria)\b/.test(frase) &&
-      /\b(?:tfg|trabajo fin de grado)\b/.test(frase) &&
+      (/\b(?:tfg|trabajo (?:de )?fin de grado)\b/.test(frase) ||
+        (continuar && /defen|defiendo/.test(frase))) &&
       !/\b(?:inicio|empieza|empiezo|principio)\b/.test(frase)
     )
       return { tipo: 'mes', ano: marco.ano + 1, mes: 9 }

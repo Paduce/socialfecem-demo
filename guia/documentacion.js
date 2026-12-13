@@ -282,7 +282,7 @@ export const materiales = [
     origen: 'Orientación a estudiantes y entidades · modalidades y verano',
     fuentes: 'normativa facultad estudiantes',
     texto:
-      'Las orientaciones del proyecto citan como casos frecuentes las prácticas curriculares de 4.º, en el primer o segundo semestre o en verano, con una referencia al 31 de agosto. Se dan ejemplos de 200 horas presenciales en MIM y 240 en otros grados. No son una obligación ni una fecha límite universal. La equivalencia depende de los créditos de cada asignatura y hay otras cargas. Hay que comprobar plan, matrícula, plazo de evaluación, calendario aplicable y autorización para el periodo extraordinario de verano. La edad o estar en segundo curso no decide por sí solo la elegibilidad.',
+      'Las orientaciones del proyecto citan como casos frecuentes las prácticas curriculares de 4.º, en el primer o segundo semestre o en verano, con una referencia al 31 de agosto. Se dan ejemplos de 200 horas presenciales en MIM y 240 en otros grados. No son una obligación ni una fecha límite universal. La equivalencia depende de los créditos de cada asignatura y hay otras cargas. Hay que comprobar plan, matrícula, plazo de evaluación, calendario aplicable y autorización del plazo extraordinario de evaluación en verano. La edad o estar en segundo curso no decide por sí solo la elegibilidad.',
   },
   {
     id: 'trayectoria',

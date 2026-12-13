@@ -195,7 +195,7 @@ export const temas = [
       {
         pregunta: '¿Puedo hacer prácticas en verano?',
         id: 'verano', fuentes: 'proceso normativa estudiantes',
-        respuesta: 'Puedes hacer prácticas en verano. Para las curriculares, la Facultad contempla de septiembre a agosto dentro del curso de matrícula. Coordina el final con tu tutor y revisa el plazo de evaluación. El artículo 13 condiciona el periodo extraordinario de verano a la autorización de la Universidad y a haber terminado antes de acabar el curso. Para otras modalidades, confirma las fechas con UNIVERSA.',
+        respuesta: 'Puedes hacer prácticas en verano. Para las curriculares, la Facultad contempla de septiembre a agosto dentro del curso de matrícula. Coordina el final con tu tutor y revisa el plazo de evaluación. Según el artículo 13, la Universidad puede autorizar un plazo extraordinario de evaluación para las prácticas de verano terminadas antes del cierre del curso. Para otras modalidades, confirma las fechas con UNIVERSA.',
       },
       {
         pregunta: '¿Son remuneradas las prácticas?',

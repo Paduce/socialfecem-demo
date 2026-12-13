@@ -350,12 +350,13 @@ export function agendaConsulta(pregunta, hoy, previa, interpretacion) {
   const continuar =
     !!previa &&
     (interpretacion
-      ? interpretacion.contexto === 'seguimiento'
+      ? interpretacion.contexto === 'seguimiento' || /\bese (?:curso|ano|septiembre|verano)\b/.test(q)
       : /^(?:¿?y |¿?entonces|¿?cuando |¿?hasta |¿?sigo |¿?todavia|perdon|rectifico|queria decir|¿?para (?:esa|ese)|¿?en |¿?me referia)|\b(?:ese|esa|entonces|depositarlo|defenderlo)\b/.test(
           q,
         ))
   const fechas = resolverFechas(pregunta, hoy, {
     previo: previa?.periodo,
+    cierreTFG: continuar && previa.tramites.some((t) => t === 'defensaTFG' || t === 'honorTFG'),
     continuar,
     sentido: interpretacion?.sentido,
   })
@@ -365,8 +366,8 @@ export function agendaConsulta(pregunta, hoy, previa, interpretacion) {
   )
     return
   const temas = interpretacion?.tramites?.length
-    ? interpretacion.tramites
-    : temasExpresos(q, continuar && previa.tramites)
+    ? [...interpretacion.tramites]
+    : [...temasExpresos(q, continuar && previa.tramites)]
   if (/periodo no lectivo|vacaciones de verano/.test(q) && !temas.includes('curso')) temas.push('curso')
   const preguntaPlazo =
     /\b(?:a tiempo|ya puedo|todavia|sigue abiert\w*|cuando puedo|proxim[oa] (?:plazo|convocatoria|ventana)|ahora|aun puedo|segundo semestre|me da tiempo)\b/.test(
@@ -443,7 +444,31 @@ export function agendaConsulta(pregunta, hoy, previa, interpretacion) {
   if (temas.includes('ofertas')) for (const f of calendario) if (f.mes) agregar(ofertas(f))
   const principal = foco.find((f) => f.mes === 9 && temas.includes('defensaTFG')) ?? foco.at(-1)
   const memoria = principal && { periodo: principal, tramites: temas }
-  const orden = continuar && principal && compararPeriodos(principal, previa.periodo)
+  const septiembreFinal =
+    principal?.mes === 9 &&
+    marcos.some((m) => m.ano === principal.ano - 1) &&
+    temas.includes('defensaTFG') &&
+    !calendarios[principal.ano - 1]
+  // La convocatoria de septiembre al inicio del curso consultado puede estar
+  // publicada bajo el curso anterior, aunque falte el calendario del nuevo.
+  if (septiembreFinal) {
+    const anterior = principal.ano - 2
+    const c = calendarios[anterior]
+    if (c?.convocatorias.some(([, defensa]) => defensa.some((d) => dia(d).mes === 9)))
+      agregar(
+        documento(
+          'septiembreInicio' + (anterior + 1),
+          'FECEM · convocatoria del curso anterior',
+          'La defensa de TFG publicada para septiembre de ' +
+            (anterior + 1) +
+            ' corresponde al curso ' +
+            curso(anterior) +
+            '. Esa convocatoria no acredita las fechas del curso siguiente.',
+          c.tfg,
+        ),
+      )
+  }
+  const orden = !septiembreFinal && continuar && principal && compararPeriodos(principal, previa.periodo)
   const comparacion =
     orden &&
     textoFecha(principal) +
@@ -465,12 +490,29 @@ export function agendaConsulta(pregunta, hoy, previa, interpretacion) {
       '. Referencias interpretadas para esta pregunta: ' +
       mostrar +
       '. Son referencias de tiempo, no plazos oficiales.' +
+      (septiembreFinal
+        ? ' Si se refiere a septiembre al cierre del curso ' +
+          curso(principal.ano - 1) +
+          ', el mes sería septiembre de ' +
+          principal.ano +
+          '. Al comienzo de ese curso sería septiembre de ' +
+          (principal.ano - 1) +
+          '. Son dos interpretaciones. No hay convocatoria de cierre verificada.'
+        : '') +
       (comparacion ? ' ' + comparacion : '') +
       (inicioTardio
         ? ' Si se mantiene el depósito o la defensa anterior, ese inicio llegaría tarde. Verifica si se pretende cambiar de convocatoria.'
         : ''),
   )
-  return { etiquetas, documentos: [contexto, ...docs], memoria, temas, comparacion, inicioTardio }
+  return {
+    etiquetas,
+    documentos: [contexto, ...docs],
+    memoria,
+    temas,
+    comparacion,
+    inicioTardio,
+    septiembreFinal,
+  }
 }
 
 // Para la guía sin conexión y los clientes anteriores a la ventana firmada.
@@ -546,6 +588,22 @@ export function calendarioLocal(key, question, history, hoy, anterior) {
       answer: 'Hay varios plazos para esos periodos. ¿Qué trámite y curso quieres comprobar primero?',
       refs: ['calendarioUZ'],
     }
+  if (agenda.septiembreFinal) {
+    const ano = agenda.memoria.periodo.ano
+    const anterior = docs.find((d) => d.id.startsWith('septiembreInicio'))
+    return {
+      answer:
+        'El curso ' +
+        curso(ano - 1) +
+        ' empieza, como orientación, en septiembre de ' +
+        (ano - 1) +
+        '. Si preguntas por una posible defensa al cierre de ese curso, te referirías a septiembre de ' +
+        ano +
+        '. No tengo verificada la convocatoria de cierre ni sus fechas de depósito y defensa.' +
+        (anterior ? ' ' + anterior.texto : ''),
+      refs: ['tfgCentro', ...(anterior?.refs || []), 'calendarioUZ'],
+    }
+  }
   const prefijo = etiquetas.every((e) => respuesta.toLowerCase().includes(e))
     ? ''
     : 'Interpreto que preguntas por ' + texto + '.\n\n'
