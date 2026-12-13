@@ -1,32 +1,37 @@
 import { fichas } from './contenido.js'
-import { coincidencias, casos, porId, fuenteFila, procedencia } from './documentacion.js'
+import { coincidencias, casos, porId } from './documentacion.js'
 import { asignaturasCitadas, textoFolleto } from './folleto.js'
-import { defensas } from './ejemplos.js'
+import { obras } from './zaguan.js'
+import { defensaPorId } from './ejemplos.js'
 
-// La alternativa estática conserva el contenido y la procedencia. Las consultas de
+// La alternativa estática conserva el contenido publicable. Las consultas de
 // admisión, trámites y filtros precisos de TFG siguen en sus rutas especializadas.
 const gestion =
   /vacante|disponib|abiert[ao]|busc(?:an|o) (?:plaza|una? |practic|oferta|alumn|estudiant|voluntar)|convocatoria|plazas?|solicitar|admiten|acogen|quiero (?:hacer|colaborar|proponer)|me gustaria|inscrib|puedo (?:hacer|realizar|participar|pedir)|oferta|matricul|firmar|borrador|autocandidatura|ideas? (?:para|de)/
 const analisis =
   /realizaron|asegurar|demuestra|recaud|exactamente|relacion|fuentes secundarias|analiz|estudiaron|metodo|midio|mide|midieron|logr|consigu|alcanz|aument|resultado|efecto|material|propuesta|impacto|prueba|confirm|demostr|evidencia|realmente|eran|mism[oa]|que hicieron|quienes|cuant[oa]s|probar|encuest|respondieron|porcentaje|objetiv|informe|cifras|datos|video|actividad web|redes|presentaron|ejecut|ahorr|mejor|equipo|como se hizo|hubo|incluyo|acredita|distinguir|justifica|diferenc|corresponde|modalidad|indicador|campana|%/
 function fichaPublica(id) {
-  if (id.startsWith('defensa-')) {
-    const fila = Number(id.slice(8))
-    const [year, grado, , tema, ref] = defensas[fila - 2]
+  if (defensaPorId.has(id)) {
+    const [year, grado, , tema, ref] = defensaPorId.get(id)
     return {
-      texto: 'TFG defendido en ' + year + ' (' + grado + '), ' + tema + '.',
-      fuentes: ref || 'equipo',
-      origen: 'Registro de TFG defendidos · ' + grado + ' ' + year + ' · fila ' + fila,
+      texto:
+        'TFG defendido en ' +
+        year +
+        ' (' +
+        grado +
+        '). ' +
+        (ref ? '«' + obras[ref].titulo + '».' : 'El tema fue ' + tema + '.'),
+      fuentes: ref || '',
     }
   }
   const original = fichas[id]
-  if (original) return { texto: original.respuesta, fuentes: original.fuentes, origen: procedencia[id] }
+  if (original) return { texto: original.respuesta, fuentes: original.fuentes }
   const c = casos.get(id)
   if (c)
     return {
       texto: c.texto,
-      fuentes: [4, 5, 6, 7, 10, 13, 14].includes(c.caso) ? 'aula equipo' : 'equipo',
-      origen: fuenteFila(c),
+      sinFecha: true,
+      fuentes: '',
     }
   return porId.get(id)
 }
@@ -34,8 +39,12 @@ function combinar(ids, adicional = '') {
   if (ids.length === 1 && fichas[ids[0]] && !adicional) return ids[0]
   const docs = [...new Set(ids)].map(fichaPublica)
   const refs = [...new Set(docs.flatMap((d) => d.fuentes.split(' ')))]
-  const origenes = [...new Set(docs.map((d) => d.origen).filter(Boolean))]
-  return [refs.join(' '), docs.map((d) => d.texto).join('\n\n') + adicional, undefined, origenes]
+  return [
+    refs.join(' '),
+    docs.map((d) => d.texto).join('\n\n') + adicional,
+    undefined,
+    docs.every((d) => d.sinFecha),
+  ]
 }
 export function consultaDocumental({ q, last, follow, tfg, entidad, docente }) {
   if (
@@ -66,7 +75,7 @@ export function consultaDocumental({ q, last, follow, tfg, entidad, docente }) {
   if (contiene('folletoGrados')) {
     const filas = asignaturasCitadas(q)
     const fuente = porId.get('folletoGrados')
-    if (filas.length >= 2) return [fuente.fuentes, textoFolleto(filas), undefined, [fuente.origen]]
+    if (filas.length >= 2) return [fuente.fuentes, textoFolleto(filas)]
   }
   if (contiene('ejemplosOferta')) return combinar(['ejemplosOferta', 'revisionOferta'])
   if (gestion.test(q) && !/folleto|indicador|tabla de colaboraciones/.test(q)) return
@@ -96,7 +105,7 @@ export function consultaDocumental({ q, last, follow, tfg, entidad, docente }) {
       'Cada registro cuenta participantes en una actividad. No se puede saber cuántas personas distintas intervinieron ni si se repitieron entre grupos.\n' +
         detalle.join('\n'),
       undefined,
-      registros.map(fuenteFila),
+      true,
     ]
   }
   if (contiene('indicadores') && /\bcc ?4\b|decan/.test(q)) return combinar(['indicadores', 'reuniones'])
@@ -106,7 +115,7 @@ export function consultaDocumental({ q, last, follow, tfg, entidad, docente }) {
     return combinar(['latido', claves.find((id) => casos.has(id))])
   if (contiene('dfa') && /cuidad|familia|discapacidad|2019|2021/.test(q) && /marketing|2023|2024/.test(q))
     return combinar(
-      ['dfa', 'defensa-17', 'defensa-6'],
+      ['dfa', 'registro10', 'publicado5'],
       ' No se indica si existe continuidad entre los dos trabajos de marketing.',
     )
   if (contiene('latido')) {
@@ -149,19 +158,19 @@ export function consultaDocumental({ q, last, follow, tfg, entidad, docente }) {
   )
     return
   const registros = []
-  if (/baby grains/.test(q)) registros.push('defensa-3')
-  if (/protectora/.test(q) && contiene('caso17')) registros.push('defensa-18')
+  if (/baby grains/.test(q)) registros.push('publicado4')
+  if (/protectora/.test(q) && contiene('caso17')) registros.push('registro11')
   if (/(?:grado|ano|fecha|cuando|defend|20\d\d|tfg|mismo trabajo|comercio justo)/.test(q)) {
     for (const id of filas) {
       const afines = casos.get(id).defensasAfines ?? []
-      for (const fila of afines) {
+      for (const defensa of afines) {
         if (
           afines.length === 1 ||
-          (fila === 7 && /recicla/.test(q)) ||
-          (fila === 11 && /comunicacion/.test(q)) ||
+          (defensa === 'registro2' && /recicla/.test(q)) ||
+          (defensa === 'registro5' && /comunicacion/.test(q)) ||
           (casos.get(id).caso === 22 && /marketing|comunicacion/.test(q))
         )
-          registros.push('defensa-' + fila)
+          registros.push(defensa)
       }
     }
   }

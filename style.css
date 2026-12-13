@@ -813,6 +813,8 @@ iframe {
 .msg .contact-inline {
   display: inline;
   font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
 }
 .msg small:not(:first-child) {
   margin: 10px 0 0;

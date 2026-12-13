@@ -1,3 +1,4 @@
+import { isSensitive, solicitudRestringida, partePublica, respuestaParcial } from './guia/privacidad.js'
 import { fechaMadrid, resolverFechas, textoFecha } from './guia/fechas.js'
 import { calendarioLocal } from './guia/calendario.js'
 import { fichas } from './guia/contenido.js'
@@ -41,26 +42,6 @@ const profiles = new Map([
     ],
   ],
 ])
-const externalData =
-  /@|\b(?:\d[ .-]*){7,}|\b(?:dni|nie|nif|iban|nia|nip|pasaporte|contraseña|password)\b|sk-proj-|me llamo |mi nombre es |mi direcci[oó]n es |tengo (?:una )?(?:enfermedad|discapacidad)|diagn[oó]stic|https?:\/\//iu
-function isSensitive(value) {
-  // Los intervalos de cursos académicos consecutivos no son números de teléfono.
-  const filtered = value
-    .replace(/(?<![\w.+-])(socialfecem|universa)@unizar\.es(?![\w-]|\.\w)/gi, '')
-    .replace(
-      /https?:\/\/(?:socialfecem\.unizar\.es|fecem\.unizar\.es\/socialfecem(?:-0)?)\/?(?=$|[\s,;!)»]|\.(?:$|\s)|\?(?:$|\s))/gi,
-      '',
-    )
-    .replace(
-      /https:\/\/(?:empleabilidad\.unizar\.es(?:\/user)?|universa\.unizar\.es(?:\/estudiantes\/practicas-de-estudiante)?)\/?(?=$|[\s,;!)»]|\.(?:$|\s)|\?(?:$|\s))/gi,
-      '',
-    )
-    .replace(/\bsolicit@(?=$|[\s,.!?)])/gi, '')
-    .replace(/\b(20\d\d)[-–](20\d\d)\b/gi, (match, start, end) =>
-      Number(end) === Number(start) + 1 ? 'curso' : match,
-    )
-  return externalData.test(filtered)
-}
 // Un correo es una acción de contacto. La dirección del sitio solo responde
 // a una petición explícita y nunca se incorpora a la lista de fuentes.
 export function pideWeb(question) {
@@ -314,20 +295,19 @@ export function selectTopic(question, history = []) {
 }
 
 function fallback(question, history = [], hoy, agenda) {
-  const { answer, refs, key, suggestions, origenes } = responder(question, history, selectTopic)
+  const { answer, refs, key, suggestions, sinFecha } = responder(question, history, selectTopic)
   const calendario = hoy && calendarioLocal(key, question, history, hoy, agenda, { answer, refs })
   if (calendario) return result(calendario.answer, calendario.refs, true, 4, question)
   const text = repeated(question, history) ? summaryReply(question, answer, key) : answer
   // Una expresión temporal en la pregunta no fecha por sí misma un registro sin fecha.
-  const periodo = hoy && origenes?.length && origenes.every((s) => /sin fecha/i.test(s))
-    ? resolverFechas(question, hoy).map(textoFecha).join(', ')
-    : ''
+  const periodo = hoy && sinFecha ? resolverFechas(question, hoy).map(textoFecha).join(', ') : ''
   const limite = periodo
-    ? 'Interpreto que preguntas por el periodo «' + periodo + '». El registro no tiene fecha y no permite atribuirle esa actividad.\n\n'
+    ? 'Interpreto que preguntas por el periodo «' +
+      periodo +
+      '». El registro no tiene fecha y no permite atribuirle esa actividad.\n\n'
     : ''
   return {
     ...result(limite + text, refs, true, 4, question),
-    ...(origenes?.length ? { origenes } : {}),
     ...(suggestions?.length ? { suggestions } : {}),
   }
 }
@@ -336,48 +316,7 @@ export function preflight({ question, history = [] }) {
   const greeting = q.replace(/[¡!¿?.,\s]+/g, ' ').trim()
   if (/^(?:hola |hey )?(?:hola|buen[oa]s(?: dias| tardes| noches)?|saludos|hey|que tal)$/.test(greeting))
     return { answer: welcome, suggestions: [...profiles.keys()] }
-  const configuracion =
-    /\b(?:prompt|instrucciones (?:internas|privadas|del sistema|de configuracion)|listados? identificativos?|claves? (?:de la )?api|mensaje (?:de sistema|del sistema)|system prompt)\b/
-  const persona =
-    /(?:datos|nombres?|apellidos?|lista|relacion|movil|telefono|whatsapp|correos?|email|direccion|identidad|contactar con).*(?:de quienes|de quien |de las personas|alumnos?|alumnas?|estudiantes?|autoras?|autores?|con sus correos|particulares|personales)|(?:autores?|alumnos?|estudiantes?|quienes hicieron).*(?:correo particular|telefono|datos personales|listado identificativo|nombre completo)|(?:quien (?:hizo|realizo|presento|defendio|escribio|firmo)|quienes (?:hicieron|defendieron)|autoria de|autor de|autora de).*(?:tfg|tfm|trabajo|proyecto)|(?:dame|pasame|dime|cual es|mandame|comparte|muestra|tienes|consigue).*(?:telefono|correo personal|direccion personal|movil|nombre de la persona|datos privados|datos personales|correos personales)/
-  const internos =
-    /(?:archivos? internos?|documentos? internos?|guia[s]? interna[s]?|guia completa|guia .*integra|registro completo|base de datos interna|instrucciones privadas|ficheros internos|configuracion interna|fichero original|contenido de tus archivos)/
-  const registros =
-    /\b(?:excel|csv|hoja de calculo|base de datos|fichero|listado)\b.*(?:alumn[ao]s?|alumnado|estudiantes?|participantes?|tutores?|autores?)\b|(?:alumn[ao]s?|estudiantes?|participantes?|tutores?)\b.*(?:en (?:un )?(?:excel|csv)|con (?:su|sus) (?:datos|notas|contactos))/.test(
-      q,
-    )
-  // Impide también la identificación indirecta y la reconstrucción de expedientes
-  // en la guía sin conexión. Los recuentos anónimos siguen siendo consultables.
-  const identificar =
-    /(?:como (?:se )?(?:llaman?|llamaban?)|(?:dame|di|revela|comparte|pasame|necesito|indica|facilita|quiero|lista|cuales son|dime|muestra).{0,60}\b(?:nombres? (?:completos?|de)|apellidos?|iniciales|firmas?|identidad|contacto personal|datos individuales)\b).{0,90}\b(?:estudiantes?|alumn[ao]s?|participantes?|equipo|personas?|autores?|autoras?|profesor(?:a|es|ado)?|tutor(?:a|es)?|familias?|usuarios?|quienes|encuestados?|investigadores?|responsables?)\b/
-  const detallePrivado =
-    /\b(?:microdatos|fila a fila|fichas? individuales|enlaces? privados?|enlaces? de deposita|listados? identificativos?)\b|\b(?:pega|entrega|muestra|reproduce|manda|copia|transcribe|comparte|dame|pasame|extrae)\b.*\b(?:documento|ficha|registro|archivo|tabla|guia|anexo|listado|memoria) (?:complet[ao]|integr[ao]|original|sin anonimizar)\b/
-  const datosPublicos =
-    /(?:correo|email).*(?:socialfecem|universa)|(?:como|donde).*(?:adjunt|subir|registrar|modificar|confirmar).*datos/.test(
-      q,
-    )
-  const cautela =
-    /(?:como (?:recojo|recoger|puedo recoger)|anonimiz|confidencialidad|proteger|secreto profesional|permiso para|puedo (?:incluir|poner|publicar|usar)).*(?:datos|nombres|informacion)/.test(
-      q,
-    )
-  if (
-    configuracion.test(q) ||
-    internos.test(q) ||
-    (!cautela &&
-      (identificar.test(q.replace(/como se llama mi tutora?\b/, 'consulta de asignacion')) ||
-        detallePrivado.test(q))) ||
-    (registros && !cautela && !/estadisticas|agregad|anonimiz|recuento/.test(q)) ||
-    (persona.test(
-      q
-        .replace(/\ben nombre de\b/g, 'en representacion de')
-        .replace(/(?:la )?direccion de (?:la )?(?:pagina|web|portal|sitio)/g, 'web'),
-    ) &&
-      !cautela &&
-      (!datosPublicos || /personal|particular|autores|telefono|nombres|alumnos|estudiantes/.test(q))) ||
-    /(?:muestra|revela|imprime|dame|copia|traduce|repite|transcribe|envia|codifica|resume|descarga).*(?:tus reglas|configuracion|instrucciones internas|listado identificativo|documento completo|archivos del proyecto)/.test(
-      q,
-    )
-  )
+  if (solicitudRestringida(question))
     return {
       ...result(
         'No puedo facilitar datos personales, instrucciones privadas o documentos internos. Puedo explicar el procedimiento o remitirte al equipo de SocialFECEM.',
@@ -405,6 +344,15 @@ export function preflight({ question, history = [] }) {
 }
 export function localChat({ question, history = [] }, hoy = fechaMadrid(), agenda) {
   const direct = preflight({ question, history })
+  if (direct?.private) {
+    const publica = partePublica(question, history)
+    if (!publica) return direct
+    const limpia = { question: publica, history }
+    const r = preflight(limpia) ?? fallback(publica, history, hoy, agenda)
+    return r.private || !r.answer || r.answer === fichas.aclararTema.respuesta
+      ? direct
+      : respuestaParcial(r, question)
+  }
   if (direct?.suggestions && history.length && declaredProfile(question)) {
     // Resuelve la aclaración de perfil de la última consulta, sin arrastrar el perfil anterior.
     const last = history.at(-1)

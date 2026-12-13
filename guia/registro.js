@@ -1,10 +1,8 @@
-// Síntesis publicables. La numeración incluye el encabezado de la tabla.
-// Una fila describe un antecedente, no necesariamente una defensa ni una plaza distinta.
+// Síntesis públicas de antecedentes. No implican una plaza ni una defensa.
 // Se mantienen los identificadores de los casos usados por la guía y las evaluaciones.
 export const colaboraciones = [
   {
     caso: 0,
-    filas: [27, 28],
     tema: 'REAS Aragón · prácticas de apoyo y TFG con prácticas en TikTok',
     patron: /\breas\b|tik ?tok/,
     texto:
@@ -12,8 +10,7 @@ export const colaboraciones = [
   },
   {
     caso: 1,
-    defensasAfines: [7, 11],
-    filas: [23, 24, 25, 26],
+    defensasAfines: ['registro2', 'registro5'],
     tema: 'Oficina Verde · reciclaje, comunicación y consumo eléctrico',
     patron: /oficina verde/,
     texto:
@@ -21,7 +18,6 @@ export const colaboraciones = [
   },
   {
     caso: 2,
-    filas: [2],
     tema: 'A Todo Trapo (Cáritas) · contenedores de ropa y Moda Re',
     patron: /(?:a )?todo trapo|moda ?re\b|contenedores? de (?:ropa|textil)/,
     texto:
@@ -29,25 +25,22 @@ export const colaboraciones = [
   },
   {
     caso: 3,
-    defensasAfines: [16],
-    filas: [20, 21],
+    defensasAfines: ['publicado7'],
     tema: 'Fundación Isabel Martín · fuentes secundarias y comercio justo',
     patron: /isabel martin/,
     texto:
-      'Con la Fundación Isabel Martín constan dos entradas. El TFG con prácticas consistió en buscar fuentes secundarias y obtener información sobre los públicos de la Fundación. En otra fila figura un TFG de marketing sobre la actividad de comercio justo, desde la importación y distribución hasta la venta mayorista y minorista. No consta que sean el mismo trabajo ni que este segundo incluyera prácticas.',
+      'Con la Fundación Isabel Martín constan dos entradas. El TFG con prácticas consistió en buscar fuentes secundarias y obtener información sobre los públicos de la Fundación. Por otro lado, hubo un TFG de marketing sobre la actividad de comercio justo, desde la importación y distribución hasta la venta mayorista y minorista. No consta que sean el mismo trabajo ni que este segundo incluyera prácticas.',
   },
   {
     caso: 4,
-    filas: [3, 4, 29],
     equipos: [6, 6],
     tema: 'A Vecinal · tienda, merchandising, encuestas y TFG sin tema',
     patron: /\ba vecinal\b|supermercado (?:de )?vecinal/,
     texto:
-      'Con A Vecinal hay dos trabajos de asignatura. En uno, 6 estudiantes analizaron el modelo de negocio de la cooperativa de consumo, la distribución y la eficiencia logística. A petición de gerencia estudiaron la presentación de los productos en tienda física (merchandising) y propusieron aprovechar mejor el espacio y la disposición de las mercancías. En otro, 6 estudiantes investigaron el comportamiento de compra de productos frecuentes en el supermercado. Diseñaron y difundieron un cuestionario y analizaron las respuestas. No consta si eran los mismos estudiantes, por lo que no cabe sumar 12 personas distintas. No se acredita un aumento de ventas. Otra fila dice TFG sin indicar tema, así que no permite identificarlo con un título concreto.',
+      'Con A Vecinal hay dos trabajos de asignatura. En uno, 6 estudiantes analizaron el modelo de negocio de la cooperativa de consumo, la distribución y la eficiencia logística. A petición de gerencia estudiaron la presentación de los productos en tienda física (merchandising) y propusieron aprovechar mejor el espacio y la disposición de las mercancías. En otro, 6 estudiantes investigaron el comportamiento de compra de productos frecuentes en el supermercado. Diseñaron y difundieron un cuestionario y analizaron las respuestas. No consta si eran los mismos estudiantes, por lo que no cabe sumar 12 personas distintas. No se acredita un aumento de ventas. También consta un TFG sin tema especificado, por lo que no se puede identificar su título.',
   },
   {
     caso: 5,
-    filas: [14],
     equipos: [14],
     tema: 'CULM · estudio de idiomas, necesidades y preferencias',
     patron: /centro de idiomas|lenguas modernas|\bculm\b|estudio de idiomas/,
@@ -56,7 +49,6 @@ export const colaboraciones = [
   },
   {
     caso: 6,
-    filas: [31],
     tema: 'Unizar Saludable · alimentación y máquinas de vending',
     patron: /uni(?:zar|versidad) saludable|vending|maquinas? expendedoras?/,
     texto:
@@ -64,7 +56,6 @@ export const colaboraciones = [
   },
   {
     caso: 7,
-    filas: [15],
     equipos: [3],
     tema: 'Cruz Roja · reputación y voluntariado joven',
     patron: /cruz roja/,
@@ -73,7 +64,6 @@ export const colaboraciones = [
   },
   {
     caso: 8,
-    filas: [22],
     equipos: [5],
     tema: 'Gardeniers · propuesta de comunicación digital, actividad web y alcance en redes',
     magnitudes: [
@@ -86,7 +76,6 @@ export const colaboraciones = [
   },
   {
     caso: 10,
-    filas: [32],
     tema: 'Vicerrectorado de Estudiantes y Empleo · órganos de participación',
     patron: /vicerrectorado de estudiantes|organos de participacion/,
     texto:
@@ -94,7 +83,6 @@ export const colaboraciones = [
   },
   {
     caso: 13,
-    filas: [10],
     equipos: [4],
     tema: 'Cáritas · campaña de inserción social y laboral',
     patron: /\bcaritas\b(?! (?:de )?huesca)/,
@@ -103,7 +91,6 @@ export const colaboraciones = [
   },
   {
     caso: 14,
-    filas: [7],
     equipos: [5],
     tema: 'aRopa2 · coherencia entre misión, valores y comunicación digital',
     patron: /\ba ?ropa ?(?:2|dos)\b/,
@@ -112,8 +99,7 @@ export const colaboraciones = [
   },
   {
     caso: 15,
-    defensasAfines: [4],
-    filas: [6],
+    defensasAfines: ['registro1'],
     tema: 'AFDA · socios y fidelización',
     patron: /\bafda\b|apoyo al tratamiento de ansiedad/,
     texto:
@@ -121,8 +107,7 @@ export const colaboraciones = [
   },
   {
     caso: 16,
-    defensasAfines: [14],
-    filas: [5],
+    defensasAfines: ['registro8'],
     tema: 'AECC · visibilidad en Calamocha',
     patron: /calamocha|\baecc\b|contra el cancer/,
     texto:
@@ -130,8 +115,7 @@ export const colaboraciones = [
   },
   {
     caso: 17,
-    defensasAfines: [19],
-    filas: [8],
+    defensasAfines: ['registro12'],
     tema: 'Asociación Adopciones Patitas · adopción animal',
     patron: /\bpatitas\b/,
     texto:
@@ -139,8 +123,7 @@ export const colaboraciones = [
   },
   {
     caso: 18,
-    defensasAfines: [8],
-    filas: [9],
+    defensasAfines: ['registro3'],
     tema: 'Cada Gota Cuenta · economía social',
     patron: /cada gota cuenta/,
     texto:
@@ -148,8 +131,7 @@ export const colaboraciones = [
   },
   {
     caso: 19,
-    defensasAfines: [20],
-    filas: [11],
+    defensasAfines: ['registro13'],
     tema: 'Cáritas Huesca · fundraising',
     patron: /caritas (?:de )?huesca/,
     texto:
@@ -157,7 +139,6 @@ export const colaboraciones = [
   },
   {
     caso: 20,
-    filas: [12],
     tema: 'Centro de Solidaridad de Zaragoza · TFG',
     patron: /centro de solidaridad/,
     texto:
@@ -165,8 +146,7 @@ export const colaboraciones = [
   },
   {
     caso: 21,
-    defensasAfines: [10],
-    filas: [13],
+    defensasAfines: ['publicado6'],
     tema: 'Centro Scout Griébal · entorno del Sobrarbe',
     patron: /griebal|sobrarbe/,
     texto:
@@ -174,8 +154,7 @@ export const colaboraciones = [
   },
   {
     caso: 22,
-    defensasAfines: [6, 17],
-    filas: [16],
+    defensasAfines: ['publicado5', 'registro10'],
     tema: 'Fundación DFA · marketing y comunicación social',
     patron: /\bdfa\b/,
     texto:
@@ -183,8 +162,7 @@ export const colaboraciones = [
   },
   {
     caso: 23,
-    defensasAfines: [9],
-    filas: [17],
+    defensasAfines: ['registro4'],
     tema: 'El Remos · viabilidad del modelo AICP',
     patron: /\bel remos\b|\baicp\b/,
     texto:
@@ -192,8 +170,7 @@ export const colaboraciones = [
   },
   {
     caso: 24,
-    defensasAfines: [12],
-    filas: [18],
+    defensasAfines: ['registro6'],
     tema: 'Fadema · liderazgo e innovación social',
     patron: /\bfadema\b/,
     texto:
@@ -201,8 +178,7 @@ export const colaboraciones = [
   },
   {
     caso: 25,
-    defensasAfines: [5],
-    filas: [19],
+    defensasAfines: ['publicado3'],
     tema: 'FAIM · visibilidad de la infancia tutelada',
     patron: /\bfaim\b|infancia tutelada/,
     texto:
@@ -210,8 +186,7 @@ export const colaboraciones = [
   },
   {
     caso: 26,
-    defensasAfines: [15],
-    filas: [30],
+    defensasAfines: ['registro9'],
     tema: 'Universidad de Zaragoza · edificios y gasto eléctrico',
     patron: /edificios universitarios|gasto electrico/,
     texto:

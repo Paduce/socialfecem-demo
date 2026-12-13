@@ -296,8 +296,9 @@ async function send(question, newTopic = false) {
     if (controller.signal.aborted) return
     const body = document.createTextNode(data.answer)
     answer.replaceChildren(body)
-    if (data.private) user.textContent = 'Mensaje omitido por privacidad'
-    if (response && typeof data.local === 'boolean') {
+    if (data.private)
+      user.textContent = data.partial ? 'Consulta con una parte privada' : 'Mensaje omitido por privacidad'
+    if (response && (!data.private || data.partial) && typeof data.local === 'boolean') {
       const note = document.createElement('small')
       note.textContent = data.local ? 'Respuesta de la guía local' : 'Luna · Guía de SocialFECEM'
       answer.prepend(note)
@@ -317,27 +318,34 @@ async function send(question, newTopic = false) {
       }
       return a
     }
-    // Convierte solo los datos institucionales autorizados en enlaces dentro del texto.
+    // Los contactos y títulos exactos se enlazan en el texto una sola vez.
+    // Las URL provienen exclusivamente de las fuentes de la respuesta.
     const contacts = new Map((data.links || []).map((l) => [l.url.replace(/^mailto:/, ''), l]))
-    const parts = data.answer.split(
-      /(https:\/\/socialfecem\.unizar\.es\/|(?:socialfecem|universa)@unizar\.es)/g,
-    )
+    for (const link of data.links || []) {
+      if (/^https:\/\/zaguan\.unizar\.es\/record\/\d+$/.test(link.url))
+        contacts.set(link.label.replace(/ · Zaguán$/, ''), link)
+    }
+    const literales = [...contacts.keys()]
+      .filter((text) => text && data.answer.includes(text))
+      .map((text) => text.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&'))
+    const parts = literales.length
+      ? data.answer.split(new RegExp('(' + literales.join('|') + ')', 'g'))
+      : [data.answer]
     body.replaceWith(
       ...parts.map((part) => {
         const link = contacts.get(part)
-        if (!link) return part
+        if (!link || rendered.has(link.url)) return part
         rendered.add(link.url)
         const a = linkNode(link)
         a.textContent = part
+        if (link.url.startsWith('https://zaguan.unizar.es/record/')) {
+          a.title = 'Ver ficha pública en Zaguán'
+          a.setAttribute('aria-label', link.label)
+        }
         a.className = 'contact-inline'
         return a
       }),
     )
-    for (const origen of data.origenes || []) {
-      const source = document.createElement('small')
-      source.textContent = origen
-      answer.append(source)
-    }
     for (const link of data.links || []) {
       if (rendered.has(link.url)) continue
       const a = linkNode(link)

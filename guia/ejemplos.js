@@ -2,6 +2,7 @@
 // El año es natural. La primera lista está publicada en la web del proyecto.
 // La segunda resume el registro de TFG defendidos y se identifica como tal.
 import { colaboraciones } from './registro.js'
+import { obras } from './zaguan.js'
 import { normalize } from '../intro.js'
 
 export const publicados = [
@@ -22,12 +23,14 @@ export const publicados = [
     'ADE',
     /centro de solidaridad|cuadro de mando|control financiero/,
     'cuadro de mando financiero del Centro de Solidaridad de Zaragoza',
+    'tfgSolidaridad',
   ],
   [
     2025,
     'MIM',
     /faim|infancia tutelada|inteligencia artificial|\bia\b/,
     'comunicación con inteligencia artificial para dar visibilidad a la infancia tutelada con FAIM',
+    'tfgFaim',
   ],
   [
     2025,
@@ -35,31 +38,35 @@ export const publicados = [
     /baby grains|a vecinal|supermercado/,
     'estudio de consumo responsable y comercialización de Baby Grains en supermercados cooperativos con A Vecinal',
   ],
-  [2024, 'MIM', /\bdfa\b/, 'estrategias de marketing y comunicación social con Fundación DFA'],
+  [2024, 'MIM', /\bdfa\b/, 'estrategias de marketing y comunicación social con Fundación DFA', 'tfgDfa'],
   [
     2024,
     'Economía',
     /griebal|sobrarbe|scout|pestel/,
     'análisis PESTEL de Sobrarbe como entorno del Centro Scout Griébal',
+    'tfgGriebal',
   ],
   [
     2023,
     'Economía',
     /isabel martin|comercio justo/,
     'plan de marketing para comercio justo de la Fundación Isabel Martín, sobre importación, distribución y venta mayorista y minorista',
+    'tfgComercio',
   ],
-  [2021, 'Economía', /cadis|discapacidad/, 'rasgos socioeconómicos y discapacidad con CADIS'],
+  [2021, 'Economía', /cadis|discapacidad/, 'rasgos socioeconómicos y discapacidad con CADIS', 'tfgCadis'],
   [
     2020,
     'FICO',
     /aropa2|todo trapo|\bropa\b|textil/,
     'reciclaje textil y buen gobierno con aRopa2 y A Todo Trapo',
+    'tfgTextil',
   ],
   [
     2020,
     'ADE',
     /consumo responsable|voluntariado/,
     'relación entre consumo socialmente responsable y voluntariado',
+    'tfgVoluntariado',
   ],
 ]
 export const registrados = [
@@ -68,6 +75,7 @@ export const registrados = [
     'MIM',
     /mercado agroalimentario|campus san francisco/,
     'demanda de jóvenes universitarios en el Mercado Agroalimentario del Campus San Francisco',
+    'tfgMercado',
   ],
   [2025, 'MIM', /afda|fidelizacion de socios/, 'plan de fidelización de socios de AFDA', 'tfgAfda'],
   [
@@ -76,16 +84,29 @@ export const registrados = [
     /oficina verde|reciclaje/,
     'reciclaje entre el alumnado y papel facilitador de la Oficina Verde de la Universidad de Zaragoza',
   ],
-  [2024, 'MIM', /cada gota cuenta/, 'plan de comunicación para la economía social con Cada Gota Cuenta'],
+  [
+    2024,
+    'MIM',
+    /cada gota cuenta/,
+    'plan de comunicación para la economía social con Cada Gota Cuenta',
+    'tfgCadaGota',
+  ],
   [2024, 'MIM', /el remos|aicp/, 'viabilidad del modelo AICP en El Remos'],
-  [2024, 'Periodismo', /oficina verde/, 'estrategia de comunicación de la Oficina Verde de la Universidad'],
-  [2024, 'MIM', /fadema|liderazgo/, 'liderazgo e innovación social en Fadema'],
-  [2024, 'ADE', /vegano/, 'marketing para productos veganos'],
+  [
+    2024,
+    'Periodismo',
+    /oficina verde/,
+    'estrategia de comunicación de la Oficina Verde de la Universidad',
+    'tfgOficinaVerde',
+  ],
+  [2024, 'MIM', /fadema|liderazgo/, 'liderazgo e innovación social en Fadema', 'tfgFadema'],
+  [2024, 'ADE', /vegano/, 'marketing para productos veganos', 'tfgVegano'],
   [
     2023,
     'MIM',
     /calamocha|aecc|contra el cancer/,
     'acciones para aumentar la visibilidad de la Asociación Española Contra el Cáncer en Calamocha',
+    'tfgCalamocha',
   ],
   [
     2023,
@@ -95,7 +116,13 @@ export const registrados = [
   ],
   [2023, 'Economía', /\bdfa\b/, 'plan de marketing de Fundación DFA'],
   [2022, 'FICO', /protectora|animal/, 'recursos y capacidades de una protectora de animales', 'tfgProtectora'],
-  [2022, 'MIM', /patitas|adopcion|animal/, 'adopción animal en España con Asociación Adopciones Patitas'],
+  [
+    2022,
+    'MIM',
+    /patitas|adopcion|animal/,
+    'adopción animal en España con Asociación Adopciones Patitas',
+    'tfgPatitas',
+  ],
   [
     2021,
     'MIM',
@@ -145,13 +172,14 @@ export const defensas = ordenDefensas.map((id) => {
     'consumo responsable y oportunidades de comercialización de Baby Grains en supermercados cooperativos',
   ]
 })
+export const defensaPorId = new Map(ordenDefensas.map((id, i) => [id, defensas[i]]))
 function recuento(columna) {
   const contador = new Map()
   for (const fila of defensas) contador.set(fila[columna], (contador.get(fila[columna]) || 0) + 1)
   return [...contador.entries()].map(([nombre, n]) => nombre + ' (' + n + ')').join(', ')
 }
 export const resumenDefensas =
-  'En el registro revisado de TFG defendidos hay ' +
+  'En la selección de TFG defendidos hay ' +
   defensas.length +
   ' trabajos por año natural, de 2021 a 2025. El desglose es ' +
   recuento(0) +
@@ -194,7 +222,7 @@ const grados = [
   [/\bdade\b|derecho.ade/, 'DADE'],
   [/\bade\b/, 'ADE'],
   [/\bmim\b/, 'MIM'],
-  [/\bfico\b|finanzas y contabilidad/, 'FICO'],
+  [/\bfico\b|finanzas y contabilidad|(?:estudio|curso|grado (?:en|de)|soy de|en|tfg de) finanzas\b/, 'FICO'],
   [/\beco\b|(?:^|grado en |de |en |solo |para )economia\b(?! social| y empresa)/, 'Economía'],
   [/periodismo/, 'Periodismo'],
 ]
@@ -377,7 +405,7 @@ export function ejemplos(q) {
     !/buscar|propon|borrador|quiero|puedo|vacante|oferta|plaza|convenio|hay sitio/.test(q)
   ) {
     return [
-      'aula equipo',
+      colaboraciones.some((c) => c.texto === matched[1]) ? '' : 'aula equipo',
       matched[1] + ' Es un antecedente con finalidad social. No acredita un convenio vigente ni una plaza.',
     ]
   }
@@ -388,7 +416,8 @@ export function ejemplos(q) {
       'Dos antecedentes de TFG con prácticas son el estudio de contenedores de ropa con A Todo Trapo y la comunicación en TikTok con REAS Aragón. Son ejemplos de colaboración con finalidad social. No consta aquí su curso ni su disponibilidad actual.',
     ]
   }
-  const categories = etiquetas.filter(([intent]) => intent.test(q))
+  const tema = grado === 'FICO' ? q.replace(/\bfinanzas\b/g, '') : q
+  const categories = etiquetas.filter(([intent]) => intent.test(tema))
   // Si se ha especificado un tema que no reconocemos no basta con que coincida la entidad.
   const asunto =
     q.match(
@@ -439,10 +468,18 @@ export function ejemplos(q) {
     ([a, g]) => (!filterYear || a === year) && (!grado || grado === g),
   )
   if (!subset.length) return noCoincide
-  const labels = subset.slice(0, 5).map(([y, g, , text]) => '• ' + y + ' · ' + g + ' · ' + text + '.')
-  const source = subset.some((row) => registrados.includes(row))
-    ? 'Los registros de SocialFECEM recogen estos TFG con finalidad social. La selección pública es parcial.'
-    : 'La selección pública recoge estos TFG con finalidad social.'
+  const labels = subset.slice(0, 5).map(([y, g, , text, ref]) => {
+    const titulo = obras[ref]?.titulo
+    const nota = ref === 'tfgTextil' ? ' (aRopa2 y A Todo Trapo)' : ''
+    return '• ' + y + ' · ' + g + ' · ' + (titulo ? '«' + titulo + '»' : text) + nota + '.'
+  })
+  const contar = /\bcuantos? (?:de (?:los |estos )?)?(?:tfgs?|trabajos)\b/.test(q) && !curso
+  const source = contar
+    ? 'En la selección consultada ' +
+      (subset.length === 1 ? 'consta 1 TFG.' : 'constan ' + subset.length + ' TFG.')
+    : subset.length === 1
+      ? 'Hay un antecedente de TFG con finalidad social.'
+      : 'Estos son algunos TFG con finalidad social.'
   const recorte =
     subset.length > labels.length
       ? ' Se muestran solo cinco ejemplos. Puedes acotar por año o titulación.'
@@ -452,11 +489,55 @@ export function ejemplos(q) {
     .map((row) => row[4])
     .filter(Boolean)
   return [
-    [...fichasPublicas, 'tfg', 'equipo'].join(' '),
+    fichasPublicas.join(' '),
     source +
       '\n' +
       labels.join('\n') +
       '\nLas fechas indican el año natural. No permiten deducir el curso académico ni acreditan plazas actuales.' +
-      recorte,
+      recorte +
+      (fichasPublicas.length < labels.length && /enlace|zaguan|titulo|donde.*(?:consult|le|ver)/.test(q)
+        ? ' Solo puedo dar el título exacto y el enlace cuando hay una ficha pública verificada.'
+        : ''),
   ]
+}
+
+// Una mención de carrera puede llegar con erratas. Confirmar la hipótesis evita
+// adjudicar el trabajo de otra carrera al estudiante o pedirle que lo repita todo.
+export function posibleGradoFico(texto) {
+  return !byDegree(texto) && /\b(?:estudio|curso|grado en|soy de) f[a-z]{1,6}nzas(?:y)?\b/.test(texto)
+}
+
+export function consultaDeObras(q, previa = '') {
+  const pideFicha =
+    /\b(?:titulos?|enlaces?|zaguan|link|consultarlo|leerlo|publicados?|como se (?:titula|llama)(?:ba)?)\b/.test(
+      q,
+    )
+  const pideEjemplo =
+    /proteccion animal|bienestar animal|se haya hecho|se haya realizado|se ha defendido|se han defendido|hay algun trabajo/.test(
+      q,
+    )
+  const temaPrevio = pideFicha && !/tfg|trabajo|fin de grado/.test(q) && !todos.some(([, , rx]) => rx.test(q))
+  const texto = temaPrevio && /tfg|trabajo|fin de grado/.test(previa) ? previa + ' ' + q : q
+  if (!pideFicha && !pideEjemplo) return
+  if (!/tfg|trabajo|fin de grado/.test(texto) && !(pideFicha && todos.some(([, , rx]) => rx.test(texto))))
+    return
+  if (
+    /plazo|calendario|tribunal|matricula|convenio|normativa|requisit|defender|solicit@|resultado|acredita|mism[oa] (?:tfg|trabajo)|proponer|borrador|ideas? de|propuesta|sug[ie]|recomiend|fuentes secundarias|practicas|asignatura|(?:direct|tut)or/.test(
+      texto,
+    )
+  )
+    return
+  if (!todos.some(([, , rx]) => rx.test(texto))) return
+  const posibleFico = posibleGradoFico(texto)
+  const consulta = texto
+    .replace(/\bdefensa de (?:un |este |ese )?tfg\b/g, 'tfg')
+    .replace(/\b(?:enlaces?|links?|publicos?|titulos?|zaguan|deposita)\b/g, ' ')
+  const dato = ejemplos('ejemplos de tfg ' + (posibleFico ? 'de fico ' : '') + consulta)
+  if (!Array.isArray(dato) || dato === noCoincide) return
+  if (pideFicha && !dato[0] && !dato[1].includes('ficha pública verificada'))
+    dato[1] +=
+      ' Solo puedo describir el tema. No dispongo de un título exacto ni de un enlace público verificados.'
+  if (posibleFico)
+    dato[1] = 'Si te refieres a Finanzas y Contabilidad (FICO), ' + dato[1][0].toLowerCase() + dato[1].slice(1)
+  return dato
 }

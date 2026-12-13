@@ -583,7 +583,7 @@ export const temas = [
       {
         pregunta: '¿Necesito un convenio de TFG si voy a la entidad?',
         id: 'convenioTfg', fuentes: 'estudiantes practicas',
-        respuesta: 'Según la guía docente interna, para un TFG sin prácticas por norma general no se necesita un convenio específico de TFG. Si vas a acudir a la entidad para reuniones o trabajo presencial, se recomienda valorar ese convenio con UNIVERSA. La guía estudiantil describe la estancia de forma más amplia. La referencia interna de hasta 4 meses, hasta la defensa y sin horas prefijadas, no es universal. En «Tipos de práctica», UNIVERSA publica límites según los ECTS y una excepción para el CSIC. Confirma tu caso con UNIVERSA. Si haces prácticas además del TFG, se necesita el convenio de prácticas y debes cumplir los requisitos de ambas modalidades.',
+        respuesta: 'Para un TFG sin prácticas, por norma general no se necesita un convenio específico de TFG. Si vas a acudir a la entidad para reuniones o trabajo presencial, se recomienda valorar ese convenio con UNIVERSA. La duración orientativa de hasta 4 meses, hasta la defensa y sin horas prefijadas, debe confirmarse para cada caso. En «Tipos de práctica», UNIVERSA publica límites según los ECTS y una excepción para el CSIC. Confirma tu caso con UNIVERSA. Si haces prácticas además del TFG, se necesita el convenio de prácticas y debes cumplir los requisitos de ambas modalidades.',
       },
       {
         pregunta: '¿Cuánto dura una estancia de TFG de 6 ECTS?',
@@ -1160,7 +1160,7 @@ export const temas = [
       },
       {
         id: 'estanciaHoras', fuentes: 'estudiantes entidades practicas',
-        respuesta: 'La orientación interna para el profesorado de SocialFECEM no fija un número de horas para la estancia específica de TFG. Esta indicación viene del proyecto. Por su parte, UNIVERSA publica límites en meses según los ECTS y el destino. No conviertas esos créditos en horas de prácticas curriculares. Consulta con UNIVERSA la dedicación y las condiciones de tu estancia antes de acudir a la entidad.',
+        respuesta: 'La orientación para el profesorado de SocialFECEM no fija un número de horas para la estancia específica de TFG. Esta indicación viene del proyecto. Por su parte, UNIVERSA publica límites en meses según los ECTS y el destino. No conviertas esos créditos en horas de prácticas curriculares. Consulta con UNIVERSA la dedicación y las condiciones de tu estancia antes de acudir a la entidad.',
       },
       {
         id: 'dade', fuentes: 'tfgNorma tfgCurso',

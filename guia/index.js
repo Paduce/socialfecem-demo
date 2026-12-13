@@ -1,10 +1,9 @@
 import { fichas, porPregunta } from './contenido.js'
-import { procedencia } from './documentacion.js'
 import { consultaDocumental } from './consulta-documental.js'
 import { proyectoYDocencia } from './rutas-proyecto.js'
 import { contexto, fin, practica } from './contexto.js'
 import { guiaDocente } from './guias-docentes.js'
-import { ejemplos, refinarEjemplos } from './ejemplos.js'
+import { ejemplos, refinarEjemplos, consultaDeObras } from './ejemplos.js'
 import { idea, propuestas, borrador } from './propuestas.js'
 import { continuar } from './continuaciones.js'
 import { concretar, combinar, periodosExtra } from './conversacion.js'
@@ -36,20 +35,19 @@ export function ficha(entry) {
     const { fuentes, respuesta, sugerencias } = datos
     return {
       key: entry,
-      ...(procedencia[entry] ? { origenes: [procedencia[entry]] } : {}),
       refs: fuentes.split(' ').filter(Boolean),
       answer: respuesta,
       suggestions: sugerencias,
     }
   }
   // Los cálculos y ejemplos generan una respuesta específica para la consulta.
-  const [fuentes, answer, suggestions, origenes] = entry
+  const [fuentes, answer, suggestions, sinFecha] = entry
   return {
     key: '',
     refs: fuentes.split(' ').filter(Boolean),
     answer,
     suggestions,
-    ...(origenes ? { origenes } : {}),
+    ...(sinFecha ? { sinFecha } : {}),
   }
 }
 
@@ -569,6 +567,7 @@ function consultaGeneral(c, seleccionar) {
 // resolverse antes de aplicar las reglas generales de cada área.
 function decidir(c, seleccionar) {
   return (
+    consultaDeObras(c.q, c.last) ??
     consultaDocumental(c) ??
     consultaEntidad(c) ??
     aclararConsulta(c) ??
