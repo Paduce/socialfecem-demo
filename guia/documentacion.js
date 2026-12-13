@@ -66,7 +66,7 @@ export const materiales = [
     origen: 'Ficha de experiencia · Universitarios con la Infancia · metodología',
     fuentes: 'extractosAps equipo',
     texto:
-      'La campaña de Universitarios con la Infancia partió de reuniones para concretar necesidades, lenguaje y mensajes atractivos para el voluntariado. Hubo autonomía para diseñar cartelería, flyers, roll-up y códigos QR, consultar imprentas y distribuir el presupuesto por material. Se colaboró en el reparto de carteles en centros de la Universidad de Zaragoza y se usaron redes sociales. Ambas partes evaluaron el trabajo e hicieron sugerencias para futuras colaboraciones. La ficha valora que contribuyó a fomentar el voluntariado. No aporta una tasa de conversión ni un número de altas.',
+      'La campaña de Universitarios con la Infancia partió de reuniones para concretar necesidades, lenguaje y mensajes atractivos para el voluntariado. Hubo autonomía para diseñar cartelería, flyers, roll-up y códigos QR, consultar imprentas y distribuir el presupuesto por material. La ficha incluye un folleto de la campaña como ejemplo de material elaborado. Se colaboró en el reparto de carteles en centros de la Universidad de Zaragoza y se usaron redes sociales. Ambas partes evaluaron el trabajo e hicieron sugerencias para futuras colaboraciones. La ficha valora que contribuyó a fomentar el voluntariado. No aporta una tasa de conversión ni un número de altas.',
   },
   {
     id: 'folletoInfancia',

@@ -766,7 +766,7 @@ export const temas = [
       {
         pregunta: '¿Qué se hizo con Universitarios con la Infancia?',
         id: 'infancia', fuentes: 'extractosAps equipo tfg',
-        respuesta: 'Entre septiembre de 2018 y junio de 2019, en MIM, se trabajó con Universitarios con la Infancia para dar a conocer la asociación y fomentar el voluntariado universitario. La ficha indica TFM en un campo y TFG en la descripción. Ante la discrepancia conviene confirmar la modalidad. Se diseñaron carteles, folletos, un roll-up, un código QR y contenidos para redes sociales. Hubo valoración cualitativa de la campaña, sin cifras de nuevas altas. Los vídeos breves propuestos para TFG posteriores no se realizaron entonces por la pandemia de COVID-19. No consta si se retomaron.',
+        respuesta: 'Entre septiembre de 2018 y junio de 2019, en MIM, se trabajó con Universitarios con la Infancia para dar a conocer la asociación y fomentar el voluntariado universitario. La ficha indica TFM en un campo y TFG en la descripción. Ante la discrepancia conviene confirmar la modalidad. Se diseñaron carteles, folletos, un roll-up, códigos QR y contenidos para redes sociales. Hubo valoración cualitativa de la campaña, sin cifras de nuevas altas. Los vídeos breves propuestos para TFG posteriores no se realizaron entonces por la pandemia de COVID-19. No consta si se retomaron.',
       },
       {
         pregunta: '¿Qué se estudió con Fundación DFA entre 2019 y 2021?',
