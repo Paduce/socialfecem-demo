@@ -70,6 +70,35 @@ export function consultaDocumental({ q, last, follow, tfg, entidad, docente }) {
   }
   if (contiene('ejemplosOferta')) return combinar(['ejemplosOferta', 'revisionOferta'])
   if (gestion.test(q) && !/folleto|indicador|tabla de colaboraciones/.test(q)) return
+  const proyectos = claves.filter((id) => casos.has(id))
+  if (contiene('indicadores') && proyectos.length === 1)
+    return combinar(
+      ['indicadores', proyectos[0]],
+      '\n\nLos estándares del reglamento y las cifras de cada proyecto tienen distinto alcance.',
+    )
+  if (
+    proyectos.length > 1 &&
+    proyectos.every((id) => casos.get(id).equipos) &&
+    /sumar|personas (?:distintas|diferentes|unicas)|participantes (?:distintos|diferentes|unicos)/.test(q)
+  ) {
+    const registros = proyectos.map((id) => casos.get(id))
+    const detalle = registros.map(
+      ({ tema, equipos }) =>
+        '• ' +
+        tema.split(' · ')[0] +
+        ' · ' +
+        equipos.join(' y ') +
+        ' estudiantes' +
+        (equipos.length > 1 ? ' en dos actividades' : ''),
+    )
+    return [
+      'equipo',
+      'Cada registro cuenta participantes en una actividad. No se puede saber cuántas personas distintas intervinieron ni si se repitieron entre grupos.\n' +
+        detalle.join('\n'),
+      undefined,
+      registros.map(fuenteFila),
+    ]
+  }
   if (contiene('indicadores') && /\bcc ?4\b|decan/.test(q)) return combinar(['indicadores', 'reuniones'])
   if (contiene('productosAps')) return combinar(['productosAps'])
   if (contiene('fases')) return combinar(['fases'])
@@ -112,7 +141,7 @@ export function consultaDocumental({ q, last, follow, tfg, entidad, docente }) {
   )
     return
   if (/(?:que|en que|de que) ano|ano natural|(?:en|del|de) 20\d{2}/.test(q) && !analisis.test(q)) return
-  const filas = claves.filter((id) => casos.has(id)).slice(0, 3)
+  const filas = proyectos.slice(0, 3)
   if (
     !filas.length ||
     (!analisis.test(q) &&

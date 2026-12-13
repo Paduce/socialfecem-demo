@@ -2,7 +2,7 @@
 // procedencia. «origen» se muestra como texto, nunca como enlace de verificación.
 import { colaboraciones, marcoColaboraciones } from './registro.js'
 import { resumenDefensas } from './ejemplos.js'
-import { textoFolleto } from './folleto.js'
+import { asignaturasCitadas, textoFolleto } from './folleto.js'
 import { normalize } from '../intro.js'
 
 export const procedencia = {
@@ -431,6 +431,8 @@ export function coincidencias(texto) {
   const q = normalize(texto)
   const ids = new Set()
   for (const [id, c] of casos) if (c.patron.test(q)) ids.add(id)
+  const materias = asignaturasCitadas(q)
+  if (materias.length >= 2 || (materias.length && /folleto/.test(q))) ids.add('folletoGrados')
   for (const [rx, grupo] of [...experiencias, ...temas]) if (rx.test(q)) for (const id of grupo) ids.add(id)
   return [...ids]
 }

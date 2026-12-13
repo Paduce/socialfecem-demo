@@ -39,6 +39,7 @@ export const colaboraciones = [
   {
     caso: 4,
     filas: [3, 4, 29],
+    equipos: [6, 6],
     tema: 'A Vecinal · tienda, merchandising, encuestas y TFG sin tema',
     patron: /\ba vecinal\b|supermercado (?:de )?vecinal/,
     texto:
@@ -47,6 +48,7 @@ export const colaboraciones = [
   {
     caso: 5,
     filas: [14],
+    equipos: [14],
     tema: 'CULM · estudio de idiomas, necesidades y preferencias',
     patron: /centro de idiomas|lenguas modernas|\bculm\b|estudio de idiomas/,
     texto:
@@ -63,6 +65,7 @@ export const colaboraciones = [
   {
     caso: 7,
     filas: [15],
+    equipos: [3],
     tema: 'Cruz Roja · reputación y voluntariado joven',
     patron: /cruz roja/,
     texto:
@@ -71,6 +74,7 @@ export const colaboraciones = [
   {
     caso: 8,
     filas: [22],
+    equipos: [5],
     tema: 'Gardeniers · propuesta de comunicación digital, actividad web y alcance en redes',
     magnitudes: [
       { valor: 25, concepto: 'actividad web' },
@@ -91,6 +95,7 @@ export const colaboraciones = [
   {
     caso: 13,
     filas: [10],
+    equipos: [4],
     tema: 'Cáritas · campaña de inserción social y laboral',
     patron: /\bcaritas\b(?! (?:de )?huesca)/,
     texto:
@@ -99,6 +104,7 @@ export const colaboraciones = [
   {
     caso: 14,
     filas: [7],
+    equipos: [5],
     tema: 'aRopa2 · coherencia entre misión, valores y comunicación digital',
     patron: /\ba ?ropa ?(?:2|dos)\b/,
     texto:
