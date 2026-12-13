@@ -45,6 +45,9 @@ function estancia(c) {
       months +
       ' meses. La estancia termina en la convocatoria de presentación.' +
       detail +
+      (/hora|guia|profesor/.test(q)
+        ? ' La orientación interna del proyecto menciona hasta 4 meses sin horas prefijadas, pero para el límite aplicable hay que seguir el tramo de UNIVERSA.'
+        : '') +
       ' No es el límite de las prácticas ordinarias. Confirma la formalización antes de empezar.',
   ]
 }
@@ -133,11 +136,7 @@ export function finEstudios(c) {
   )
     return 'pendientes'
   if (!tfm && /matricula de honor|\bmh\b|optar.*honor/.test(q)) return 'honorTFG'
-  if (
-    tfm &&
-    /deposit|entreg.*(?:tfm|memoria)|solicit@|deposita/.test(q) &&
-    !/defen.*tfg|misma.*fecha/.test(q)
-  )
+  if (tfm && /deposit|entreg.*(?:tfm|memoria)|solicit@|deposita/.test(q) && !/defen.*tfg|misma.*fecha/.test(q))
     return 'depositoTFM'
   if (tfm && /defen|tribunal|convocatoria|quien (?:evalua|califica)|exposicion/.test(q)) return 'defensaTFM'
   if (!tfm && /exposicion oral|presentacion oral|defiende|es oral|tengo que exponer/.test(q)) return 'defensa'
@@ -149,11 +148,7 @@ export function finEstudios(c) {
     !/cuantas|cuantas veces|honor/.test(q)
   )
     return tfm ? 'defensaTFM' : 'plazosTFG'
-  if (
-    c.follow &&
-    /deposit|entreg.*memoria/.test(last) &&
-    /cambi|correg|modifi|errata|error|sustituir/.test(q)
-  )
+  if (c.follow && /deposit|entreg.*memoria/.test(last) && /cambi|correg|modifi|errata|error|sustituir/.test(q))
     return tfm ? 'tfm' : 'deposito'
   if (
     /deposit|solicit@|cambiar el archivo|entreg.*(?:memoria|tfg)/.test(q) &&
@@ -161,10 +156,7 @@ export function finEstudios(c) {
   )
     return tfm ? 'tfm' : 'deposito'
   if (/tfm/.test(q) && /tutor|director|direccion|tutoriz|tema|linea/.test(q)) return 'dirigeTFM'
-  if (
-    docente &&
-    /(?:puedo|quiero|como).*?(?:proponer|ofertar|ofrecer) (?:un |mi |una? linea de )?tfg/.test(q)
-  )
+  if (docente && /(?:puedo|quiero|como).*?(?:proponer|ofertar|ofrecer) (?:un |mi |una? linea de )?tfg/.test(q))
     return 'ofertarLinea'
   if (
     /continuidad|(?:tiempo|anos).*(?:tardar|acabar|terminar|mantener)|curso (?:anterior|pasado)|ano pasado|mism[oa] (?:tema|director)|repetir.*(?:tema|director)|curso a otro|otro curso.*(?:mism|direccion)/.test(

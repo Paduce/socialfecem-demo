@@ -2,7 +2,7 @@ import { identifica, gradoDe, cursoNoVerificado } from './planes.js'
 
 // Solo las asignaturas de 2026-27 cuya guía se ha comprobado. El plan y el
 // código importan, en especial para la entrega al director y para DADE.
-const guias = [
+export const guias = [
   ['ADE', 448, 27331, 'guiaADE'],
   ['MIM', 450, 27632, 'guiaMIM'],
   ['FICO', 449, 27531, 'guiaFICO'],

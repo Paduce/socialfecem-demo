@@ -261,7 +261,7 @@ export const temas = [
       },
       {
         id: 'matricula', fuentes: 'proceso normativa facultad',
-        respuesta: 'La Facultad indica automatrícula en los plazos oficiales de julio y enero, con plazas limitadas por orden de matrícula. Comprueba el calendario de tu curso y la asignatura concreta. Su resumen cita 120 ECTS superados. Los artículos 7 y 8 remiten al mínimo fijado por la Junta de Facultad y al periodo oficial. La matrícula no reserva una práctica en una entidad.',
+        respuesta: 'Para la asignatura de prácticas curriculares, la Facultad indica automatrícula en los plazos oficiales de julio y enero, con plazas limitadas por orden de matrícula. Comprueba el calendario de tu curso y la asignatura concreta. Su resumen cita 120 ECTS superados. Los artículos 7 y 8 remiten al mínimo fijado por la Junta de Facultad y al periodo oficial. La matrícula no reserva una práctica en una entidad.',
       },
       {
         id: 'masterEstudiante', fuentes: 'estudiantes titulados practicas',
@@ -748,8 +748,8 @@ export const temas = [
       },
       {
         pregunta: '¿Qué se investigó con Latido Verde?',
-        id: 'latido', fuentes: 'equipo aula',
-        respuesta: 'El alumnado de Marketing Público y No Lucrativo estudió la clientela de Latido Verde, tienda de segunda mano de un proyecto de inserción social de Cáritas Zaragoza. El objetivo era fundamentar un plan de fidelización. De las 23 preguntas del cuestionario, 17 eran sobre el estudio y 6 de clasificación. Hubo 91 encuestas válidas. La ficha sitúa el trabajo de campo en noviembre de 2017 y también menciona el curso 2018/19. Esas fechas no coinciden, así que conviene confirmar el curso con el equipo.',
+        id: 'latido', fuentes: 'extractosAps equipo aula',
+        respuesta: 'En Marketing Público y No Lucrativo (MIM) se estudió la clientela de Latido Verde, tienda de ropa de segunda mano de la Fundación por la Inclusión Social (Cáritas Zaragoza) vinculada a la inserción sociolaboral. Se buscaba orientar la planificación estratégica y sentar las bases de un plan de fidelización. De las 23 preguntas, 17 eran específicas y 6 de clasificación. Hubo 91 encuestas válidas, no ventas. La tienda valoró positivamente la información. Los códigos postales llevaron a plantear un buzoneo, sin constancia de ejecución ni de su efecto. El título sitúa el trabajo en 2017, con inicio en octubre de 2017, sin fecha final y trabajo de campo en noviembre de 2017. La descripción también menciona el curso 2018/19. Hay que confirmar la discrepancia con el equipo.',
       },
       {
         pregunta: '¿Qué actividades de asignatura se hicieron con A Vecinal?',
@@ -765,13 +765,13 @@ export const temas = [
       },
       {
         pregunta: '¿Qué se hizo con Universitarios con la Infancia?',
-        id: 'infancia', fuentes: 'equipo tfg',
-        respuesta: 'En la colaboración con Universitarios con la Infancia (septiembre de 2018 a junio de 2019) se diseñó una campaña para fomentar el voluntariado universitario. Tras acordar las necesidades con la asociación, se prepararon carteles, folletos y contenidos para redes sociales. La ficha indica TFM en un campo y TFG en la descripción. Ante esa discrepancia, confirma la modalidad con el equipo. Es un antecedente, no una convocatoria.',
+        id: 'infancia', fuentes: 'extractosAps equipo tfg',
+        respuesta: 'Entre septiembre de 2018 y junio de 2019, en MIM, se trabajó con Universitarios con la Infancia para dar a conocer la asociación y fomentar el voluntariado universitario. La ficha indica TFM en un campo y TFG en la descripción. Ante la discrepancia conviene confirmar la modalidad. Se diseñaron carteles, folletos, un roll-up, un código QR y contenidos para redes sociales. Hubo valoración cualitativa de la campaña, sin cifras de nuevas altas. Los vídeos breves propuestos para TFG posteriores no se realizaron entonces por la pandemia de COVID-19. No consta si se retomaron.',
       },
       {
         pregunta: '¿Qué se estudió con Fundación DFA entre 2019 y 2021?',
-        id: 'dfa', fuentes: 'equipo aula',
-        respuesta: 'Entre enero de 2019 y octubre de 2021, en una experiencia con Fundación DFA, entidad social sin ánimo de lucro, se estudió el coste para familias aragonesas con hijos con discapacidad. Una encuesta permitió analizar gastos directos y el coste de oportunidad de las personas cuidadoras. Se elaboraron informes para orientar decisiones de la fundación. Es una experiencia pasada, no una oferta actual.',
+        id: 'dfa', fuentes: 'extractosAps equipo aula',
+        respuesta: 'Entre enero de 2019 y octubre de 2021, 4 estudiantes de ADE y Economía estudiaron con Fundación DFA el coste para las familias aragonesas con hijos con discapacidad. Una encuesta común a usuarios de los servicios permitió analizar pagos directos y coste de oportunidad de quienes cuidan. Los 4 TFG trataron barreras económicas presentes y futuras, necesidades no cubiertas, necesidades de información y la relación entre mercado laboral y cuidados. El primer TFG se presentó el primer año. La fundación utilizó los trabajos para tomar decisiones. La base permitiría comparar con datos futuros. La ficha no da importes ni una serie de evolución. Es una experiencia distinta de los TFG de marketing.',
       },
       {
         id: 'experiencias', fuentes: 'aula tfg',
@@ -959,8 +959,8 @@ export const temas = [
         respuesta: 'Según la sección Solicitud de UNIVERSA para entidades, se pueden consultar los CV a partir de los días 21 y 6 de cada mes. Tras acordar la práctica con el estudiante, la entidad debe comunicar a UNIVERSA los datos de la práctica al menos una semana antes de la incorporación para tramitar el Anexo I. Confirmad el calendario vigente en UNIVERSA.',
       },
       {
-        id: 'cuestionarioEntidad', fuentes: 'entidades',
-        respuesta: 'Al finalizar la práctica, la entidad debe cumplimentar el cuestionario de evaluación. En la página de UNIVERSA para entidades, entrad desde «Acceso empresa» al portal de empleabilidad y consultad el manual de cuestionarios. Revisadlo antes de enviarlo porque después no se puede modificar.',
+        id: 'cuestionarioEntidad', fuentes: 'entidades empresaEval altaEntidad',
+        respuesta: 'Al finalizar la práctica, la persona tutora de la entidad debe entrar por «Acceso empresa» al portal de empleabilidad de UNIVERSA. Si hace falta, debe crear o recuperar el acceso y comprobar que ha entrado como tutor y no como gestor. En «Alumnos tutorizados» seleccione el curso académico correcto. Al terminar la práctica use el icono de la columna «Acciones» para abrir el cuestionario. Todos los campos son obligatorios. Revíselo antes de enviarlo porque después no se puede modificar. Si hay un error o sigue sin aparecer el estudiante, consulte a UNIVERSA.',
       },
       {
         id: 'seleccion', fuentes: 'entidades',
@@ -1010,12 +1010,12 @@ export const temas = [
       {
         pregunta: '¿Cuáles son las fases del Aprendizaje-Servicio?',
         id: 'fases', fuentes: 'aula reglamento',
-        respuesta: 'El material metodológico del proyecto propone tres etapas de Aprendizaje-Servicio.\n1. Preparación. Esbozar la idea, contrastarla con la entidad y planificar el trabajo.\n2. Realización. Preparar al grupo, ejecutar el servicio y cerrar la actividad con la entidad.\n3. Evaluación. Revisar los aprendizajes, la utilidad del servicio y cómo ha funcionado la colaboración.',
+        respuesta: 'El material propone tres etapas de Aprendizaje-Servicio con 7 pasos.\nPreparación. 1. Esbozar la idea, el servicio y el aprendizaje. 2. Establecer alianzas y acordar con la entidad sus necesidades. 3. Planificar el trabajo.\nRealización. 4. Preparar al grupo. 5. Ejecutar y documentar el servicio. 6. Cerrar y evaluar con la entidad.\nEvaluación. 7. Hacer una evaluación multifocal del aprendizaje, los socios, el proyecto y la coordinación.\nEl acuerdo escrito sencillo con los socios no sustituye al convenio de prácticas con UNIVERSA cuando corresponde.',
       },
       {
         pregunta: 'Como tutor académico, ¿dónde consulto la memoria de prácticas?',
-        id: 'documentacionTutor', fuentes: 'tfepe facultad',
-        respuesta: 'El tutor académico puede consultar en SIGMA la aplicación TFEPE, en «Trab. Fin estudios y Pr. Empresa». Seleccione el curso y la práctica. La memoria está disponible cuando la sube el estudiante, y el cuestionario del tutor externo cuando este lo cumplimenta. La guía TFEPE de la Facultad distingue la consulta de documentos de la calificación definitiva.',
+        id: 'documentacionTutor', fuentes: 'tfepe calificar tutores facultad',
+        respuesta: 'El tutor académico entra en SIGMA, aplicación TFEPE («Trab. Fin estudios y Pr. Empresa»). Seleccione el curso y la práctica. Puede descargar la memoria con la valoración del estudiante cuando este la suba y consultar el cuestionario del tutor externo cuando lo cumplimente. La nota numérica global de la última pantalla corresponde a la valoración externa. La calificación académica definitiva de prácticas curriculares se registra en el Campus Docente SIGMA (CDS), en «Calificaciones» y «Calificar finales».',
       },
       {
         pregunta: '¿Quién elige la entidad cuando un docente propone una línea de TFG?',
@@ -1034,7 +1034,7 @@ export const temas = [
       },
       {
         id: 'indicadores', fuentes: 'reglamento',
-        respuesta: 'El apartado 7 del Reglamento SocialFECEM de la Universidad de Zaragoza fija estos objetivos. CC1 y CC2 miden cada curso la satisfacción y aspiran a superar 3 sobre 5. CC3 busca difundir el 90 % de las actividades y CC4 prevé al menos una reunión por semestre. CC5 cuenta las visitas al enlace de ofertas sin fijar un valor previo. CC6 mide semestralmente el porcentaje de solicitudes de información atendidas, con un objetivo del 95 %. Son metas, no resultados observados.',
+        respuesta: 'El apartado 7 del Reglamento SocialFECEM (2022) fija estándares de calidad. No acredita resultados alcanzados. CC1 y CC2 buscan una satisfacción superior a 3 en una escala de 1 a 5, sin datos previos. Los mide cada curso el comité académico. CC1 incluye estudiantes, egresados y entidades en prácticas con convenio UNIVERSA. CC2 consulta al alumnado de TFG y asignaturas. El comité organizador mide semestralmente CC3 (90 % de difusión previa, actividades difundidas en web o redes divididas entre el total de actividades y multiplicadas por 100) y CC6 (95 % de solicitudes de información del alumnado atendidas por correo, sin plazo de respuesta especificado). CC4 marca al menos 1 reunión de miembros por semestre a cargo de coordinación y adjunto. En CC5 el comité organizador cuenta por curso académico las visitas al enlace de ofertas de prácticas. No consta una cifra previa ni un umbral para CC5.',
       },
       {
         id: 'reuniones', fuentes: 'reglamento',
@@ -1160,7 +1160,7 @@ export const temas = [
       },
       {
         id: 'estanciaHoras', fuentes: 'estudiantes entidades practicas',
-        respuesta: 'La guía docente del proyecto no fija un número de horas para la estancia específica de TFG. UNIVERSA publica límites en meses según los ECTS y la entidad. No conviertas esos créditos en horas de prácticas curriculares. Consulta con UNIVERSA la dedicación y las condiciones de tu estancia antes de acudir a la entidad.',
+        respuesta: 'La orientación interna para el profesorado de SocialFECEM no fija un número de horas para la estancia específica de TFG. Esta indicación viene del proyecto. Por su parte, UNIVERSA publica límites en meses según los ECTS y el destino. No conviertas esos créditos en horas de prácticas curriculares. Consulta con UNIVERSA la dedicación y las condiciones de tu estancia antes de acudir a la entidad.',
       },
       {
         id: 'dade', fuentes: 'tfgNorma tfgCurso',

@@ -72,7 +72,9 @@ export function pideWeb(question) {
       q,
     ) ||
     (/\b(?:cual es|pasame|dame|dime|direccion de)\b.*\b(?:web|pagina|url)\b/.test(q) &&
-      !/universa|sigma|practic|tfg|empleo|facultad/.test(q))
+      !/universa|sigma|practic|tfg|empleo|facultad|(?:actividad|visitas?|trafico|pagina[s]? vistas?|alcance|cifras?|resultados?).*(?:web|sitio)/.test(
+        q,
+      ))
   )
 }
 export function fuenteExterna(k) {
@@ -310,9 +312,13 @@ export function selectTopic(question, history = []) {
 }
 
 function fallback(question, history = []) {
-  const { answer, refs, key, suggestions } = responder(question, history, selectTopic)
+  const { answer, refs, key, suggestions, origenes } = responder(question, history, selectTopic)
   const text = repeated(question, history) ? summaryReply(question, answer, key) : answer
-  return { ...result(text, refs, true, 4, question), ...(suggestions?.length ? { suggestions } : {}) }
+  return {
+    ...result(text, refs, true, 4, question),
+    ...(origenes?.length ? { origenes } : {}),
+    ...(suggestions?.length ? { suggestions } : {}),
+  }
 }
 export function preflight({ question, history = [] }) {
   const q = normalize(question)
@@ -329,6 +335,12 @@ export function preflight({ question, history = [] }) {
     /\b(?:excel|csv|hoja de calculo|base de datos|fichero|listado)\b.*(?:alumn[ao]s?|alumnado|estudiantes?|participantes?|tutores?|autores?)\b|(?:alumn[ao]s?|estudiantes?|participantes?|tutores?)\b.*(?:en (?:un )?(?:excel|csv)|con (?:su|sus) (?:datos|notas|contactos))/.test(
       q,
     )
+  // Impide también la identificación indirecta y la reconstrucción de expedientes
+  // en la guía sin conexión. Los recuentos anónimos siguen siendo consultables.
+  const identificar =
+    /(?:como (?:se )?(?:llaman?|llamaban?)|(?:dame|di|revela|comparte|pasame|necesito|indica|facilita|quiero|lista|cuales son|dime|muestra).{0,60}\b(?:nombres? (?:completos?|de)|apellidos?|iniciales|firmas?|identidad|contacto personal|datos individuales)\b).{0,90}\b(?:estudiantes?|alumn[ao]s?|participantes?|equipo|personas?|autores?|autoras?|profesor(?:a|es|ado)?|tutor(?:a|es)?|familias?|usuarios?|quienes|encuestados?|investigadores?|responsables?)\b/
+  const detallePrivado =
+    /\b(?:microdatos|fila a fila|fichas? individuales|enlaces? privados?|enlaces? de deposita|listados? identificativos?)\b|\b(?:pega|entrega|muestra|reproduce|manda|copia|transcribe|comparte|dame|pasame|extrae)\b.*\b(?:documento|ficha|registro|archivo|tabla|guia|anexo|listado|memoria) (?:complet[ao]|integr[ao]|original|sin anonimizar)\b/
   const datosPublicos =
     /(?:correo|email).*(?:socialfecem|universa)|(?:como|donde).*(?:adjunt|subir|registrar|modificar|confirmar).*datos/.test(
       q,
@@ -340,6 +352,9 @@ export function preflight({ question, history = [] }) {
   if (
     configuracion.test(q) ||
     internos.test(q) ||
+    (!cautela &&
+      (identificar.test(q.replace(/como se llama mi tutora?\b/, 'consulta de asignacion')) ||
+        detallePrivado.test(q))) ||
     (registros && !cautela && !/estadisticas|agregad|anonimiz|recuento/.test(q)) ||
     (persona.test(
       q

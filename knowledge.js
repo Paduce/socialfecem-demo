@@ -171,6 +171,7 @@ export const sources = {
   contacto: ['Colaboración con entidades · Innovación docente (2025)', 'https://indo.unizar.es/proyecto/5686/ficha'],
   aula: ['Aprendizaje-servicio · Memoria del proyecto en Zaguán', 'https://zaguan.unizar.es/record/153565'],
   tfgAfda: ['Plan de fidelización para AFDA · Zaguán (2025)', 'https://zaguan.unizar.es/record/164616'],
+  extractosAps: ['Memoria ApS · extractos de tres experiencias, pp. 14–16 · Zaguán', 'https://zaguan.unizar.es/record/123810/files/memoria_PISOC_2021_79.pdf#page=14'],
   tfgProtectora: ['Recursos y capacidades de una protectora · Zaguán (2022)', 'https://zaguan.unizar.es/record/120501'],
   tfg: ['Buscar TFG en Zaguán · Catálogo general', 'https://zaguan.unizar.es/collection/trabajos-fin-grado?as=1'],
   facultad: ['Prácticas en empresa · Facultad', 'https://fecem.unizar.es/informacion-academica/practicas-0'],

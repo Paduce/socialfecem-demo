@@ -1,7 +1,7 @@
 // Estructuras de FECEM 2026-27. Los códigos del plan evitan identificar una
 // titulación con un único número de horas. Un plan publicado puede estar en implantación.
 // Fila: plan, titulación, curso, ECTS por semestre, códigos semestrales y, si existe, anual.
-const planes = [
+export const planes = [
   [448, 'ADE', '4.º', 6, [27347, 27359], 27360],
   [417, 'Economía', '3.º y 4.º', 6, [27457, 27458], 27459],
   [449, 'FICO', '4.º', 6, [27543, 27556], 27557],
@@ -42,7 +42,7 @@ function carga(creditos) {
     ' horas en total'
   )
 }
-const trabajosGrado = new Map([
+export const trabajosGrado = new Map([
   [448, 27331],
   [696, 31631],
   [417, 27431],

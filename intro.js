@@ -29,7 +29,7 @@ export function declaredProfile(text) {
     return 'Soy entidad'
 }
 
-// Al agotar los cuatro turnos se conserva solo el perfil explícito y los tres turnos más recientes.
+// Guía estática sin servidor. La conversación con Luna usa la ventana firmada de abajo.
 export function addTurn(history, turn) {
   const all = [...history, turn]
   if (all.length <= 4) return all
@@ -37,4 +37,23 @@ export function addTurn(history, turn) {
   if (recent.some((item) => declaredProfile(item.question))) return recent
   const profile = declaredProfile(all[0].question)
   return profile ? [{ question: profile, answer: 'Perfil indicado en este chat.' }, ...all.slice(-3)] : recent
+}
+
+export const maxTurns = 12
+export const batchSize = 4
+export const maxAnswer = 2200
+
+export function startsOver(text, only = false) {
+  const order =
+    /^(?:por favor[, ]+)?(?:olvida (?:todo(?: lo anterior)?|lo anterior|mi perfil|esta conversacion)|(?:empezamos|empecemos|empieza) (?:de|desde) cero|(?:nueva conversacion|nuevo chat|borra (?:el |este )?chat))\b/
+  const q = normalize(text)
+  return order.test(q) && (!only || /^[\s.,!]*(?:por favor)?[\s.,!]*$/.test(q.replace(order, '')))
+}
+
+// Cliente y servidor reconstruyen la misma ventana. El resumen cubre solo los turnos retirados.
+export function recentTurns(history, keep, question, answer) {
+  return [
+    ...history.slice(history.length - keep),
+    { question: question.trim(), answer: answer.slice(0, maxAnswer) },
+  ]
 }

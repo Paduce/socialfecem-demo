@@ -1,6 +1,7 @@
 // Selección manual sin personas, datos de contacto ni enlaces a trabajos privados.
 // El año es natural. La primera lista está publicada en la web del proyecto.
 // La segunda resume el registro de TFG defendidos y se identifica como tal.
+import { colaboraciones } from './registro.js'
 import { normalize } from '../intro.js'
 
 export const publicados = [
@@ -45,7 +46,7 @@ export const publicados = [
     2023,
     'Economía',
     /isabel martin|comercio justo/,
-    'plan de marketing para comercio justo de la Fundación Isabel Martín',
+    'plan de marketing para comercio justo de la Fundación Isabel Martín, sobre importación, distribución y venta mayorista y minorista',
   ],
   [2021, 'Economía', /cadis|discapacidad/, 'rasgos socioeconómicos y discapacidad con CADIS'],
   [
@@ -66,11 +67,16 @@ export const registrados = [
     2025,
     'MIM',
     /mercado agroalimentario|campus san francisco/,
-    'demanda universitaria del Mercado Agroalimentario del Campus San Francisco',
+    'demanda de jóvenes universitarios en el Mercado Agroalimentario del Campus San Francisco',
   ],
   [2025, 'MIM', /afda|fidelizacion de socios/, 'plan de fidelización de socios de AFDA', 'tfgAfda'],
-  [2024, 'ADE', /oficina verde|reciclaje/, 'reciclaje y papel de la Oficina Verde en la Universidad'],
-  [2024, 'MIM', /cada gota cuenta/, 'plan de comunicación para Cada Gota Cuenta'],
+  [
+    2024,
+    'ADE',
+    /oficina verde|reciclaje/,
+    'reciclaje entre el alumnado y papel facilitador de la Oficina Verde de la Universidad de Zaragoza',
+  ],
+  [2024, 'MIM', /cada gota cuenta/, 'plan de comunicación para la economía social con Cada Gota Cuenta'],
   [2024, 'MIM', /el remos|aicp/, 'viabilidad del modelo AICP en El Remos'],
   [2024, 'Periodismo', /oficina verde/, 'estrategia de comunicación de la Oficina Verde de la Universidad'],
   [2024, 'MIM', /fadema|liderazgo/, 'liderazgo e innovación social en Fadema'],
@@ -79,7 +85,7 @@ export const registrados = [
     2023,
     'MIM',
     /calamocha|aecc|contra el cancer/,
-    'visibilidad de la Asociación Española Contra el Cáncer en Calamocha',
+    'acciones para aumentar la visibilidad de la Asociación Española Contra el Cáncer en Calamocha',
   ],
   [
     2023,
@@ -89,68 +95,101 @@ export const registrados = [
   ],
   [2023, 'Economía', /\bdfa\b/, 'plan de marketing de Fundación DFA'],
   [2022, 'FICO', /protectora|animal/, 'recursos y capacidades de una protectora de animales', 'tfgProtectora'],
-  [2022, 'MIM', /patitas|adopcion|animal/, 'adopción animal con Asociación Adopciones Patitas'],
-  [2021, 'MIM', /caritas huesca|captacion de fondos|fundraising/, 'captación de fondos para Cáritas Huesca'],
+  [2022, 'MIM', /patitas|adopcion|animal/, 'adopción animal en España con Asociación Adopciones Patitas'],
+  [
+    2021,
+    'MIM',
+    /caritas huesca|captacion de fondos|fundraising/,
+    'captación de fondos en el tercer sector para Cáritas Huesca',
+  ],
 ]
 const todos = [...publicados, ...registrados]
-export const sinFechas = [
+// En el registro de defensas también figuran cinco de los ejemplos de la selección pública.
+// Conservar las dos procedencias permite contar una sola vez y no mezclar calendarios.
+export const ordenDefensas = [
+  'registro0',
+  'publicado4',
+  'registro1',
+  'publicado3',
+  'publicado5',
+  'registro2',
+  'registro3',
+  'registro4',
+  'publicado6',
+  'registro5',
+  'registro6',
+  'registro7',
+  'registro8',
+  'registro9',
+  'publicado7',
+  'registro10',
+  'registro11',
+  'registro12',
+  'registro13',
+]
+const porId = new Map()
+for (const [grupo, filas] of [
+  ['publicado', publicados],
+  ['registro', registrados],
+])
+  filas.forEach((row, i) => porId.set(grupo + i, row))
+export const defensas = ordenDefensas.map((id) => {
+  const datos = porId.get(id)
+  // En la selección divulgativa se nombra A Vecinal, en la fila de defensa no.
+  if (id !== 'publicado4') return datos
+  const [year, grado] = datos
+  return [
+    year,
+    grado,
+    /baby grains|supermercados cooperativos/,
+    'consumo responsable y oportunidades de comercialización de Baby Grains en supermercados cooperativos',
+  ]
+})
+function recuento(columna) {
+  const contador = new Map()
+  for (const fila of defensas) contador.set(fila[columna], (contador.get(fila[columna]) || 0) + 1)
+  return [...contador.entries()].map(([nombre, n]) => nombre + ' (' + n + ')').join(', ')
+}
+export const resumenDefensas =
+  'En el registro revisado de TFG defendidos hay ' +
+  defensas.length +
+  ' trabajos por año natural, de 2021 a 2025. El desglose es ' +
+  recuento(0) +
+  '. Por titulación figuran ' +
+  recuento(1) +
+  '. Son defensas de esta selección, sin equivalencia automática a curso académico, plazas, líneas o total histórico de la Universidad. No se suman los ejemplos de otras selecciones porque hay coincidencias.'
+
+// Los antecedentes de la web se mantienen separados de las filas con respaldo documental.
+const otrosEjemplos = [
   [
-    /reas aragon|\breas\b/,
-    'Con REAS Aragón constan prácticas de apoyo en comunicación, bases de datos y eventos. También se documenta un TFG con prácticas sobre comunicación en TikTok.',
-  ],
-  [
-    /oficina verde/,
-    'Con la Oficina Verde se documentan TFG sobre reciclaje, consumo responsable de energía y estrategia de comunicación.',
-  ],
-  [
-    /todo trapo|moda re/,
-    'Con A Todo Trapo se documenta un TFG con prácticas sobre uso de contenedores de ropa en Zaragoza y conocimiento de la tienda Moda Re.',
-  ],
-  [
-    /isabel martin/,
-    'Con Fundación Isabel Martín consta un TFG con prácticas para estudiar fuentes secundarias y obtener información de sus públicos.',
-  ],
-  [
-    /a vecinal/,
-    'En asignaturas se han estudiado con A Vecinal la logística, la distribución en tienda y el comportamiento de compra.',
-  ],
-  [
-    /lenguas modernas|\bculm\b/,
-    'En una asignatura se estudiaron para el Centro Universitario de Lenguas Modernas las necesidades y preferencias del alumnado al aprender idiomas.',
-  ],
-  [
-    /unizar saludable|vending/,
-    'Con Unizar Saludable hay actividades de asignatura sobre alimentación y uso de máquinas de vending, además de campañas de alimentación saludable y movilidad sostenible.',
-  ],
-  [
-    /cruz roja/,
-    'En asignaturas se ha estudiado la imagen pública de Cruz Roja y se han planteado propuestas para favorecer la participación de jóvenes.',
-  ],
-  [
-    /gardeniers|aropa2/,
-    'La web de SocialFECEM menciona el análisis de estrategias de comunicación de aRopa2 y Gardeniers en asignaturas.',
-  ],
-  [
+    9,
     /banco de sangre|donacion de sangre/,
     'Las actividades de aula incluyen campañas de sensibilización sobre donación de sangre para el Banco de Sangre y Tejidos de Aragón.',
   ],
   [
-    /vicerrectorado de estudiantes|organos de participacion/,
-    'En una asignatura se encuestó al alumnado sobre su conocimiento de los órganos de participación universitaria.',
-  ],
-  [
+    11,
     /utrillo/,
     'Se han hecho actividades en el aula y jornadas de integración con la Asociación Utrillo. Actualidad recoge una visita de la asociación en abril de 2026.',
   ],
   [
+    12,
     /aecc|contra el cancer/,
     'Se han trabajado hábitos y estilos de vida con la Asociación Española Contra el Cáncer en actividades de asignatura. Hay una noticia sobre promoción de hábitos saludables de diciembre de 2026.',
   ],
   [
+    27,
+    /unizar saludable/,
+    'Las actividades de aula de Unizar Saludable también incluyen campañas de alimentación saludable y movilidad sostenible.',
+  ],
+  [
+    28,
     /caritas/,
-    'En asignaturas se ha estudiado la imagen pública de Cáritas. También se documentan actividades de inserción social relacionadas con la reutilización de ropa.',
+    'Además de las actividades sobre imagen pública, hay actividades de inserción social relacionadas con la reutilización de ropa en Cáritas.',
   ],
 ]
+export const sinFechas = []
+for (const { caso, patron, texto } of colaboraciones) sinFechas[caso] = [patron, texto]
+for (const [caso, patron, texto] of otrosEjemplos) sinFechas[caso] = [patron, texto]
 const grados = [
   [/\bdade\b|derecho.ade/, 'DADE'],
   [/\bade\b/, 'ADE'],
@@ -325,7 +364,7 @@ export function ejemplos(q) {
       'tfg equipo',
       'Para evitar mezclar años y cursos, indícame un solo año natural. Puedo filtrar por entidad o por titulación dentro de ese año.',
     ]
-  const matched = sinFechas.find(([rx]) => rx.test(q))
+  const matched = sinFechas.find(([rx], i) => (i <= 14 || /asignatura|clase|aula/.test(q)) && rx.test(q))
   if (aula && !/practicas?|curricular|ects|matricul|horas|anexo|evaluacion/.test(q) && !(example && tfg)) {
     const activity = ejemplosAula(q)
     if (activity) return activity
@@ -408,7 +447,10 @@ export function ejemplos(q) {
     subset.length > labels.length
       ? ' Se muestran solo cinco ejemplos. Puedes acotar por año o titulación.'
       : ''
-  const fichasPublicas = subset.slice(0, labels.length).map(row => row[4]).filter(Boolean)
+  const fichasPublicas = subset
+    .slice(0, labels.length)
+    .map((row) => row[4])
+    .filter(Boolean)
   return [
     [...fichasPublicas, 'tfg', 'equipo'].join(' '),
     source +

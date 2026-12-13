@@ -1,4 +1,6 @@
 import { fichas, porPregunta } from './contenido.js'
+import { procedencia } from './documentacion.js'
+import { consultaDocumental } from './consulta-documental.js'
 import { proyectoYDocencia } from './rutas-proyecto.js'
 import { contexto, fin, practica } from './contexto.js'
 import { guiaDocente } from './guias-docentes.js'
@@ -34,14 +36,21 @@ export function ficha(entry) {
     const { fuentes, respuesta, sugerencias } = datos
     return {
       key: entry,
+      ...(procedencia[entry] ? { origenes: [procedencia[entry]] } : {}),
       refs: fuentes.split(' ').filter(Boolean),
       answer: respuesta,
       suggestions: sugerencias,
     }
   }
   // Los cálculos y ejemplos generan una respuesta específica para la consulta.
-  const [fuentes, answer, suggestions] = entry
-  return { key: '', refs: fuentes.split(' ').filter(Boolean), answer, suggestions }
+  const [fuentes, answer, suggestions, origenes] = entry
+  return {
+    key: '',
+    refs: fuentes.split(' ').filter(Boolean),
+    answer,
+    suggestions,
+    ...(origenes ? { origenes } : {}),
+  }
 }
 
 const solicitud = /(?:oferta|anuncio|propuesta|practic|plaza)/
@@ -380,14 +389,10 @@ function propuestasYCasos(c) {
   )
     return 'fechaSinVerificar'
   const casoConocido =
-    /\b(?:latido verde|universitarios con la infancia|dfa|utrillo|a vecinal|reas aragon|cruz roja|aropa2|faim|ecodes|afda|adisciv|centro scout|oficina verde|unizar saludable|isabel martin|todo trapo|caritas)\b/.test(
+    /\b(?:latido verde|universitarios con la infancia|dfa|utrillo|gardeniers|a vecinal|reas aragon|cruz roja|aropa2|faim|ecodes|afda|adisciv|centro scout|oficina verde|unizar saludable|isabel martin|todo trapo|caritas)\b/.test(
       q,
     )
-  if (
-    casoConocido &&
-    !entidad &&
-    /vacante|plaza|disponibles?|admiten|acogen|buscan|ofertan|aceptan/.test(q)
-  ) {
+  if (casoConocido && !entidad && /vacante|plaza|disponibles?|admiten|acogen|buscan|ofertan|aceptan/.test(q)) {
     if (tfg) return 'disponibleTFG'
     return 'plazas'
   }
@@ -564,6 +569,7 @@ function consultaGeneral(c, seleccionar) {
 // resolverse antes de aplicar las reglas generales de cada área.
 function decidir(c, seleccionar) {
   return (
+    consultaDocumental(c) ??
     consultaEntidad(c) ??
     aclararConsulta(c) ??
     orientacionGeneral(c) ??
@@ -608,8 +614,7 @@ export function responder(question, history, seleccionar) {
     !/profesor|docente/.test(q)
   ) {
     main.refs = [...main.refs.slice(0, 2), 'reglamento', 'equipo']
-    main.answer +=
-      '\n\nEl correo de SocialFECEM es socialfecem@unizar.es.'
+    main.answer += '\n\nEl correo de SocialFECEM es socialfecem@unizar.es.'
   }
   return main
 }

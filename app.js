@@ -1,4 +1,4 @@
-import { welcome, addTurn } from './intro.js'
+import { welcome, addTurn, recentTurns, startsOver } from './intro.js'
 
 const $ = (selector) => document.querySelector(selector)
 const all = (selector) => [...document.querySelectorAll(selector)]
@@ -150,6 +150,7 @@ const form = $('#ask')
 const input = $('textarea')
 const messages = $('#messages')
 let history = []
+let memory = null
 let pending
 let opener
 let guidePanel
@@ -210,6 +211,7 @@ function reset() {
   pending = null
   form.querySelector('button').disabled = false
   history = []
+  memory = null
   messages.replaceChildren()
   input.value = ''
   input.style.height = ''
@@ -257,6 +259,13 @@ form.onsubmit = (e) => {
 }
 async function send(question, newTopic = false) {
   if (!question || pending) return
+  if (startsOver(question)) {
+    reset()
+    if (startsOver(question, true)) {
+      input.focus()
+      return
+    }
+  }
   $('.suggestions')?.remove()
   const controller = new AbortController()
   pending = controller
@@ -275,7 +284,7 @@ async function send(question, newTopic = false) {
       : await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question, history }),
+          body: JSON.stringify({ question, history, memory }),
           signal: controller.signal,
         })
     const data = response
@@ -324,14 +333,23 @@ async function send(question, newTopic = false) {
         return a
       }),
     )
+    for (const origen of data.origenes || []) {
+      const source = document.createElement('small')
+      source.textContent = origen
+      answer.append(source)
+    }
     for (const link of data.links || []) {
       if (rendered.has(link.url)) continue
       const a = linkNode(link)
       a.textContent = link.label + '\u00a0↗'
       answer.append(a)
     }
-    if ((!response || response.ok) && !data.private)
-      history = addTurn(newTopic ? [] : history, { question, answer: data.answer })
+    if ((!response || response.ok) && !data.private) {
+      memory = data.memory ?? null
+      history = memory
+        ? recentTurns(history, memory.keep, question, data.answer)
+        : addTurn(newTopic ? [] : history, { question, answer: data.answer })
+    }
     if (data.suggestions?.length) suggestions(data.suggestions)
   } catch {
     if (!controller.signal.aborted)
