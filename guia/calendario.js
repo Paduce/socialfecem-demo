@@ -351,9 +351,10 @@ export function agendaConsulta(pregunta, hoy, previa, interpretacion) {
     !!previa &&
     (interpretacion
       ? interpretacion.contexto === 'seguimiento' || /\bese (?:curso|ano|septiembre|verano)\b/.test(q)
-      : /^(?:¿?y |¿?entonces|¿?cuando |¿?hasta |¿?sigo |¿?todavia|perdon|rectifico|queria decir|¿?para (?:esa|ese)|¿?en |¿?me referia)|\b(?:ese|esa|entonces|depositarlo|defenderlo)\b/.test(
+      : /^(?:¿?y |¿?entonces|¿?cuando |¿?hasta |¿?sigo |¿?todavia|perdon|rectifico|queria decir|¿?para (?:esa|ese)|¿?en |¿?me referia)|\b(?:ese|esa|entonces|depositarlo|defenderlo|empezar a hacerlo)\b/.test(
           q,
-        ))
+        ) ||
+        (!previa.tramites.length && /inscri\w*|matricul\w*|defensa|deposito|sigma/.test(q)))
   const fechas = resolverFechas(pregunta, hoy, {
     previo: previa?.periodo,
     cierreTFG: continuar && previa.tramites.some((t) => t === 'defensaTFG' || t === 'honorTFG'),
@@ -505,6 +506,7 @@ export function agendaConsulta(pregunta, hoy, previa, interpretacion) {
         : ''),
   )
   return {
+    fechas: validas,
     etiquetas,
     documentos: [contexto, ...docs],
     memoria,
@@ -540,6 +542,7 @@ const fichasCalendario = new Set([
   'honorTFG',
   'otroCurso',
   'defensa',
+  'deposito',
   'lineas',
   'aclararTema',
   'aclararCalendario',
@@ -550,26 +553,97 @@ const fichasCalendario = new Set([
   'calificaciones',
   'combinacion',
 ])
-export function calendarioLocal(key, question, history, hoy, anterior) {
-  if (!fichasCalendario.has(key)) return
+
+// Contrasta el día o mes que propone el estudiante con el depósito de una
+// convocatoria concreta. No se extrapola el periodo a otra convocatoria.
+function estadoDeposito(agenda, q) {
+  if (!agenda.temas.includes('defensaTFG') || !/deposit|subir|subo|entregar/.test(q)) return ''
+  const periodo = agenda.memoria.periodo
+  if (!periodo?.mes || agenda.documentos.filter((d) => d.id.startsWith('convocatorias')).length !== 1)
+    return ''
+  const tabla = calendarios[periodo.mes === 9 ? periodo.ano - 1 : cursoDe(periodo)]
+  if (!tabla) return ''
+  const filas = tabla.convocatorias.filter(([, defensa]) =>
+    defensa.some((iso) => {
+      const f = dia(iso)
+      return f.mes === periodo.mes && f.ano === periodo.ano
+    }),
+  )
+  if (filas.length !== 1) return ''
+  const [desde, hasta] = filas[0][0].map(dia)
+  const propuesta = agenda.fechas.find(
+    (f) =>
+      f !== periodo &&
+      (f.tipo === 'dia' ||
+        (f.tipo === 'mes' && /(?:deposit\w*|subo|subir|entregar)(?:\s+\w+){0,4} en /.test(q))),
+  )
+  if (!propuesta) return ''
+  const orden = compararPeriodos(propuesta, { tipo: 'mes', ano: hasta.ano, mes: hasta.mes })
+  const fuera =
+    propuesta.tipo === 'dia'
+      ? clave(propuesta) < clave(desde) || clave(propuesta) > clave(hasta)
+      : orden === 'posterior' ||
+        compararPeriodos(propuesta, { tipo: 'mes', ano: desde.ano, mes: desde.mes }) === 'anterior'
+  const cuando = (propuesta.tipo === 'dia' ? 'el ' : 'en ') + textoFecha(propuesta)
+  return fuera ? 'Depositar ' + cuando + ' queda fuera de plazo para esa defensa. ' : ''
+}
+
+export function calendarioLocal(key, question, history, hoy, anterior, ficha) {
   const q = normalize(question)
+  const pertinente =
+    fichasCalendario.has(key) ||
+    (key === 'horas' && /periodo no lectivo/.test(q)) ||
+    (key === 'pendiente' && /sigma|inscri\w* en ofertas/.test(q)) ||
+    (key === 'extra' && /actas|evaluacion/.test(q)) ||
+    key === 'cvEntidad'
+  if (!pertinente) return
   const previo = anterior ?? agendaDeHistorial(history, hoy)
   const agenda = agendaConsulta(question, hoy, previo)
   if (!agenda) return
   const { etiquetas, documentos, temas } = agenda
   const texto = etiquetas.join(', ')
+  if (key === 'extra' && /actas/.test(q))
+    return {
+      answer:
+        'El plazo de actas de las prácticas curriculares no determina el final de las extracurriculares. Para ' +
+        texto +
+        ', confirma con UNIVERSA las fechas de tu estancia y consulta el Anexo I.',
+      refs: ['normativa', 'estudiantes'],
+    }
+  if (key === 'cvEntidad' && ficha && agenda.memoria?.periodo.mes)
+    return {
+      answer: 'Para ' + texto + ', confirma con UNIVERSA el calendario vigente. ' + ficha.answer,
+      refs: ficha.refs,
+    }
+  if (agenda.inicioTardio)
+    return {
+      answer:
+        'El ' +
+        agenda.comparacion +
+        ' Si mantienes esa convocatoria, empezar entonces sería demasiado tarde. Si cambias de convocatoria, comprueba su calendario de depósito y defensa.',
+      refs: ['tfgCentro'],
+    }
+  if (!temas.length && key === 'matriculaCurriculares' && ficha && agenda.memoria?.periodo.tipo === 'curso')
+    return {
+      answer:
+        'Para el ' + texto + ', revisa el plan de estudios y los requisitos de tu grado. ' + ficha.answer,
+      refs: ficha.refs,
+    }
   if (
     !temas.length &&
     !previo &&
     etiquetas.length === 1 &&
     !texto.startsWith('año') &&
-    /^(?:¿?y )?(?:¿?(?:en |para |el |este |el proximo )?)[a-z]+(?: (?:de )?20\d\d)?\??$/.test(q)
+    (/^(?:¿?y )?(?:¿?(?:en |para |el |este |el proximo )?)[a-z]+(?: (?:de )?20\d\d)?\??$/.test(q) ||
+      (key === 'practicas' && /cuando|plazos?|fechas?/.test(q)))
   )
     return {
       answer:
         'Si te refieres a ' +
         texto +
-        ', ¿quieres consultar las prácticas, la matrícula o la convocatoria de TFG?',
+        (key === 'practicas'
+          ? ', ¿quieres inscribirte en una oferta de SIGMA o matricular la asignatura de prácticas?'
+          : ', ¿quieres consultar las prácticas, la matrícula o la convocatoria de TFG?'),
       refs: [],
     }
   const docs = documentos.slice(1)
@@ -607,5 +681,6 @@ export function calendarioLocal(key, question, history, hoy, anterior) {
   const prefijo = etiquetas.every((e) => respuesta.toLowerCase().includes(e))
     ? ''
     : 'Interpreto que preguntas por ' + texto + '.\n\n'
-  return { answer: prefijo + respuesta, refs: docs.flatMap((d) => d.refs) }
+  const aviso = estadoDeposito(agenda, q)
+  return { answer: aviso + (aviso ? '' : prefijo) + respuesta, refs: docs.flatMap((d) => d.refs) }
 }

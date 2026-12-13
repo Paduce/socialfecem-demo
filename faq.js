@@ -1,4 +1,4 @@
-import { fechaMadrid } from './guia/fechas.js'
+import { fechaMadrid, resolverFechas, textoFecha } from './guia/fechas.js'
 import { calendarioLocal } from './guia/calendario.js'
 import { fichas } from './guia/contenido.js'
 import { responder } from './guia/index.js'
@@ -315,11 +315,18 @@ export function selectTopic(question, history = []) {
 
 function fallback(question, history = [], hoy, agenda) {
   const { answer, refs, key, suggestions, origenes } = responder(question, history, selectTopic)
-  const calendario = hoy && calendarioLocal(key, question, history, hoy, agenda)
+  const calendario = hoy && calendarioLocal(key, question, history, hoy, agenda, { answer, refs })
   if (calendario) return result(calendario.answer, calendario.refs, true, 4, question)
   const text = repeated(question, history) ? summaryReply(question, answer, key) : answer
+  // Una expresión temporal en la pregunta no fecha por sí misma un registro sin fecha.
+  const periodo = hoy && origenes?.length && origenes.every((s) => /sin fecha/i.test(s))
+    ? resolverFechas(question, hoy).map(textoFecha).join(', ')
+    : ''
+  const limite = periodo
+    ? 'Interpreto que preguntas por el periodo «' + periodo + '». El registro no tiene fecha y no permite atribuirle esa actividad.\n\n'
+    : ''
   return {
-    ...result(text, refs, true, 4, question),
+    ...result(limite + text, refs, true, 4, question),
     ...(origenes?.length ? { origenes } : {}),
     ...(suggestions?.length ? { suggestions } : {}),
   }
